@@ -78,6 +78,7 @@ const TRANSLATIONS = Object.freeze({
     shareError: "Sharing isn’t available right now. You can copy the invitation link instead.",
     genericShare: "You are invited to celebrate Sharanya & Rohan.",
     diyaInstruction: "Light a diya",
+    diyaDone: "A light for your new beginning",
     diyaLit: "May this light bring joy and blessings.",
     blessingsButton: "Send Your Blessings",
     blessingsThanks: "Thank you for being part of our happiness. Your blessings mean so much to us.",
@@ -142,6 +143,7 @@ const TRANSLATIONS = Object.freeze({
     shareError: "ప్రస్తుతం పంచుకోవడం సాధ్యం కాలేదు. ఆహ్వాన లింక్‌ను కాపీ చేయండి.",
     genericShare: "Sharanya & Rohan నిశ్చితార్థ వేడుకకు మిమ్మల్ని ఆహ్వానిస్తున్నాము.",
     diyaInstruction: "దీపాన్ని వెలిగించండి",
+    diyaDone: "మీ కొత్త ఆరంభానికి వెలుగు",
     diyaLit: "ఈ వెలుగు ఆనందాన్ని, ఆశీస్సులను తీసుకురావాలి.",
     blessingsButton: "మీ ఆశీస్సులు అందించండి",
     blessingsThanks: "మా ఆనందంలో భాగమైనందుకు ధన్యవాదాలు. మీ ఆశీస్సులు మాకు ఎంతో విలువైనవి.",
@@ -206,6 +208,7 @@ const TRANSLATIONS = Object.freeze({
     shareError: "ಈಗ ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಆಹ್ವಾನದ ಲಿಂಕ್ ನಕಲಿಸಿ.",
     genericShare: "Sharanya & Rohan ಅವರ ನಿಶ್ಚಿತಾರ್ಥಕ್ಕೆ ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ.",
     diyaInstruction: "ದೀಪವನ್ನು ಬೆಳಗಿಸಿ",
+    diyaDone: "ನಿಮ್ಮ ಹೊಸ ಆರಂಭಕ್ಕೆ ಒಂದು ಬೆಳಕು",
     diyaLit: "ಈ ಬೆಳಕು ಸಂತೋಷ ಮತ್ತು ಆಶೀರ್ವಾದ ತರಲಿ.",
     blessingsButton: "ನಿಮ್ಮ ಆಶೀರ್ವಾದ ನೀಡಿ",
     blessingsThanks: "ನಮ್ಮ ಸಂತೋಷದಲ್ಲಿ ಭಾಗಿಯಾದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು. ನಿಮ್ಮ ಆಶೀರ್ವಾದ ನಮಗೆ ಬಹಳ ಅಮೂಲ್ಯ.",
@@ -392,6 +395,9 @@ function renderLanguage(nextLanguage, { updateUrl = false } = {}) {
     const value = copy[element.dataset.i18n];
     if (typeof value === "string") setLocalizedHtml(element, value);
   }
+  const diyaLabel = $("#diya-button .diya-label");
+  diyaLabel.textContent = $("#diya-button").getAttribute("aria-pressed") === "true" ? copy.diyaDone : copy.diyaInstruction;
+
   document.querySelectorAll("[data-language-choice]").forEach((button) => {
     const selected = button.dataset.languageChoice === language;
     button.classList.toggle("is-selected", selected);
@@ -747,6 +753,7 @@ diyaButton.addEventListener("click", () => {
   if (diyaButton.getAttribute("aria-pressed") === "true") return;
   diyaButton.setAttribute("aria-pressed", "true");
   diyaButton.classList.add("is-lit");
+  diyaButton.querySelector(".diya-label").textContent = TRANSLATIONS[language].diyaDone;
   diyaStatus.textContent = TRANSLATIONS[language].diyaLit;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reducedMotion) {
