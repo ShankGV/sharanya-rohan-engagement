@@ -727,26 +727,33 @@ $("#skip-to-celebration").addEventListener("click", async (event) => {
   await openInvitation(false);
   scrollToChapter($("#our-day"));
 });
-ribbon.addEventListener("click", () => openInvitation());
+ribbon.addEventListener("click", (event) => {
+  // Keep keyboard activation accessible; pointer users must deliberately pull.
+  if (event.detail === 0 && !opened) openInvitation();
+});
 ribbon.addEventListener("pointerdown", (event) => {
-  pointerStart = { x: event.clientX, y: event.clientY };
+  if (opened) return;
+  pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
   dragged = false;
   ribbon.setPointerCapture(event.pointerId);
 });
 ribbon.addEventListener("pointermove", (event) => {
-  if (!pointerStart || opened) return;
+  if (!pointerStart || opened || pointerStart.id !== event.pointerId) return;
   const deltaX = event.clientX - pointerStart.x;
   const deltaY = event.clientY - pointerStart.y;
-  ribbon.style.setProperty("--drag-x", `${deltaX * 0.32}px`);
-  ribbon.style.setProperty("--drag-y", `${deltaY * 0.32}px`);
-  if (Math.hypot(deltaX, deltaY) > 48) {
-    dragged = true;
-    openInvitation();
-  }
+  // Let the ribbon visibly follow the finger; a short tap never opens it.
+  ribbon.style.setProperty("--drag-x", `${Math.max(-115, Math.min(115, deltaX * .72))}px`);
+  ribbon.style.setProperty("--drag-y", `${Math.max(-34, Math.min(34, deltaY * .2))}px`);
+  if (Math.abs(deltaX) >= 105 && Math.abs(deltaX) > Math.abs(deltaY) * 1.35) dragged = true;
 });
-function resetRibbonDrag() {
+function resetRibbonDrag(event) {
+  if (!pointerStart || (event && pointerStart.id !== event.pointerId)) return;
+  const shouldOpen = dragged;
   pointerStart = undefined;
-  if (!opened) {
+  if (shouldOpen && !opened) {
+    ribbon.style.setProperty("--drag-x", "0px");
+    openInvitation();
+  } else if (!opened) {
     ribbon.style.removeProperty("--drag-x");
     ribbon.style.removeProperty("--drag-y");
   }
@@ -754,9 +761,6 @@ function resetRibbonDrag() {
 ribbon.addEventListener("pointerup", resetRibbonDrag);
 ribbon.addEventListener("pointercancel", resetRibbonDrag);
 ribbon.addEventListener("lostpointercapture", resetRibbonDrag);
-ribbon.addEventListener("click", (event) => {
-  if (dragged) event.preventDefault();
-});
 
 const diyaButton = $("#diya-button");
 const diyaStatus = $("#diya-status");
