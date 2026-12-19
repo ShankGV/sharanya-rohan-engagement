@@ -578,9 +578,9 @@ function openInvitation(focusCard = true) {
       page.classList.add("is-open");
       celebration.inert = false;
       $("#invitation-card").inert = false;
-      const controls = $(".opening-controls");
-      controls.inert = true;
-      controls.setAttribute("aria-hidden", "true");
+      const openingControls = $(".opening-controls");
+      openingControls.inert = true;
+      openingControls.setAttribute("aria-hidden", "true");
       if (focusCard) $("#invitation-card").focus({ preventScroll: true });
       resolve();
     };
