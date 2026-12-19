@@ -332,8 +332,18 @@ button:focus-visible, a:focus-visible, .invitation-card:focus-visible { outline:
 .wax-seal text + text { font-size: 13px; font-style: italic; }
 .seal-crack { fill: none; stroke: #f1d8ae; stroke-dasharray: 52; stroke-dashoffset: 52; stroke-width: 1.5; transition: stroke-dashoffset 220ms ease; }
 .opening-controls { z-index: 2; display: flex; align-items: center; flex-direction: column; gap: .9rem; margin-top: -.25rem; }
-.opening-hint { margin: 0; color: #e4d9c0; font-size: .6rem; letter-spacing: .12em; text-align: center; text-transform: uppercase; animation: hint-breathe 2.8s ease-in-out infinite; }
-.hint-spark { padding: 0 .4rem; color: var(--gold); }
+.opening-hint {
+  position:relative; display:flex; align-items:center; justify-content:center;
+  width:100%; max-width: min(92vw, 560px); margin:0 auto;
+  padding:0 1.45rem; box-sizing:border-box;
+  color:#e4d9c0; font-size:clamp(.58rem,2.15vw,.72rem);
+  line-height:1.5; letter-spacing:.095em; text-align:center;
+  text-transform:uppercase; animation:hint-breathe 2.8s ease-in-out infinite;
+}
+.opening-hint [data-i18n="openingHint"] { display:block; width:100%; text-align:center; }
+.hint-spark { position:absolute; top:50%; transform:translateY(-50%); padding:0; color:var(--gold); line-height:1; }
+.hint-spark:first-child { left:.2rem; }
+.hint-spark:last-child { right:.2rem; }
 .skip-opening { min-height: 42px; padding: .45rem .8rem; border: 1px solid rgba(211, 190, 144, .45); color: #e6d9bb; background: rgba(255,255,255,.025); cursor: pointer; font-size: .57rem; letter-spacing: .11em; text-transform: uppercase; }
 .skip-opening span { padding-left: .35rem; color: var(--gold); }
 .welcome-caption { margin: auto 0 0; padding-top: 1.2rem; color: rgba(227, 216, 193, .58); font-family: var(--serif); font-size: .76rem; font-style: italic; letter-spacing: .04em; text-align: center; }
