@@ -1186,3 +1186,26 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
   line-height:1.1 !important;
   letter-spacing:.04em !important;
 }
+
+
+/* Closing controls: quiet, consistent with the invitation's gold-line language. */
+.closing-actions {
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+  gap:.75rem; margin:1.8rem auto 0; max-width:520px;
+}
+.download-invitation-button,.reexperience-button {
+  min-height:48px; padding:.8rem 1.15rem; border:1px solid rgba(190,165,112,.78);
+  background:transparent; color:#e9d8a8; font:inherit; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.download-invitation-button:hover,.reexperience-button:hover,
+.download-invitation-button:focus-visible,.reexperience-button:focus-visible {
+  background:#e9d8a8; color:#123d31; outline:none;
+}
+.download-invitation-button:active,.reexperience-button:active { transform:translateY(1px); }
+.download-status { min-height:1.3em; margin:.55rem 0 0; color:#e9d8a8; font-size:.72rem; }
+@media(max-width:480px) {
+  .closing-actions { flex-direction:column; width:min(100%,290px); }
+  .download-invitation-button,.reexperience-button { width:100%; }
+}
