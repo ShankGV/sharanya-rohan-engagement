@@ -1209,3 +1209,5 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
   .closing-actions { flex-direction:column; width:min(100%,290px); }
   .download-invitation-button,.reexperience-button { width:100%; }
 }
+
+.farewell-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin:1.6rem auto .35rem}.download-card-button,.reexperience-button{min-height:48px;padding:.75rem 1.1rem;border:1px solid rgba(211,190,144,.72);color:#f2e7cf;background:transparent;font:inherit;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.download-card-button{background:rgba(190,157,94,.16)}.download-card-button:hover,.reexperience-button:hover{color:#12372d;background:#d7c18e}.download-status{min-height:1.3em;margin:.5rem 0 0;color:#e3d5b6;font-size:.78rem}@media(max-width:480px){.farewell-actions{flex-direction:column;width:min(100%,280px)}.farewell-actions button{width:100%}}
