@@ -13,7 +13,7 @@ A mobile-first ceremonial invitation for Sharanya and Rohan, with a language-fir
 Add a guest's name in the `to` query parameter:
 
 ```text
-https://shankgv.github.io/sharanya-roshan-engagement/?to=Shankara
+https://shankgv.github.io/sharanya-rohan-engagement/?to=Shankara
 ```
 
 Spaces and other URL characters can be percent-encoded, for example `?to=Shankara%20Reddy`. The selected language can be shared with `&lang=te` or `&lang=kn`. Names are inserted as text, not HTML. Without a `to` parameter, the page displays a general invitation.
@@ -36,7 +36,7 @@ Then visit `http://localhost:8000/`.
 
 GitHub Pages is configured to deploy with GitHub Actions. Every push to `main` runs `.github/workflows/pages.yml`, which uploads this static site and deploys it with the official GitHub Pages actions. The workflow then checks that the live HTML, stylesheet, script and favicon return successfully. A manual run is also available from the Actions tab. The same workflow deploys the site from the repository root.
 
-The live site is hosted at [shankgv.github.io/sharanya-roshan-engagement](https://shankgv.github.io/sharanya-roshan-engagement/). Repository-relative assets are referenced with relative paths so the invitation works under this Pages subpath.
+The live site is hosted at [shankgv.github.io/sharanya-rohan-engagement](https://shankgv.github.io/sharanya-rohan-engagement/). Repository-relative assets are referenced with relative paths so the invitation works under this Pages subpath.
 
 Telugu and Kannada fonts are bundled from the Noto project under the SIL Open Font License 1.1; see `assets/fonts/OFL.txt`.
 
