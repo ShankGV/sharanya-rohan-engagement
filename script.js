@@ -428,7 +428,7 @@ function renderLanguage(nextLanguage, { updateUrl = false } = {}) {
     button.setAttribute("aria-pressed", String(selected));
   });
 
-  if (opened) $("#skip-opening span[data-i18n='skip']").textContent = copy.continue;
+  
   $("#skip-to-celebration").textContent = copy.skipPage;
   $(".monogram").setAttribute("aria-label", copy.monogramLabel);
   languageSelect.setAttribute("aria-label", copy.languageLabel);
@@ -719,13 +719,7 @@ $("#card-continue").addEventListener("click", (event) => {
   scrollToChapter($("#our-day"));
 });
 
-$("#skip-opening").addEventListener("click", () => {
-  if (opened) {
-    scrollToChapter($("#our-day"));
-  } else {
-    openInvitation();
-  }
-});
+
 $("#skip-to-celebration").addEventListener("click", async (event) => {
   event.preventDefault();
   if (!document.body.classList.contains("language-selected")) {

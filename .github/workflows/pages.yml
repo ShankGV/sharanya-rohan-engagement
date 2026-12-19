@@ -43,8 +43,8 @@ jobs:
           if (!js.includes('$("#venue-door-name").textContent = copy.venueDisplay;')) throw new Error('Doorway venue-name binding is missing');
           if (!js.includes('createOpeningBurst()')) throw new Error('Opening particle sequence is missing');
           if (!js.includes('openingControls.inert = true')) throw new Error('Opening controls are not made inert');
-          if (!css.includes('COHESIVE_GEOMETRY_LOCK_20261219w')) throw new Error('Stable card geometry rules are missing');
-          if (!html.includes('styles.css?v=20261219w') || !html.includes('script.js?v=20261219w')) {
+          if (!css.includes('COHESIVE_GEOMETRY_LOCK_20261219y')) throw new Error('Stable card geometry rules are missing');
+          if (!html.includes('styles.css?v=20261219y') || !html.includes('script.js?v=20261219y')) {
             throw new Error('Versioned CSS/JS assets are not referenced');
           }
           console.log('Source checks passed: one CTA, stable reveal geometry, and interactive opening.');
@@ -79,7 +79,7 @@ jobs:
           test -n "$JS_PATH"
           curl --fail --show-error --silent --location --retry 5 --retry-delay 5 --retry-connrefused "${PAGE_URL}${CSS_PATH}" --output /tmp/site.css
           curl --fail --show-error --silent --location --retry 5 --retry-delay 5 --retry-connrefused "${PAGE_URL}${JS_PATH}" --output /tmp/site.js
-          grep --fixed-strings --quiet 'COHESIVE_GEOMETRY_LOCK_20261219w' /tmp/site.css
+          grep --fixed-strings --quiet 'COHESIVE_GEOMETRY_LOCK_20261219y' /tmp/site.css
           grep --fixed-strings --quiet 'createOpeningBurst()' /tmp/site.js
           grep --fixed-strings --quiet 'DSR Paradise' /tmp/site.js
           grep --fixed-strings --quiet 'venue-doorway' /tmp/site.html
