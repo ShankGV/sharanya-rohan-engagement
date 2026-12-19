@@ -803,3 +803,44 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
   .diya-button.is-lit .diya-flame { animation:none; }
   .diya-spark { display:none; }
 }
+
+
+/* Stable invitation layout: keep one card geometry before and after the reveal. */
+.page.is-open .envelope-stage {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: min(100%, 560px);
+  height: calc(100svh - 7rem);
+  min-height: 560px;
+  margin: 0 auto;
+  transform: none;
+  perspective: none;
+}
+.page.is-open .invitation-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(calc(100vw - 2rem), 460px);
+  max-height: calc(100svh - 7rem);
+  height: auto;
+  margin: 0;
+  overflow-y: auto;
+  transform: translate(-50%, -50%) scale(1);
+  transition: none;
+}
+.page.is-open .opening-controls,
+.page.is-open .opening-controls.is-dismissed {
+  display: none !important;
+}
+.page.is-open .welcome {
+  height: auto;
+  min-height: 100svh;
+  justify-content: flex-start;
+  padding: 0 1rem 2rem;
+  overflow: visible;
+}
+@media (max-width: 699px) {
+  .page.is-open .envelope-stage { min-height: 620px; }
+  .page.is-open .invitation-card { width: calc(100vw - 2rem); }
+}
