@@ -800,7 +800,7 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 
 
 
-/* COHESIVE_GEOMETRY_LOCK_20261219n: ceremonial motion and cache-verified interaction styles. */
+/* COHESIVE_GEOMETRY_LOCK_20261219o: ceremonial motion and cache-verified interaction styles. */
 #our-day { scroll-margin-top: 5rem; }
 .opening-halo {
   position:absolute; z-index:2; top:48%; left:50%; width:22px; height:22px;
@@ -974,3 +974,47 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
   .venue-door-name { top:44%; font-size:clamp(1.65rem,7.5vw,2.2rem); }
 }
 @media(prefers-reduced-motion:reduce) { .venue-door-name { transition:none; } }
+
+/* Final mobile polish — 20261219o */
+.directions-link {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:min(82vw,260px); min-height:54px; margin-top:1rem;
+  padding:.8rem 1.25rem; border:1px solid #a98a50;
+  background:linear-gradient(135deg,#fff8e8,#ead9b7);
+  box-shadow:0 4px 0 #c2a36d,0 8px 18px rgba(73,48,25,.12),inset 0 1px #fff;
+  border-radius:2px; font-weight:600; letter-spacing:.06em;
+}
+.venue-address {
+  display:block; margin:.7rem 0 .2rem; color:#5c5b51;
+  font-size:1.08rem; line-height:1.65; text-align:center;
+}
+.venue-details { display:flex; align-items:center; flex-direction:column; width:100%; }
+.ribbon-control { filter:drop-shadow(0 12px 12px rgba(26,14,9,.38)); }
+.ribbon-horizontal,.ribbon-vertical {
+  border:1px solid rgba(255,224,190,.42);
+  background:linear-gradient(180deg,#f3c08a 0%,#cf7558 16%,#a93e3d 48%,#76252d 82%,#4f1822 100%);
+  box-shadow:inset 0 2px 2px rgba(255,244,220,.72),inset 0 -3px 4px rgba(51,12,19,.48),0 3px 5px rgba(20,8,10,.32);
+}
+.ribbon-horizontal::after,.ribbon-vertical::after {
+  position:absolute; inset:2px; border:1px solid rgba(255,229,190,.25);
+  content:""; pointer-events:none;
+}
+.ribbon-bow { width:70px; height:45px; filter:drop-shadow(0 5px 4px rgba(42,15,14,.4)); }
+.ribbon-bow i,.ribbon-bow b {
+  top:3px; width:33px; height:27px;
+  border:1px solid rgba(255,220,183,.65);
+  background:linear-gradient(145deg,#f4c58e 0%,#d77c61 28%,#a93c3c 68%,#6c202a 100%);
+  box-shadow:inset 2px 2px 3px rgba(255,238,211,.55),inset -2px -3px 4px rgba(57,12,19,.38),0 3px 5px rgba(35,12,12,.28);
+}
+.ribbon-bow i { left:1px; transform:rotate(22deg) skewY(-5deg); }
+.ribbon-bow b { right:1px; transform:rotate(-22deg) skewY(5deg); }
+.ribbon-bow em {
+  top:18px; left:30px; width:12px; height:12px;
+  border:1px solid #f4d6a1; background:radial-gradient(circle at 35% 30%,#fff0c4,#b77a42 72%);
+  box-shadow:0 2px 5px rgba(40,13,13,.45);
+}
+.ribbon-horizontal,.ribbon-vertical { overflow:hidden; }
+@media(max-width:699px) {
+  .venue-details { padding-bottom:.3rem; }
+  .directions-link { font-size:.95rem; }
+}

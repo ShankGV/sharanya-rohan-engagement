@@ -773,6 +773,15 @@ diyaButton.addEventListener("click", () => {
   dateReveal.hidden = false;
   dateReveal.classList.add("is-revealed");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Bring the newly revealed date and calendar into view on small screens.
+  window.setTimeout(() => {
+    const mastheadHeight = $(".masthead").getBoundingClientRect().height;
+    const revealTop = dateReveal.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({
+      top: Math.max(0, revealTop - mastheadHeight - 24),
+      behavior: reducedMotion ? "auto" : "smooth"
+    });
+  }, reducedMotion ? 0 : 180);
   if (!reducedMotion) {
     for (let index = 0; index < 14; index += 1) {
       const spark = document.createElement("span");
