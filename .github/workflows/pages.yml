@@ -36,8 +36,8 @@ jobs:
           if (continueCount !== 1) throw new Error(`Expected one Continue link; found ${continueCount}`);
           if (!html.includes('id="card-continue"')) throw new Error('Card continuation link is missing');
           if (!js.includes('DSR Paradise') || !js.includes('Open the grand doors')) throw new Error('Updated venue branding or door reveal is missing');
-  if (!html.includes('id="venue-doorway"') || !html.includes('id="welcome-bell-button"')) throw new Error('Grand door or welcome bell interaction is missing');
-  if (!js.includes('createOpeningBurst()')) throw new Error('Opening particle sequence is missing');
+          if (!html.includes('id="venue-doorway"') || !html.includes('id="welcome-bell-button"')) throw new Error('Grand door or welcome bell interaction is missing');
+          if (!js.includes('createOpeningBurst()')) throw new Error('Opening particle sequence is missing');
           if (!js.includes('openingControls.inert = true')) throw new Error('Opening controls are not made inert');
           if (!css.includes('COHESIVE_GEOMETRY_LOCK_20261219m')) throw new Error('Stable card geometry rules are missing');
           if (!html.includes('styles.css?v=20261219m') || !html.includes('script.js?v=20261219m')) {

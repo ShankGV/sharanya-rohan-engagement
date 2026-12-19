@@ -949,6 +949,6 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 @keyframes welcome-bell-ring { 0%,100%{transform:rotate(0)} 20%{transform:rotate(18deg)} 40%{transform:rotate(-16deg)} 60%{transform:rotate(12deg)} 80%{transform:rotate(-8deg)} }
 .bell-status { min-height:1.4em; margin:.25rem 0 0; color:#7a6749; font-family:var(--serif); font-style:italic; }
 .bell-petal { position:absolute; z-index:7; top:46%; left:50%; width:10px; height:16px; border-radius:90% 8% 90% 8%; background:linear-gradient(145deg,#f1d08b,#b65d46); pointer-events:none; animation:bell-petal-drift 2.2s ease-out forwards; }
-@keyframes bell-petal-drift { from{opacity:0;transform:translate(-50%,0) rotate(0)} 15%{opacity:1} to{opacity:0;transform:translate(calc(-50% + cos(var(--petal-angle))*120px),160px) rotate(260deg)} }
+@keyframes bell-petal-drift { from{opacity:0;transform:translate(-50%,0) rotate(0)} 15%{opacity:1} to{opacity:0;transform:translate(calc(-50% + var(--petal-dx)),var(--petal-dy)) rotate(260deg)} }
 @media(max-width:699px) { .venue-art{min-height:410px}.venue-doorway{width:min(78%,300px);height:320px;bottom:22px}.venue-copy{padding-top:3rem} }
 @media(prefers-reduced-motion:reduce) { .grand-door,.doorway-glow,.doorway-rays,.venue-sun{transition:none}.door-spark,.bell-petal{display:none}.welcome-bell-button.is-rung .welcome-bell{animation:none} }

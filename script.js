@@ -843,7 +843,9 @@ $("#welcome-bell-button").addEventListener("click", () => {
     for (let index = 0; index < 16; index += 1) {
       const petal = document.createElement("i");
       petal.className = "bell-petal";
-      petal.style.setProperty("--petal-angle", `${index * 22.5}deg`);
+      const angle = index * Math.PI / 8;
+      petal.style.setProperty("--petal-dx", `${Math.cos(angle) * 120}px`);
+      petal.style.setProperty("--petal-dy", `${Math.sin(angle) * 95 + 70}px`);
       section.append(petal);
       window.setTimeout(() => petal.remove(), 2300);
     }
