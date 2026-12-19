@@ -37,7 +37,7 @@ jobs:
           if (!html.includes('id="card-continue"')) throw new Error('Card continuation link is missing');
           if (!js.includes('DSR Paradise') || !js.includes('Open the grand doors')) throw new Error('Updated venue branding or door reveal is missing');
           if (!html.includes('id="venue-doorway"') || !html.includes('id="welcome-bell-button"') || !html.includes('id="venue-door-name"') || !html.includes('id="venue-door-address"')) throw new Error('Grand door or welcome bell interaction is missing');
-          if (!js.includes('Math.abs(deltaX) >= 105') || !js.includes('event.detail === 0') || !js.includes('function moveScissors') || !html.includes('id="scissors-cursor"')) throw new Error('Deliberate ribbon pull interaction is missing');
+          if (!js.includes('HOLD_DURATION = 1100') || !js.includes('function cancelHold()') || !html.includes('id="hold-open-control"') || html.includes('ribbon-control') || html.includes('scissors-cursor')) throw new Error('Hold-to-open interaction is missing or legacy ribbon markup remains');
           if (!js.includes('Bring the newly revealed date and calendar into view')) throw new Error('Diya reveal auto-scroll is missing');
           if (!js.includes('function scrollToChapter(target)') || !js.includes('scrollToChapter($("#our-day"))')) throw new Error('Reliable chapter scrolling is missing');
           if (!js.includes('$("#venue-door-name").textContent = copy.venueDisplay;')) throw new Error('Doorway venue-name binding is missing');
