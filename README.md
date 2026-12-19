@@ -1,6 +1,6 @@
 # Sharanya & Rohan — Engagement Invitation
 
-A cinematic, mobile-first invitation for Sharanya and Rohan's engagement, with an interactive ribbon-and-seal envelope, English, Telugu and Kannada translations, guest personalization, countdown, venue directions, calendar integration and sharing.
+A mobile-first ceremonial invitation for Sharanya and Rohan, with a language-first welcome, a ribbon-and-seal envelope, English, Telugu and Kannada translations, guest personalization, countdown, venue directions, calendar integration and sharing.
 
 ## Event
 
@@ -39,3 +39,7 @@ GitHub Pages is configured to deploy with GitHub Actions. Every push to `main` r
 The live site is hosted at [shankgv.github.io/sharanya-roshan-engagement](https://shankgv.github.io/sharanya-roshan-engagement/). Repository-relative assets are referenced with relative paths so the invitation works under this Pages subpath.
 
 Telugu and Kannada fonts are bundled from the Noto project under the SIL Open Font License 1.1; see `assets/fonts/OFL.txt`.
+
+The invitation begins with a language welcome. The selected language is kept for the current browser session and can be changed from the selector in the page header. Opening the ribbon or selecting the skip control reveals the invitation; reduced-motion preferences shorten the transitions.
+
+The reveal card uses a content-driven vertical layout: the card and each line of invitation copy keep their natural height, and only opacity is animated for the text. This avoids the prior fixed-height flex layout changing to `auto` during the reveal, which could recenter and crowd text as it wrapped.

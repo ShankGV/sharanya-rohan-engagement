@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#122b24">
+    <meta name="theme-color" content="#12372d">
     <meta name="description" content="Sharanya & Rohan invite you to celebrate their engagement on Wednesday, 27 January 2027, at 7:00 PM at DSR Function Hall, Kadapa.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Sharanya & Rohan — Engagement Ceremony">
@@ -18,6 +18,29 @@
   </head>
   <body>
     <a class="skip-link" id="skip-to-celebration" href="#celebration">Skip to event details</a>
+    <section class="language-gate" id="language-gate" aria-labelledby="language-title">
+      <div class="gate-frame" aria-hidden="true"></div>
+      <div class="gate-content">
+        <svg class="gate-toran" viewBox="0 0 360 92" aria-hidden="true">
+          <path d="M22 18c54 4 88 17 158 18 70-1 104-14 158-18M22 18c41 18 49 40 56 60m-31-49c-2 17 6 27 19 34m2-25c-3 15 3 26 15 33m-6-33c-3 13 1 24 11 31m241-31c2 17-6 27-19 34m-2-25c3 15-3 26-15 33m6-33c3 13-1 24-11 31" />
+          <path d="M36 21q-12 9 2 17 12-9-2-17Zm32 18q-12 9 2 17 12-9-2-17Zm31 12q-12 9 2 17 12-9-2-17Zm225-30q12 9-2 17-12-9 2-17Zm-32 18q12 9-2 17-12-9 2-17Zm-31 12q12 9-2 17-12-9 2-17Z" />
+          <g class="toran-flowers"><circle cx="80" cy="27" r="4"/><circle cx="140" cy="34" r="4"/><circle cx="180" cy="36" r="5"/><circle cx="220" cy="34" r="4"/><circle cx="280" cy="27" r="4"/></g>
+        </svg>
+        <svg class="gate-kalash" viewBox="0 0 80 96" aria-hidden="true">
+          <path d="M39 7c-8 9-8 17-2 24m5-24c8 9 8 17 2 24M30 20c-11 3-16 12-17 23m37-23c11 3 16 12 17 23M18 45h44c0 25-8 37-22 37S18 70 18 45Zm-5 0h54M26 56h28M30 66h20" />
+          <path d="M35 7h10" />
+        </svg>
+        <p class="gate-eyebrow" data-i18n="languageEyebrow">A celebration of love and new beginnings</p>
+        <h1 id="language-title" tabindex="-1" data-i18n="languageWelcome">Welcome to the Engagement Celebration</h1>
+        <p class="gate-prompt" data-i18n="languagePrompt">Choose your preferred language.</p>
+        <div class="language-options" role="group" aria-labelledby="language-title">
+          <button class="language-option" type="button" data-language-choice="en" lang="en"><span>English</span><i aria-hidden="true">✦</i></button>
+          <button class="language-option" type="button" data-language-choice="te" lang="te"><span>తెలుగు</span><i aria-hidden="true">✦</i></button>
+          <button class="language-option" type="button" data-language-choice="kn" lang="kn"><span>ಕನ್ನಡ</span><i aria-hidden="true">✦</i></button>
+        </div>
+        <div class="gate-diya" aria-hidden="true"><span></span><i></i></div>
+      </div>
+    </section>
     <div class="page page--sealed" id="page">
       <header class="masthead">
         <a class="monogram" href="#welcome" aria-label="Sharanya and Rohan">S<span>&</span>R</a>
@@ -46,13 +69,23 @@
             <span class="ambient-star ambient-star--three">✧</span>
           </div>
 
+          <svg class="welcome-toran" viewBox="0 0 560 100" aria-hidden="true">
+            <path d="M12 12c104 3 139 39 268 41 129-2 164-38 268-41M12 12c54 23 62 47 70 76m-43-64c-4 18 4 31 18 40m6-29c-4 16 2 28 13 37m373-48c4 18-4 31-18 40m-6-29c4 16-2 28-13 37m61-53c-8 29-16 53-70 76" />
+            <path d="M32 17q-13 10 2 19 13-9-2-19Zm39 28q-13 10 2 19 13-9-2-19Zm45 20q-13 10 2 19 13-9-2-19Zm412-48q13 10-2 19-13-9 2-19Zm-39 28q13 10-2 19-13-9 2-19Zm-45 20q13 10-2 19-13-9 2-19Z" />
+            <g class="toran-flowers"><circle cx="145" cy="29" r="5"/><circle cx="205" cy="43" r="5"/><circle cx="280" cy="53" r="6"/><circle cx="355" cy="43" r="5"/><circle cx="415" cy="29" r="5"/></g>
+          </svg>
+          <div class="welcome-diyas" aria-hidden="true">
+            <span class="welcome-diya welcome-diya--left"><i></i><b></b></span>
+            <span class="welcome-diya welcome-diya--right"><i></i><b></b></span>
+          </div>
+
           <div class="welcome-copy">
             <p class="eyebrow eyebrow--light" data-i18n="welcomeEyebrow">A note from our families</p>
             <h1 id="envelope-title" data-i18n="envelopeTitle">A special invitation<br><em>awaits you.</em></h1>
           </div>
 
           <div class="envelope-stage" id="envelope-stage">
-            <div class="invitation-card" id="invitation-card" aria-label="Engagement invitation" inert>
+            <div class="invitation-card" id="invitation-card" role="region" tabindex="-1" aria-label="Engagement invitation" inert>
               <div class="card-frame">
                 <svg class="card-flourish" viewBox="0 0 160 42" aria-hidden="true">
                   <path d="M80 39C65 20 48 10 18 11m62 28c15-19 32-29 62-28M57 16c-7-10-17-10-22-4 7 3 10 7 11 13m68-9c7-10 17-10 22-4-7 3-10 7-11 13M80 39V8m0 15c-8-12-17-13-22-9 9 2 14 8 17 16m8-7c8-12 17-13 22-9-9 2-14 8-17 16"/>
@@ -60,16 +93,18 @@
                 </svg>
                 <p class="card-blessing" data-i18n="blessing">With the blessings of our families</p>
                 <p class="card-greeting" id="guest-greeting" aria-live="polite"></p>
+                <p class="card-warm-invitation" data-i18n="warmInvitation">You are warmly invited to celebrate this beautiful occasion with us.</p>
                 <h2 class="couple-names" aria-label="Sharanya & Rohan">
                   <span id="sharanya-name">Sharanya</span>
                   <i id="couple-ampersand" aria-hidden="true">&</i>
                   <span id="rohan-name">Rohan</span>
                 </h2>
-                <p class="card-message" data-i18n="invitationMessage">We joyfully invite you to celebrate<br>the beginning of our forever.</p>
+                <p class="card-message" data-i18n="invitationMessage">We joyfully invite you to celebrate the beginning of our forever.</p>
                 <div class="card-rule" aria-hidden="true"><span>✧</span></div>
                 <p class="card-event" id="card-event"></p>
                 <p class="card-date" id="card-date"></p>
-                <p class="card-venue" id="card-time"></p>
+                <p class="card-date" id="card-time"></p>
+                <p class="card-venue" id="card-venue"></p>
                 <p class="card-closing" data-i18n="cardClosing">Your presence will make our celebration even more special.</p>
                 <a class="card-continue" id="card-continue" href="#our-day"><span data-i18n="continue">Continue to the celebration</span> <span aria-hidden="true">↓</span></a>
               </div>

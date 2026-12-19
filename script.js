@@ -23,16 +23,21 @@ const TRANSLATIONS = Object.freeze({
     pageTitle: "Sharanya & Rohan — Engagement Ceremony",
     pageDescription: "Sharanya & Rohan invite you to celebrate their engagement on Wednesday, 27 January 2027, at 7:00 PM at DSR Function Hall, Kadapa.",
     shareDescription: "Join us to celebrate the engagement of Sharanya & Rohan.",
+    languageEyebrow: "A celebration of love and new beginnings",
+    languageWelcome: "Welcome to the Engagement Celebration",
+    languagePrompt: "Choose your preferred language.",
     languageLabel: "Choose language",
+    invitationCardAria: "Engagement invitation",
     skipPage: "Skip to event details",
     monogramLabel: "Sharanya and Rohan",
     mastheadNote: "A promise, a beginning, a lifetime",
     welcomeEyebrow: "A note from our families",
     envelopeTitle: "A special invitation<br><em>awaits you.</em>",
     blessing: "With the blessings of our families",
-    greetingGeneric: "You are warmly invited to celebrate this beautiful occasion with us.",
-    guestGreeting: (name) => `Dear ${name},\nYou are specially invited to celebrate this beautiful occasion with us.`,
-    invitationMessage: "“We joyfully invite you to celebrate<br>the beginning of our forever.”",
+    greetingGeneric: "",
+    guestGreeting: (name) => `Dear ${name},`,
+    warmInvitation: "You are warmly invited to celebrate this beautiful occasion with us.",
+    invitationMessage: "“We joyfully invite you to celebrate the beginning of our forever.”",
     cardClosing: "Your presence will make our celebration even more special.",
     continue: "Continue to the celebration",
     openingAria: "Pull the ribbon or tap to open your invitation",
@@ -78,16 +83,21 @@ const TRANSLATIONS = Object.freeze({
     pageTitle: "Sharanya & Rohan — నిశ్చితార్థ వేడుక",
     pageDescription: "Sharanya & Rohan నిశ్చితార్థ వేడుకకు మిమ్మల్ని ఆహ్వానిస్తున్నారు. బుధవారం, 27 జనవరి 2027, సాయంత్రం 7:00 PM, DSR ఫంక్షన్ హాల్, కడప.",
     shareDescription: "Sharanya & Rohan నిశ్చితార్థ వేడుకలో పాల్గొనండి.",
+    languageEyebrow: "ప్రేమ, కొత్త ఆరంభాల వేడుక",
+    languageWelcome: "నిశ్చితార్థ వేడుకకు స్వాగతం",
+    languagePrompt: "మీకు నచ్చిన భాషను ఎంచుకోండి.",
     languageLabel: "భాషను ఎంచుకోండి",
+    invitationCardAria: "నిశ్చితార్థ ఆహ్వానం",
     skipPage: "వేడుక వివరాలకు వెళ్లండి",
     monogramLabel: "Sharanya మరియు Rohan",
     mastheadNote: "ఒక వాగ్దానం · ఒక ఆరంభం · ఒక జీవితకాలం",
     welcomeEyebrow: "మా కుటుంబాల ఆశీస్సులతో",
     envelopeTitle: "మీ కోసం ఒక ప్రత్యేక ఆహ్వానం<br><em>ఎదురుచూస్తోంది.</em>",
     blessing: "మా కుటుంబాల ఆశీస్సులతో",
-    greetingGeneric: "ఈ ఆనంద వేడుకను మాతో కలిసి జరుపుకోవాలని మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము.",
-    guestGreeting: (name) => `ప్రియమైన ${name},\nఈ ప్రత్యేక సందర్భాన్ని మాతో కలిసి జరుపుకోవాలని మిమ్మల్ని ఆహ్వానిస్తున్నాము.`,
-    invitationMessage: "“మా కొత్త జీవిత ఆరంభాన్ని<br>మాతో కలిసి జరుపుకోవాలని సంతోషంగా ఆహ్వానిస్తున్నాము.”",
+    greetingGeneric: "",
+    guestGreeting: (name) => `ప్రియమైన ${name},`,
+    warmInvitation: "ఈ అందమైన సందర్భాన్ని మాతో కలిసి జరుపుకోవడానికి మీకు హృదయపూర్వక ఆహ్వానం.",
+    invitationMessage: "“మా కొత్త జీవిత ఆరంభాన్ని మాతో కలిసి ఆనందంగా జరుపుకోవాలని ఆహ్వానిస్తున్నాము.”",
     cardClosing: "మీ రాక మా వేడుకను మరింత ప్రత్యేకంగా మారుస్తుంది.",
     continue: "వేడుక వివరాలు చూడండి",
     openingAria: "రిబ్బన్‌ను లాగండి లేదా ఆహ్వానాన్ని తెరవడానికి తాకండి",
@@ -133,16 +143,21 @@ const TRANSLATIONS = Object.freeze({
     pageTitle: "Sharanya & Rohan — ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭ",
     pageDescription: "Sharanya & Rohan ಅವರ ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭಕ್ಕೆ ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ. ಬುಧವಾರ, 27 ಜನವರಿ 2027, ಸಂಜೆ 7:00 PM, DSR ಫಂಕ್ಷನ್ ಹಾಲ್, ಕಡಪ.",
     shareDescription: "Sharanya & Rohan ಅವರ ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭದಲ್ಲಿ ನಮ್ಮೊಂದಿಗೆ ಸೇರಿ.",
+    languageEyebrow: "ಪ್ರೀತಿ ಮತ್ತು ಹೊಸ ಆರಂಭಗಳ ಸಂಭ್ರಮ",
+    languageWelcome: "ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭಕ್ಕೆ ಸ್ವಾಗತ",
+    languagePrompt: "ನಿಮ್ಮ ಇಷ್ಟದ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
     languageLabel: "ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    invitationCardAria: "ನಿಶ್ಚಿತಾರ್ಥದ ಆಹ್ವಾನ",
     skipPage: "ಸಮಾರಂಭದ ವಿವರಗಳಿಗೆ ತೆರಳಿ",
     monogramLabel: "Sharanya ಮತ್ತು Rohan",
     mastheadNote: "ಒಂದು ಭರವಸೆ · ಒಂದು ಆರಂಭ · ಒಂದು ಜೀವನ",
     welcomeEyebrow: "ನಮ್ಮ ಕುಟುಂಬಗಳ ಆಶೀರ್ವಾದದೊಂದಿಗೆ",
     envelopeTitle: "ನಿಮಗಾಗಿ ಒಂದು ವಿಶೇಷ ಆಹ್ವಾನ<br><em>ಕಾಯುತ್ತಿದೆ.</em>",
     blessing: "ನಮ್ಮ ಕುಟುಂಬಗಳ ಆಶೀರ್ವಾದದೊಂದಿಗೆ",
-    greetingGeneric: "ಈ ಸಂತಸದ ಸಮಾರಂಭವನ್ನು ನಮ್ಮೊಂದಿಗೆ ಆಚರಿಸಲು ನಿಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತೇವೆ.",
-    guestGreeting: (name) => `ಪ್ರಿಯ ${name},\nಈ ವಿಶೇಷ ಸಂದರ್ಭವನ್ನು ನಮ್ಮೊಂದಿಗೆ ಆಚರಿಸಲು ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ.`,
-    invitationMessage: "“ನಮ್ಮ ಹೊಸ ಬದುಕಿನ ಆರಂಭವನ್ನು<br>ನಮ್ಮೊಂದಿಗೆ ಸಂತೋಷದಿಂದ ಆಚರಿಸಿ.”",
+    greetingGeneric: "",
+    guestGreeting: (name) => `ಪ್ರಿಯ ${name},`,
+    warmInvitation: "ಈ ಸುಂದರ ಸಂದರ್ಭವನ್ನು ನಮ್ಮೊಂದಿಗೆ ಆಚರಿಸಲು ನಿಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತೇವೆ.",
+    invitationMessage: "“ನಮ್ಮ ಹೊಸ ಬದುಕಿನ ಆರಂಭವನ್ನು ನಮ್ಮೊಂದಿಗೆ ಸಂತೋಷದಿಂದ ಆಚರಿಸಲು ಆಹ್ವಾನಿಸುತ್ತೇವೆ.”",
     cardClosing: "ನಿಮ್ಮ ಆಗಮನ ನಮ್ಮ ಸಂಭ್ರಮವನ್ನು ಇನ್ನಷ್ಟು ವಿಶೇಷವಾಗಿಸುತ್ತದೆ.",
     continue: "ಸಮಾರಂಭದ ವಿವರಗಳನ್ನು ನೋಡಿ",
     openingAria: "ರಿಬ್ಬನ್ ಎಳೆಯಿರಿ ಅಥವಾ ಆಹ್ವಾನ ತೆರೆಯಲು ಸ್ಪರ್ಶಿಸಿ",
@@ -191,6 +206,7 @@ const $ = (selector) => document.querySelector(selector);
 const page = $("#page");
 const ribbon = $("#ribbon-control");
 const celebration = $("#celebration");
+const languageGate = $("#language-gate");
 const eventStart = zonedDateTimeToUtc(INVITATION.localStart, INVITATION.timeZone);
 const eventEnd = zonedDateTimeToUtc(addLocalHours(INVITATION.localStart, INVITATION.durationHours), INVITATION.timeZone);
 const fullVenue = [
@@ -204,6 +220,7 @@ const shareStatus = $("#share-status");
 
 document.body.classList.add("is-sealed");
 let shareStatusKey = "";
+let openingComplete;
 
 function zonedDateTimeToUtc(localDateTime, timeZone) {
   const [date, time] = localDateTime.split("T");
@@ -282,6 +299,24 @@ let opened = false;
 let dragged = false;
 let pointerStart;
 
+function ensureLanguageFont(nextLanguage) {
+  if (nextLanguage === "te") {
+    return document.fonts.load('400 18px "Noto Sans Telugu"', "తెలుగు ఆహ్వానం");
+  }
+  if (nextLanguage === "kn") {
+    return document.fonts.load('400 18px "Noto Sans Kannada"', "ಕನ್ನಡ ಆಹ್ವಾನ");
+  }
+  return Promise.resolve();
+}
+
+function languageWasChosen() {
+  try {
+    return window.sessionStorage.getItem("invitation-language-selected") === "yes";
+  } catch {
+    return false;
+  }
+}
+
 function setLocalizedHtml(element, html) {
   element.innerHTML = html;
 }
@@ -345,11 +380,17 @@ function renderLanguage(nextLanguage, { updateUrl = false } = {}) {
     const value = copy[element.dataset.i18n];
     if (typeof value === "string") setLocalizedHtml(element, value);
   }
+  document.querySelectorAll("[data-language-choice]").forEach((button) => {
+    const selected = button.dataset.languageChoice === language;
+    button.classList.toggle("is-selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
 
   if (opened) $("#skip-opening span[data-i18n='skip']").textContent = copy.continue;
   $("#skip-to-celebration").textContent = copy.skipPage;
   $(".monogram").setAttribute("aria-label", copy.monogramLabel);
   languageSelect.setAttribute("aria-label", copy.languageLabel);
+  $("#invitation-card").setAttribute("aria-label", copy.invitationCardAria);
   $("#ribbon-control").setAttribute("aria-label", copy.openingAria);
   $("#calendar-link").setAttribute("aria-label", copy.calendarAria);
   $("#directions-link").setAttribute("aria-label", copy.directionsAria);
@@ -373,9 +414,8 @@ function renderLanguage(nextLanguage, { updateUrl = false } = {}) {
   $("#card-date").textContent = formatEventDate(language);
   $("#card-event").textContent = language === "en" ? INVITATION.occasion :
     language === "te" ? "నిశ్చితార్థ వేడుక" : "ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭ";
-  $("#card-time").textContent = language === "en"
-    ? `${INVITATION.time} · ${INVITATION.venue.name}, ${INVITATION.venue.city}`
-    : `${INVITATION.time} · ${INVITATION.venue.name}, ${INVITATION.venue.city}`;
+  $("#card-time").textContent = INVITATION.time;
+  $("#card-venue").textContent = `${copy.venueDisplay}\n${copy.venueLocation}`;
   $("#venue-name").textContent = copy.venueDisplay;
   $("#venue-address").textContent = copy.venueLocation;
 
@@ -473,19 +513,63 @@ function updateCountdown() {
 }
 
 function openInvitation(focusCard = true) {
-  if (opened) return;
+  if (opened) return openingComplete || Promise.resolve();
   opened = true;
-  celebration.inert = false;
-  document.body.classList.remove("is-sealed");
-  page.classList.add("is-opening");
-  const revealDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1250;
+  ribbon.disabled = true;
+  openingComplete = (async () => {
+    await ensureLanguageFont(language);
+    await document.fonts.ready;
+    return new Promise((resolve) => {
+      const finish = () => {
+        if (page.classList.contains("is-open")) return;
+        page.classList.remove("page--sealed", "is-opening");
+        page.classList.add("is-open");
+        celebration.inert = false;
+        $("#invitation-card").inert = false;
+        $("#skip-opening span[data-i18n='skip']").textContent = TRANSLATIONS[language].continue;
+        if (focusCard) $("#invitation-card").focus({ preventScroll: true });
+        resolve();
+      };
+
+      const onCardTransition = (event) => {
+        if (event.target !== $("#invitation-card") || event.propertyName !== "transform") return;
+        $("#invitation-card").removeEventListener("transitionend", onCardTransition);
+        finish();
+      };
+
+      $("#invitation-card").addEventListener("transitionend", onCardTransition);
+      document.body.classList.remove("is-sealed");
+      page.classList.add("is-opening");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(() => {
+        $("#invitation-card").removeEventListener("transitionend", onCardTransition);
+        finish();
+      }, reducedMotion ? 0 : 1500);
+    });
+  })();
+  return openingComplete;
+}
+
+let languageSelectionInProgress = false;
+async function selectLanguage(nextLanguage) {
+  if (languageSelectionInProgress) return;
+  languageSelectionInProgress = true;
+  document.querySelectorAll("[data-language-choice]").forEach((button) => {
+    button.disabled = true;
+  });
+  await ensureLanguageFont(nextLanguage);
+  renderLanguage(nextLanguage, { updateUrl: true });
+  try {
+    window.sessionStorage.setItem("invitation-language-selected", "yes");
+  } catch {
+    // The current selection still applies when storage is disabled.
+  }
+  document.body.classList.add("language-selected");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.setTimeout(() => {
-    page.classList.remove("page--sealed", "is-opening");
-    page.classList.add("is-open");
-    $("#invitation-card").inert = false;
-    $("#skip-opening span[data-i18n='skip']").textContent = TRANSLATIONS[language].continue;
-    if (focusCard) $("#skip-opening").focus({ preventScroll: true });
-  }, revealDelay);
+    languageGate.hidden = true;
+    ribbon.focus({ preventScroll: true });
+  }, reducedMotion ? 0 : 650);
 }
 
 function buildInvitationUrl() {
@@ -546,9 +630,13 @@ function initScrollReveal() {
   });
 }
 
-languageSelect.addEventListener("change", () => {
+languageSelect.addEventListener("change", async () => {
+  await ensureLanguageFont(languageSelect.value);
   renderLanguage(languageSelect.value, { updateUrl: true });
   updateCountdown();
+});
+document.querySelectorAll("[data-language-choice]").forEach((button) => {
+  button.addEventListener("click", () => selectLanguage(button.dataset.languageChoice));
 });
 $("#skip-opening").addEventListener("click", () => {
   if (opened) {
@@ -558,20 +646,21 @@ $("#skip-opening").addEventListener("click", () => {
     openInvitation();
   }
 });
-ribbon.addEventListener("click", openInvitation);
-$("#skip-to-celebration").addEventListener("click", (event) => {
+$("#skip-to-celebration").addEventListener("click", async (event) => {
   event.preventDefault();
+  if (!document.body.classList.contains("language-selected")) {
+    $("#language-title").focus();
+    return;
+  }
   if (opened) {
     $("#our-day").scrollIntoView();
     return;
   }
-  openInvitation(false);
-  const revealDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 40 : 1350;
-  window.setTimeout(() => {
-    $("#our-day").scrollIntoView();
-    $("#day-title").focus({ preventScroll: true });
-  }, revealDelay);
+  await openInvitation(false);
+  $("#our-day").scrollIntoView();
+  $("#day-title").focus({ preventScroll: true });
 });
+ribbon.addEventListener("click", () => openInvitation());
 ribbon.addEventListener("pointerdown", (event) => {
   pointerStart = { x: event.clientX, y: event.clientY };
   dragged = false;
@@ -625,3 +714,9 @@ renderLanguage(language);
 updateCountdown();
 countdownInterval = window.setInterval(updateCountdown, 1000);
 initScrollReveal();
+if (languageWasChosen()) {
+  ensureLanguageFont(language).then(() => {
+    document.body.classList.add("language-selected");
+    languageGate.hidden = true;
+  });
+}
