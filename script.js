@@ -445,7 +445,6 @@ function renderLanguage(nextLanguage, { updateUrl = false } = {}) {
   $("#card-event").textContent = language === "en" ? INVITATION.occasion :
     language === "te" ? "నిశ్చితార్థ వేడుక" : "ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭ";
   $("#card-time").textContent = INVITATION.time;
-  $("#card-venue").textContent = `${copy.venueDisplay}\n${copy.venueLocation}`;
   $("#venue-name").textContent = copy.venueDisplay;
   $("#venue-address").textContent = copy.venueLocation;
 
