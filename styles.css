@@ -1143,3 +1143,46 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 @media (max-width: 600px) { .language-options { width:min(78vw, 430px); } .language-options button { min-height:54px; padding:.7rem .55rem; } }
 
 /* COHESIVE_GEOMETRY_LOCK_20261219y */
+
+
+/* FINAL DATE COMPOSITION: weekday above; month, day and year on one baseline. */
+.date-reveal .date-composition {
+  display:grid !important;
+  grid-template-columns:max-content max-content max-content !important;
+  grid-template-rows:auto auto !important;
+  align-items:center !important;
+  justify-content:center !important;
+  column-gap:clamp(.45rem,2.5vw,.9rem) !important;
+  row-gap:0 !important;
+  text-align:center !important;
+}
+.date-reveal .date-weekday {
+  grid-column:1 / 4 !important;
+  grid-row:1 !important;
+  align-self:center !important;
+  margin:0 0 .55rem !important;
+}
+.date-reveal .date-month {
+  grid-column:1 !important;
+  grid-row:2 !important;
+  align-self:center !important;
+  font-size:clamp(1.05rem,4.5vw,1.45rem) !important;
+  line-height:1.1 !important;
+}
+.date-reveal .date-day {
+  grid-column:2 !important;
+  grid-row:2 !important;
+  align-self:center !important;
+  font-size:clamp(4.2rem,17vw,6rem) !important;
+  line-height:.9 !important;
+  letter-spacing:-.07em !important;
+}
+.date-reveal .date-year {
+  grid-column:3 !important;
+  grid-row:2 !important;
+  align-self:center !important;
+  margin:0 !important;
+  font-size:clamp(.78rem,3.2vw,.95rem) !important;
+  line-height:1.1 !important;
+  letter-spacing:.04em !important;
+}
