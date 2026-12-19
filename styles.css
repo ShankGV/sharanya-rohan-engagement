@@ -193,7 +193,7 @@ button:focus-visible, a:focus-visible, .invitation-card:focus-visible { outline:
   overscroll-behavior: contain;
   scrollbar-color: rgba(135, 102, 48, .5) transparent;
   scrollbar-width: thin;
-  transition: transform 1100ms cubic-bezier(.2,.8,.2,1), opacity 700ms ease, filter 700ms ease;
+  transition: transform 650ms cubic-bezier(.2,.8,.2,1), opacity 420ms ease, filter 420ms ease;
 }
 .invitation-card::before { position: absolute; inset: 5px; border: 1px solid rgba(182, 149, 90, .32); content: ""; pointer-events: none; }
 .card-frame {
@@ -351,7 +351,7 @@ button:focus-visible, a:focus-visible, .invitation-card:focus-visible { outline:
   visibility: visible;
   filter: drop-shadow(0 0 24px rgba(220, 191, 131, .2));
 }
-.page.is-opening .invitation-card { transition-delay: 150ms; }
+.page.is-opening .invitation-card { transition-delay: 0ms; }
 .page.is-opening .ribbon-control { pointer-events: none; }
 .page.is-opening .opening-controls,
 .page.is-opening .welcome-copy,
@@ -371,19 +371,8 @@ button:focus-visible, a:focus-visible, .invitation-card:focus-visible { outline:
   visibility: hidden;
   pointer-events: none;
 }
-.page.is-open .welcome-toran { opacity: .12; }
-.page.is-open .card-frame > * { animation: text-reveal 420ms both; }
-.page.is-open .card-frame > *:nth-child(1) { animation-delay: 40ms; }
-.page.is-open .card-frame > *:nth-child(2) { animation-delay: 80ms; }
-.page.is-open .card-frame > *:nth-child(3) { animation-delay: 120ms; }
-.page.is-open .card-frame > *:nth-child(4) { animation-delay: 160ms; }
-.page.is-open .card-frame > *:nth-child(5) { animation-delay: 200ms; }
-.page.is-open .card-frame > *:nth-child(6) { animation-delay: 240ms; }
-.page.is-open .card-frame > *:nth-child(7) { animation-delay: 280ms; }
-.page.is-open .card-frame > *:nth-child(8) { animation-delay: 320ms; }
-.page.is-open .card-frame > *:nth-child(9) { animation-delay: 360ms; }
-.page.is-open .card-frame > *:nth-child(10) { animation-delay: 400ms; }
-.page.is-open .card-frame > *:nth-child(11) { animation-delay: 440ms; }
+.page.is-open .welcome-toran, .page.is-open .welcome-diyas { opacity:0; visibility:hidden; }
+.page.is-open .card-frame > * { animation:none; opacity:1; }
 
 .celebration { opacity: 1; transition: opacity 650ms ease; }
 .page--sealed .celebration { position: absolute; inset-inline: 0; width: auto; visibility: hidden; opacity: 0; pointer-events: none; }
@@ -584,7 +573,7 @@ button:focus-visible, a:focus-visible, .invitation-card:focus-visible { outline:
 }
 
 .masthead { align-items: flex-start; }
-.language-picker { position: absolute; z-index: 8; top: max(2.4rem, calc(env(safe-area-inset-top) + 1.8rem)); right: 1.15rem; }
+.language-picker { position: absolute; z-index: 8; top: max(.55rem, env(safe-area-inset-top)); right: 1rem; }
 .language-picker select {
   min-width: 118px;
   min-height: 46px;
@@ -730,7 +719,9 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 .card-rule { color: #a74b43; }
 .card-rule::before, .card-rule::after { background: rgba(167, 75, 67, .42); }
 .card-continue { border-color: rgba(167, 75, 67, .5); color: #7d3032; transition: background .25s ease, color .25s ease, transform .25s ease; }
-.card-continue:hover { color: #fffaf0; background: #7d3032; transform: translateY(-1px); }
+.card-continue:active { color:#375345; background:rgba(55,83,69,.08); transform:scale(.985); }
+@media (hover:hover) and (pointer:fine) { .card-continue:hover { color:#375345; background:rgba(55,83,69,.08); transform:translateY(-1px); } }
+.card-continue:focus-visible { outline:2px solid #b99652; outline-offset:3px; }
 .chapter { border-block: 1px solid rgba(171, 130, 62, .25); }
 .chapter::before, .chapter::after { background: linear-gradient(transparent, rgba(167, 75, 67, .45), transparent); }
 .countdown-section { background: radial-gradient(ellipse at 50% 50%, rgba(143, 59, 49, .22), transparent 54%), linear-gradient(117deg, #102d25, #194537 57%, #18372e); }
@@ -809,7 +800,7 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 
 
 
-/* COHESIVE_GEOMETRY_LOCK_20261219g: ceremonial motion and cache-verified interaction styles. */
+/* COHESIVE_GEOMETRY_LOCK_20261219h: ceremonial motion and cache-verified interaction styles. */
 #our-day { scroll-margin-top: 5rem; }
 .opening-halo {
   position:absolute; z-index:2; top:48%; left:50%; width:22px; height:22px;
@@ -881,3 +872,26 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
   background: linear-gradient(180deg, #102d25 0%, #102d25 84%, rgba(16,45,37,.96) 100%);
   box-shadow: 0 4px 14px rgba(0,0,0,.12);
 }
+
+/* Progressive invitation details and compact mobile header. */
+@media (max-width:699px) {
+ .masthead { min-height:58px; align-items:center; padding:max(.55rem,env(safe-area-inset-top)) 1rem .55rem; }
+ .masthead-date,.masthead-note { display:none; }
+ .language-picker { top:max(.45rem,env(safe-area-inset-top)); right:.85rem; }
+ .language-picker select { min-width:108px; min-height:40px; padding:.35rem 1.6rem .35rem .65rem; font-size:.92rem; }
+ .welcome { padding-top:max(5.3rem,calc(env(safe-area-inset-top) + 4.2rem)); }
+ .welcome-diyas { display:none; }
+ .page.is-open .invitation-card,.page.is-opening .invitation-card { top:calc(50% + 38px); max-height:calc(100svh - 8.5rem); }
+}
+.date-reveal[hidden],.venue-details[hidden] { display:none !important; }
+.date-reveal,.venue-details { opacity:0; transform:translateY(12px); }
+.date-reveal.is-revealed,.venue-details.is-revealed { animation:detail-unveil 720ms cubic-bezier(.2,.75,.25,1) both; }
+@keyframes detail-unveil { from{opacity:0;transform:translateY(16px);filter:blur(3px)} to{opacity:1;transform:translateY(0);filter:blur(0)} }
+.venue-copy { position:relative; }
+.venue-teaser { max-width:28rem; margin:1.2rem auto 1.5rem; color:#666456; font-size:1.1rem; line-height:1.7; }
+.venue-reveal-button { display:inline-flex; min-height:58px; align-items:center; justify-content:center; gap:.75rem; padding:.85rem 1.3rem; border:1px solid #b99652; color:#294a3b; background:rgba(255,250,238,.45); font:inherit; cursor:pointer; transition:background .3s ease,transform .3s ease,box-shadow .3s ease; }
+.venue-reveal-button:active { transform:scale(.98); }
+@media (hover:hover) and (pointer:fine) { .venue-reveal-button:hover { background:#f6ecd7; box-shadow:0 8px 22px rgba(74,54,30,.08); transform:translateY(-2px); } }
+.venue-reveal-icon { color:#ad8a48; font-size:1.3rem; }
+.venue-reveal-button:disabled { opacity:.75; cursor:default; }
+@media (prefers-reduced-motion:reduce) { .date-reveal.is-revealed,.venue-details.is-revealed { animation:none; opacity:1; transform:none; filter:none; } }

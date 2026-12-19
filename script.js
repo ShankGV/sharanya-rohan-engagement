@@ -39,6 +39,10 @@ const TRANSLATIONS = Object.freeze({
     warmInvitation: "You are warmly invited to celebrate this beautiful occasion with us.",
     invitationMessage: "“We joyfully invite you to celebrate the beginning of our forever.”",
     cardClosing: "Your presence will make our celebration even more special.",
+    placeAwaiting: "A special place awaits. Discover it inside.",
+    venueTeaser: "We have one last detail to share. Tap below when you are ready.",
+    venueReveal: "Unveil the venue",
+    venueRevealed: "The place where we begin our forever",
     continue: "Continue to the celebration",
     openingAria: "Pull the ribbon or tap to open your invitation",
     openingHint: "Pull the ribbon to open your invitation · Tap to open",
@@ -104,6 +108,10 @@ const TRANSLATIONS = Object.freeze({
     warmInvitation: "ఈ అందమైన సందర్భాన్ని మాతో కలిసి జరుపుకోవడానికి మీకు హృదయపూర్వక ఆహ్వానం.",
     invitationMessage: "“మా కొత్త జీవిత ఆరంభాన్ని మాతో కలిసి ఆనందంగా జరుపుకోవాలని ఆహ్వానిస్తున్నాము.”",
     cardClosing: "మీ రాక మా వేడుకను మరింత ప్రత్యేకంగా మారుస్తుంది.",
+    placeAwaiting: "ఒక ప్రత్యేకమైన ప్రదేశం మీ కోసం వేచి ఉంది. లోపల తెలుసుకోండి.",
+    venueTeaser: "మేము చివరి ఒక వివరాన్ని మీతో పంచుకోవాలి. సిద్ధమైనప్పుడు నొక్కండి.",
+    venueReveal: "వేదికను ఆవిష్కరించండి",
+    venueRevealed: "మన కొత్త ప్రయాణం ప్రారంభమయ్యే ప్రదేశం",
     continue: "వేడుక వివరాలు చూడండి",
     openingAria: "రిబ్బన్‌ను లాగండి లేదా ఆహ్వానాన్ని తెరవడానికి తాకండి",
     openingHint: "ఆహ్వానాన్ని తెరవడానికి రిబ్బన్‌ను లాగండి · తాకినా తెరుచుకుంటుంది",
@@ -169,6 +177,10 @@ const TRANSLATIONS = Object.freeze({
     warmInvitation: "ಈ ಸುಂದರ ಸಂದರ್ಭವನ್ನು ನಮ್ಮೊಂದಿಗೆ ಆಚರಿಸಲು ನಿಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತೇವೆ.",
     invitationMessage: "“ನಮ್ಮ ಹೊಸ ಬದುಕಿನ ಆರಂಭವನ್ನು ನಮ್ಮೊಂದಿಗೆ ಸಂತೋಷದಿಂದ ಆಚರಿಸಲು ಆಹ್ವಾನಿಸುತ್ತೇವೆ.”",
     cardClosing: "ನಿಮ್ಮ ಆಗಮನ ನಮ್ಮ ಸಂಭ್ರಮವನ್ನು ಇನ್ನಷ್ಟು ವಿಶೇಷವಾಗಿಸುತ್ತದೆ.",
+    placeAwaiting: "ಒಂದು ವಿಶೇಷ ಸ್ಥಳ ನಿಮಗಾಗಿ ಕಾಯುತ್ತಿದೆ. ಒಳಗೆ ತಿಳಿದುಕೊಳ್ಳಿ.",
+    venueTeaser: "ನಿಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲು ಇನ್ನೊಂದು ಕೊನೆಯ ವಿವರವಿದೆ. ಸಿದ್ಧರಾದಾಗ ಒತ್ತಿರಿ.",
+    venueReveal: "ಸ್ಥಳವನ್ನು ಅನಾವರಣಗೊಳಿಸಿ",
+    venueRevealed: "ನಮ್ಮ ಹೊಸ ಆರಂಭದ ಸ್ಥಳ"
     continue: "ಸಮಾರಂಭದ ವಿವರಗಳನ್ನು ನೋಡಿ",
     openingAria: "ರಿಬ್ಬನ್ ಎಳೆಯಿರಿ ಅಥವಾ ಆಹ್ವಾನ ತೆರೆಯಲು ಸ್ಪರ್ಶಿಸಿ",
     openingHint: "ಆಹ್ವಾನ ತೆರೆಯಲು ರಿಬ್ಬನ್ ಎಳೆಯಿರಿ · ಸ್ಪರ್ಶಿಸಿದರೂ ತೆರೆಯುತ್ತದೆ",
@@ -557,40 +569,33 @@ function openInvitation(focusCard = true) {
   if (opened) return openingComplete || Promise.resolve();
   opened = true;
   ribbon.disabled = true;
-  openingComplete = (async () => {
-    await ensureLanguageFont(language);
-    await document.fonts.ready;
-    return new Promise((resolve) => {
-      const finish = () => {
-        if (page.classList.contains("is-open")) return;
-        page.classList.remove("page--sealed", "is-opening");
-        page.classList.add("is-open");
-        celebration.inert = false;
-        $("#invitation-card").inert = false;
-        const openingControls = $(".opening-controls");
-        openingControls.inert = true;
-        openingControls.setAttribute("aria-hidden", "true");
-        if (focusCard) $("#invitation-card").focus({ preventScroll: true });
-        resolve();
-      };
-
-      const onCardTransition = (event) => {
-        if (event.target !== $("#invitation-card") || event.propertyName !== "transform") return;
-        $("#invitation-card").removeEventListener("transitionend", onCardTransition);
-        finish();
-      };
-
-      $("#invitation-card").addEventListener("transitionend", onCardTransition);
-      document.body.classList.remove("is-sealed");
-      createOpeningBurst();
-      page.classList.add("is-opening");
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.setTimeout(() => {
-        $("#invitation-card").removeEventListener("transitionend", onCardTransition);
-        finish();
-      }, reducedMotion ? 0 : 1500);
-    });
-  })();
+  document.body.classList.remove("is-sealed");
+  createOpeningBurst();
+  page.classList.add("is-opening");
+  openingComplete = new Promise((resolve) => {
+    const finish = () => {
+      if (page.classList.contains("is-open")) return;
+      page.classList.remove("page--sealed", "is-opening");
+      page.classList.add("is-open");
+      celebration.inert = false;
+      $("#invitation-card").inert = false;
+      const controls = $(".opening-controls");
+      controls.inert = true;
+      controls.setAttribute("aria-hidden", "true");
+      if (focusCard) $("#invitation-card").focus({ preventScroll: true });
+      resolve();
+    };
+    const onTransition = (event) => {
+      if (event.target !== $("#invitation-card") || event.propertyName !== "opacity") return;
+      $("#invitation-card").removeEventListener("transitionend", onTransition);
+      finish();
+    };
+    $("#invitation-card").addEventListener("transitionend", onTransition);
+    window.setTimeout(() => {
+      $("#invitation-card").removeEventListener("transitionend", onTransition);
+      finish();
+    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 520);
+  });
   return openingComplete;
 }
 
@@ -755,6 +760,9 @@ diyaButton.addEventListener("click", () => {
   diyaButton.classList.add("is-lit");
   diyaButton.querySelector(".diya-label").textContent = TRANSLATIONS[language].diyaDone;
   diyaStatus.textContent = TRANSLATIONS[language].diyaLit;
+  const dateReveal = $("#date-reveal");
+  dateReveal.hidden = false;
+  dateReveal.classList.add("is-revealed");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reducedMotion) {
     for (let index = 0; index < 14; index += 1) {
@@ -788,6 +796,19 @@ blessingsButton.addEventListener("click", () => {
       window.setTimeout(() => petal.remove(), 2600);
     }
   }
+});
+
+$("#venue-reveal-button").addEventListener("click", () => {
+  const button = $("#venue-reveal-button");
+  const details = $("#venue-details");
+  if (button.disabled) return;
+  button.disabled = true;
+  button.classList.add("is-unveiling");
+  window.setTimeout(() => {
+    details.hidden = false;
+    details.classList.add("is-revealed");
+    button.hidden = true;
+  }, 260);
 });
 
 $("#copy-button").addEventListener("click", copyInvitationLink);

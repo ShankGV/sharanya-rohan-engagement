@@ -13,8 +13,8 @@
     <link rel="canonical" href="https://shankgv.github.io/sharanya-rohan-engagement/">
     <title>Sharanya & Rohan — Engagement Ceremony</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261219g">
-    <script src="script.js?v=20261219g" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261219h">
+    <script src="script.js?v=20261219h" defer></script>
   </head>
   <body>
     <a class="skip-link" id="skip-to-celebration" href="#celebration">Skip to event details</a>
@@ -104,8 +104,8 @@
                 <p class="card-event" id="card-event"></p>
                 <p class="card-date" id="card-date"></p>
                 <p class="card-date" id="card-time"></p>
-                <p class="card-venue" id="card-venue"></p>
                 <p class="card-closing" data-i18n="cardClosing">Your presence will make our celebration even more special.</p>
+                <p class="card-closing" data-i18n="placeAwaiting">A special place awaits. Discover it inside.</p>
                 <a class="card-continue" id="card-continue" href="#our-day"><span data-i18n="continue">Continue to the celebration</span> <span aria-hidden="true">↓</span></a>
               </div>
             </div>
@@ -116,7 +116,6 @@
               <div class="envelope-front"></div>
               <div class="envelope-flap"></div>
               <div class="envelope-highlight"></div>
-              <span class="envelope-monogram">S <i>&</i> R</span>
               <span class="envelope-border"></span>
             </div>
 
@@ -162,6 +161,7 @@
               </button>
               <p class="diya-status" id="diya-status" aria-live="polite"></p>
             </div>
+            <div class="date-reveal" id="date-reveal" hidden>
             <div class="date-composition">
               <span class="date-weekday" id="date-weekday"></span>
               <span class="date-day" id="date-day"></span>
@@ -173,6 +173,7 @@
               <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13" rx="1.5"/><path d="M6 2v4m8-4v4M3 8h14"/></svg>
               <span data-i18n="calendar">Add to Calendar</span>
             </a>
+            </div>        </a>
           </section>
 
           <section class="countdown-section" aria-labelledby="countdown-title">
@@ -205,14 +206,21 @@
             </div>
             <div class="venue-copy">
               <p class="eyebrow" data-i18n="venueEyebrow">A place for our people</p>
-              <h2 id="venue-title" data-i18n="venueTitle">Meet us in<br><em>Kadapa.</em></h2>
-              <div class="venue-divider" aria-hidden="true"><span></span><i>✧</i><span></span></div>
-              <p class="venue-name" id="venue-name"></p>
-              <p class="venue-address" id="venue-address"></p>
-              <a class="directions-link" id="directions-link" href="#" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="directions">Get Directions</span> <span aria-hidden="true">↗</span>
-              </a>
-              <p class="venue-note" data-i18n="venueNote">We look forward to welcoming you.</p>
+              <h2 id="venue-title" data-i18n="venueTitle">A little<br><em>mystery.</em></h2>
+              <p class="venue-teaser" data-i18n="venueTeaser">We have one last detail to share. Tap below when you are ready.</p>
+              <button class="venue-reveal-button" id="venue-reveal-button" type="button">
+                <span class="venue-reveal-icon" aria-hidden="true">✧</span>
+                <span data-i18n="venueReveal">Unveil the venue</span>
+              </button>
+              <div class="venue-details" id="venue-details" hidden>
+                <div class="venue-divider" aria-hidden="true"><span></span><i>✧</i><span></span></div>
+                <p class="venue-name" id="venue-name"></p>
+                <p class="venue-address" id="venue-address"></p>
+                <a class="directions-link" id="directions-link" href="#" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="directions">Get Directions</span> <span aria-hidden="true">↗</span>
+                </a>
+                <p class="venue-note" data-i18n="venueNote">We look forward to welcoming you.</p>
+              </div>
             </div>
           </section>
 
