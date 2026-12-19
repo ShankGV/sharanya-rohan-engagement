@@ -1,9 +1,10 @@
 "use strict";
 
 const INVITATION = Object.freeze({
-  couple: Object.freeze({ first: "Sharanya", second: "Roshan" }),
+  couple: Object.freeze({ first: "Sharanya", second: "Rohan" }),
   occasion: "Engagement Ceremony",
-  startsAt: "2027-01-27T13:30:00Z",
+  localStart: "2027-01-27T19:00:00",
+  time: "7:00 PM",
   timeZone: "Asia/Kolkata",
   durationHours: 2,
   venue: Object.freeze({
@@ -11,121 +12,439 @@ const INVITATION = Object.freeze({
     city: "Kadapa",
     state: "Andhra Pradesh",
     country: "India",
-    mapsQuery: "DSR Function Hall, Kadapa, Andhra Pradesh, India"
+    mapsQuery: "DSR Function Hall Kadapa Andhra Pradesh"
   }),
-  description: "Join Sharanya and Roshan to celebrate the beginning of their forever.",
-  canonicalUrl: "https://shankgv.github.io/"
+  description: "Join us to celebrate the engagement of Sharanya & Rohan.",
+  canonicalUrl: "https://shankgv.github.io/sharanya-roshan-engagement/"
 });
 
-const eventStart = new Date(INVITATION.startsAt);
-const eventEnd = new Date(eventStart.getTime() + INVITATION.durationHours * 60 * 60 * 1000);
+const TRANSLATIONS = Object.freeze({
+  en: Object.freeze({
+    pageTitle: "Sharanya & Rohan — Engagement Ceremony",
+    pageDescription: "Sharanya & Rohan invite you to celebrate their engagement on Wednesday, 27 January 2027, at 7:00 PM at DSR Function Hall, Kadapa.",
+    shareDescription: "Join us to celebrate the engagement of Sharanya & Rohan.",
+    languageLabel: "Choose language",
+    skipPage: "Skip to event details",
+    monogramLabel: "Sharanya and Rohan",
+    mastheadNote: "A promise, a beginning, a lifetime",
+    welcomeEyebrow: "A note from our families",
+    envelopeTitle: "A special invitation<br><em>awaits you.</em>",
+    blessing: "With the blessings of our families",
+    greetingGeneric: "You are warmly invited to celebrate this beautiful occasion with us.",
+    guestGreeting: (name) => `Dear ${name},\nYou are specially invited to celebrate this beautiful occasion with us.`,
+    invitationMessage: "“We joyfully invite you to celebrate<br>the beginning of our forever.”",
+    cardClosing: "Your presence will make our celebration even more special.",
+    continue: "Continue to the celebration",
+    openingAria: "Pull the ribbon or tap to open your invitation",
+    openingHint: "Pull the ribbon to open your invitation · Tap to open",
+    skip: "Skip to invitation",
+    welcomeCaption: "A celebration of two hearts, held close by many.",
+    dayEyebrow: "The beginning of forever",
+    dayTitle: "Our <em>special</em> day",
+    dayIntro: "Some moments ask to be shared. This is one of ours.<br>Join us as we celebrate a new beginning.",
+    calendar: "Add to Calendar",
+    calendarAria: "Add Sharanya and Rohan's engagement ceremony to Google Calendar",
+    countdownEyebrow: "Until the day we say yes",
+    countdownTitle: "A little closer<br>to <em>always.</em>",
+    countdownNote: "Every second brings us closer to a day we’ll hold forever.",
+    days: "Days",
+    hours: "Hours",
+    minutes: "Minutes",
+    seconds: "Seconds",
+    countdownAria: (days, hours, minutes, seconds) => `${days} days, ${hours} hours, ${minutes} minutes, ${seconds} seconds remaining`,
+    eventNowTitle: "Our day is<br><em>here.</em>",
+    eventNowNote: "Our celebration is underway. We’re so glad you’re here.",
+    eventPassedTitle: "A day held<br><em>forever.</em>",
+    eventPassedNote: "With grateful hearts, thank you for celebrating this beautiful beginning with us.",
+    venueEyebrow: "A place for our people",
+    venueTitle: "Meet us in<br><em>Kadapa.</em>",
+    directions: "Get Directions",
+    directionsAria: "Get Google Maps directions to DSR Function Hall, Kadapa",
+    venueDisplay: "DSR Function Hall",
+    venueLocation: "Kadapa, Andhra Pradesh, India",
+    venueNote: "We look forward to welcoming you.",
+    farewellEyebrow: "Held close, shared with love",
+    farewellCopy: "A little love goes a long way. Share the joy with someone dear.",
+    share: "Share Invitation",
+    shareAria: "Share Sharanya and Rohan's engagement invitation",
+    copy: "Copy invitation link",
+    copied: "Invitation link copied.",
+    copyError: "Copy isn’t available right now. Select and copy the page address from your browser.",
+    shareError: "Sharing isn’t available right now. You can copy the invitation link instead.",
+    genericShare: "You are invited to celebrate Sharanya & Rohan.",
+    footer: "Made with love · Kadapa, Andhra Pradesh"
+  }),
+  te: Object.freeze({
+    pageTitle: "Sharanya & Rohan — నిశ్చితార్థ వేడుక",
+    pageDescription: "Sharanya & Rohan నిశ్చితార్థ వేడుకకు మిమ్మల్ని ఆహ్వానిస్తున్నారు. బుధవారం, 27 జనవరి 2027, సాయంత్రం 7:00 PM, DSR ఫంక్షన్ హాల్, కడప.",
+    shareDescription: "Sharanya & Rohan నిశ్చితార్థ వేడుకలో పాల్గొనండి.",
+    languageLabel: "భాషను ఎంచుకోండి",
+    skipPage: "వేడుక వివరాలకు వెళ్లండి",
+    monogramLabel: "Sharanya మరియు Rohan",
+    mastheadNote: "ఒక వాగ్దానం · ఒక ఆరంభం · ఒక జీవితకాలం",
+    welcomeEyebrow: "మా కుటుంబాల ఆశీస్సులతో",
+    envelopeTitle: "మీ కోసం ఒక ప్రత్యేక ఆహ్వానం<br><em>ఎదురుచూస్తోంది.</em>",
+    blessing: "మా కుటుంబాల ఆశీస్సులతో",
+    greetingGeneric: "ఈ ఆనంద వేడుకను మాతో కలిసి జరుపుకోవాలని మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము.",
+    guestGreeting: (name) => `ప్రియమైన ${name},\nఈ ప్రత్యేక సందర్భాన్ని మాతో కలిసి జరుపుకోవాలని మిమ్మల్ని ఆహ్వానిస్తున్నాము.`,
+    invitationMessage: "“మా కొత్త జీవిత ఆరంభాన్ని<br>మాతో కలిసి జరుపుకోవాలని సంతోషంగా ఆహ్వానిస్తున్నాము.”",
+    cardClosing: "మీ రాక మా వేడుకను మరింత ప్రత్యేకంగా మారుస్తుంది.",
+    continue: "వేడుక వివరాలు చూడండి",
+    openingAria: "రిబ్బన్‌ను లాగండి లేదా ఆహ్వానాన్ని తెరవడానికి తాకండి",
+    openingHint: "ఆహ్వానాన్ని తెరవడానికి రిబ్బన్‌ను లాగండి · తాకినా తెరుచుకుంటుంది",
+    skip: "ఆహ్వానాన్ని నేరుగా చూడండి",
+    welcomeCaption: "అనురాగంతో కలిసిన రెండు మనసుల వేడుక.",
+    dayEyebrow: "ఒక అందమైన ఆరంభం",
+    dayTitle: "మా <em>ప్రత్యేకమైన</em> రోజు",
+    dayIntro: "కొన్ని క్షణాలు అందరితో పంచుకోవాలనిపిస్తాయి. ఇది అలాంటి సందర్భం.<br>మా కొత్త ఆరంభాన్ని జరుపుకోవడానికి రండి.",
+    calendar: "క్యాలెండర్‌లో చేర్చండి",
+    calendarAria: "Sharanya మరియు Rohan నిశ్చితార్థ వేడుకను Google క్యాలెండర్‌లో చేర్చండి",
+    countdownEyebrow: "మా ప్రత్యేక రోజు కోసం",
+    countdownTitle: "ప్రతి క్షణం<br><em>మమ్మల్ని చేరువ చేస్తోంది.</em>",
+    countdownNote: "మరచిపోలేని ఆ రోజు కోసం ప్రతి క్షణం ఎదురుచూస్తున్నాము.",
+    days: "రోజులు",
+    hours: "గంటలు",
+    minutes: "నిమిషాలు",
+    seconds: "సెకన్లు",
+    countdownAria: (days, hours, minutes, seconds) => `${days} రోజులు, ${hours} గంటలు, ${minutes} నిమిషాలు, ${seconds} సెకన్లు మిగిలి ఉన్నాయి`,
+    eventNowTitle: "మా వేడుక<br><em>ఇప్పుడే.</em>",
+    eventNowNote: "మా వేడుక మొదలైంది. మీరు మాతో ఉండటం ఎంతో ఆనందం.",
+    eventPassedTitle: "మరచిపోలేని<br><em>మధుర జ్ఞాపకం.</em>",
+    eventPassedNote: "మా ఆనందంలో భాగమైనందుకు హృదయపూర్వక ధన్యవాదాలు.",
+    venueEyebrow: "మనవారందరి కలయిక",
+    venueTitle: "కడపలో<br><em>కలుద్దాం.</em>",
+    directions: "దారి చూపించండి",
+    directionsAria: "DSR ఫంక్షన్ హాల్, కడపకు Google మ్యాప్స్‌లో దారి చూపించండి",
+    venueDisplay: "DSR ఫంక్షన్ హాల్",
+    venueLocation: "కడప, ఆంధ్రప్రదేశ్, భారతదేశం",
+    venueNote: "మీ రాక కోసం ఎదురుచూస్తున్నాము.",
+    farewellEyebrow: "మనసుకు దగ్గరగా, ప్రేమతో పంచుకుంటూ",
+    farewellCopy: "ఈ ఆనందాన్ని మీ ఆత్మీయులతో కూడా పంచుకోండి.",
+    share: "ఆహ్వానాన్ని పంచుకోండి",
+    shareAria: "Sharanya మరియు Rohan నిశ్చితార్థ ఆహ్వానాన్ని పంచుకోండి",
+    copy: "ఆహ్వాన లింక్‌ను కాపీ చేయండి",
+    copied: "ఆహ్వాన లింక్ కాపీ చేయబడింది.",
+    copyError: "ఇక్కడ కాపీ చేయడం సాధ్యం కాలేదు. బ్రౌజర్‌లోని పేజీ చిరునామాను కాపీ చేయండి.",
+    shareError: "ప్రస్తుతం పంచుకోవడం సాధ్యం కాలేదు. ఆహ్వాన లింక్‌ను కాపీ చేయండి.",
+    genericShare: "Sharanya & Rohan నిశ్చితార్థ వేడుకకు మిమ్మల్ని ఆహ్వానిస్తున్నాము.",
+    footer: "ప్రేమతో · కడప, ఆంధ్రప్రదేశ్"
+  }),
+  kn: Object.freeze({
+    pageTitle: "Sharanya & Rohan — ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭ",
+    pageDescription: "Sharanya & Rohan ಅವರ ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭಕ್ಕೆ ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ. ಬುಧವಾರ, 27 ಜನವರಿ 2027, ಸಂಜೆ 7:00 PM, DSR ಫಂಕ್ಷನ್ ಹಾಲ್, ಕಡಪ.",
+    shareDescription: "Sharanya & Rohan ಅವರ ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭದಲ್ಲಿ ನಮ್ಮೊಂದಿಗೆ ಸೇರಿ.",
+    languageLabel: "ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    skipPage: "ಸಮಾರಂಭದ ವಿವರಗಳಿಗೆ ತೆರಳಿ",
+    monogramLabel: "Sharanya ಮತ್ತು Rohan",
+    mastheadNote: "ಒಂದು ಭರವಸೆ · ಒಂದು ಆರಂಭ · ಒಂದು ಜೀವನ",
+    welcomeEyebrow: "ನಮ್ಮ ಕುಟುಂಬಗಳ ಆಶೀರ್ವಾದದೊಂದಿಗೆ",
+    envelopeTitle: "ನಿಮಗಾಗಿ ಒಂದು ವಿಶೇಷ ಆಹ್ವಾನ<br><em>ಕಾಯುತ್ತಿದೆ.</em>",
+    blessing: "ನಮ್ಮ ಕುಟುಂಬಗಳ ಆಶೀರ್ವಾದದೊಂದಿಗೆ",
+    greetingGeneric: "ಈ ಸಂತಸದ ಸಮಾರಂಭವನ್ನು ನಮ್ಮೊಂದಿಗೆ ಆಚರಿಸಲು ನಿಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತೇವೆ.",
+    guestGreeting: (name) => `ಪ್ರಿಯ ${name},\nಈ ವಿಶೇಷ ಸಂದರ್ಭವನ್ನು ನಮ್ಮೊಂದಿಗೆ ಆಚರಿಸಲು ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ.`,
+    invitationMessage: "“ನಮ್ಮ ಹೊಸ ಬದುಕಿನ ಆರಂಭವನ್ನು<br>ನಮ್ಮೊಂದಿಗೆ ಸಂತೋಷದಿಂದ ಆಚರಿಸಿ.”",
+    cardClosing: "ನಿಮ್ಮ ಆಗಮನ ನಮ್ಮ ಸಂಭ್ರಮವನ್ನು ಇನ್ನಷ್ಟು ವಿಶೇಷವಾಗಿಸುತ್ತದೆ.",
+    continue: "ಸಮಾರಂಭದ ವಿವರಗಳನ್ನು ನೋಡಿ",
+    openingAria: "ರಿಬ್ಬನ್ ಎಳೆಯಿರಿ ಅಥವಾ ಆಹ್ವಾನ ತೆರೆಯಲು ಸ್ಪರ್ಶಿಸಿ",
+    openingHint: "ಆಹ್ವಾನ ತೆರೆಯಲು ರಿಬ್ಬನ್ ಎಳೆಯಿರಿ · ಸ್ಪರ್ಶಿಸಿದರೂ ತೆರೆಯುತ್ತದೆ",
+    skip: "ನೇರವಾಗಿ ಆಹ್ವಾನಕ್ಕೆ ತೆರಳಿ",
+    welcomeCaption: "ಪ್ರೀತಿಯಿಂದ ಒಂದಾದ ಎರಡು ಮನಗಳ ಸಂಭ್ರಮ.",
+    dayEyebrow: "ಒಂದು ಸುಂದರ ಆರಂಭ",
+    dayTitle: "ನಮ್ಮ <em>ವಿಶೇಷ</em> ದಿನ",
+    dayIntro: "ಕೆಲವು ಕ್ಷಣಗಳನ್ನು ಎಲ್ಲರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಬೇಕು. ಇದು ಅಂತಹ ಒಂದು ಸಂದರ್ಭ.<br>ನಮ್ಮ ಹೊಸ ಆರಂಭದ ಸಂಭ್ರಮಕ್ಕೆ ಬನ್ನಿ.",
+    calendar: "ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ",
+    calendarAria: "Sharanya ಮತ್ತು Rohan ಅವರ ನಿಶ್ಚಿತಾರ್ಥವನ್ನು Google ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ",
+    countdownEyebrow: "ನಮ್ಮ ವಿಶೇಷ ದಿನದ ನಿರೀಕ್ಷೆಯಲ್ಲಿ",
+    countdownTitle: "ಪ್ರತಿ ಕ್ಷಣವೂ<br><em>ನಮ್ಮನ್ನು ಹತ್ತಿರವಾಗಿಸುತ್ತದೆ.</em>",
+    countdownNote: "ಮರೆಯಲಾಗದ ಆ ದಿನಕ್ಕಾಗಿ ಪ್ರತಿಕ್ಷಣವೂ ಕಾತರದಿಂದ ಕಾಯುತ್ತಿದ್ದೇವೆ.",
+    days: "ದಿನಗಳು",
+    hours: "ಗಂಟೆಗಳು",
+    minutes: "ನಿಮಿಷಗಳು",
+    seconds: "ಸೆಕೆಂಡುಗಳು",
+    countdownAria: (days, hours, minutes, seconds) => `${days} ದಿನಗಳು, ${hours} ಗಂಟೆಗಳು, ${minutes} ನಿಮಿಷಗಳು, ${seconds} ಸೆಕೆಂಡುಗಳು ಬಾಕಿ ಇವೆ`,
+    eventNowTitle: "ನಮ್ಮ ಸಂಭ್ರಮ<br><em>ಈಗ ಶುರುವಾಗಿದೆ.</em>",
+    eventNowNote: "ನಮ್ಮ ಸಂಭ್ರಮ ಆರಂಭವಾಗಿದೆ. ನೀವು ನಮ್ಮೊಂದಿಗಿರುವುದು ಸಂತಸ.",
+    eventPassedTitle: "ಮರೆಯಲಾಗದ<br><em>ಮಧುರ ನೆನಪು.</em>",
+    eventPassedNote: "ನಮ್ಮ ಸಂಭ್ರಮದಲ್ಲಿ ಪಾಲ್ಗೊಂಡಿದ್ದಕ್ಕಾಗಿ ಹೃತ್ಪೂರ್ವಕ ಧನ್ಯವಾದಗಳು.",
+    venueEyebrow: "ನಮ್ಮ ಆತ್ಮೀಯರೊಂದಿಗೆ",
+    venueTitle: "ಕಡಪದಲ್ಲಿ<br><em>ಸಿಗೋಣ.</em>",
+    directions: "ದಾರಿ ನೋಡಿ",
+    directionsAria: "DSR ಫಂಕ್ಷನ್ ಹಾಲ್, ಕಡಪಕ್ಕೆ Google Maps ದಾರಿ ನೋಡಿ",
+    venueDisplay: "DSR ಫಂಕ್ಷನ್ ಹಾಲ್",
+    venueLocation: "ಕಡಪ, ಆಂಧ್ರಪ್ರದೇಶ, ಭಾರತ",
+    venueNote: "ನಿಮ್ಮ ಆಗಮನಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದ್ದೇವೆ.",
+    farewellEyebrow: "ಪ್ರೀತಿಯಿಂದ ಹಂಚಿಕೊಂಡ ಸಂತಸ",
+    farewellCopy: "ಈ ಸಂತಸದ ಸುದ್ದಿಯನ್ನು ನಿಮ್ಮ ಆತ್ಮೀಯರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಿ.",
+    share: "ಆಹ್ವಾನ ಹಂಚಿಕೊಳ್ಳಿ",
+    shareAria: "Sharanya ಮತ್ತು Rohan ಅವರ ನಿಶ್ಚಿತಾರ್ಥದ ಆಹ್ವಾನ ಹಂಚಿಕೊಳ್ಳಿ",
+    copy: "ಆಹ್ವಾನದ ಲಿಂಕ್ ನಕಲಿಸಿ",
+    copied: "ಆಹ್ವಾನದ ಲಿಂಕ್ ನಕಲಾಗಿದೆ.",
+    copyError: "ಇಲ್ಲಿ ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಬ್ರೌಸರ್‌ನಲ್ಲಿರುವ ಪುಟದ ವಿಳಾಸ ನಕಲಿಸಿ.",
+    shareError: "ಈಗ ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಆಹ್ವಾನದ ಲಿಂಕ್ ನಕಲಿಸಿ.",
+    genericShare: "Sharanya & Rohan ಅವರ ನಿಶ್ಚಿತಾರ್ಥಕ್ಕೆ ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ.",
+    footer: "ಪ್ರೀತಿಯಿಂದ · ಕಡಪ, ಆಂಧ್ರಪ್ರದೇಶ"
+  })
+});
+
+const EVENT_DATE_PARTS = Object.freeze({ year: 2027, month: 1, day: 27 });
 const $ = (selector) => document.querySelector(selector);
 const page = $("#page");
 const ribbon = $("#ribbon-control");
 const celebration = $("#celebration");
-document.body.classList.add("is-sealed");
-const guestName = new URLSearchParams(window.location.search).get("to")?.trim();
-const safeGuestName = guestName ? Array.from(guestName).slice(0, 80).join("") : "";
+const eventStart = zonedDateTimeToUtc(INVITATION.localStart, INVITATION.timeZone);
+const eventEnd = zonedDateTimeToUtc(addLocalHours(INVITATION.localStart, INVITATION.durationHours), INVITATION.timeZone);
 const fullVenue = [
   INVITATION.venue.name,
   INVITATION.venue.city,
   INVITATION.venue.state,
   INVITATION.venue.country
 ].join(", ");
+const languageSelect = $("#language-select");
+const shareStatus = $("#share-status");
 
-function displayEventDetails() {
-  document.querySelector('meta[property="og:url"]').content = INVITATION.canonicalUrl;
-  document.querySelector('link[rel="canonical"]').href = INVITATION.canonicalUrl;
-  $("#sharanya-name").textContent = INVITATION.couple.first;
-  $("#roshan-name").textContent = INVITATION.couple.second;
-  $("#farewell-sharanya").textContent = INVITATION.couple.first;
-  $("#farewell-roshan").textContent = INVITATION.couple.second;
+document.body.classList.add("is-sealed");
+let shareStatusKey = "";
 
-  if (safeGuestName) {
-    $("#guest-greeting").textContent =
-      `Dear ${safeGuestName},\nYou are specially invited to celebrate this beautiful occasion with us.`;
-  } else {
-    $("#guest-greeting").textContent =
-      "You are warmly invited to celebrate this beautiful occasion with us.";
+function zonedDateTimeToUtc(localDateTime, timeZone) {
+  const [date, time] = localDateTime.split("T");
+  const [year, month, day] = date.split("-").map(Number);
+  const [hour, minute, second = "0"] = time.split(":").map(Number);
+  const desiredUtc = Date.UTC(year, month - 1, day, hour, minute, second);
+  let timestamp = desiredUtc;
+
+  for (let iteration = 0; iteration < 3; iteration += 1) {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23"
+    }).formatToParts(timestamp);
+    const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+    const representedUtc = Date.UTC(
+      Number(values.year),
+      Number(values.month) - 1,
+      Number(values.day),
+      Number(values.hour),
+      Number(values.minute),
+      Number(values.second)
+    );
+    const offset = representedUtc - timestamp;
+    const corrected = desiredUtc - offset;
+    if (corrected === timestamp) break;
+    timestamp = corrected;
   }
 
-  const dateParts = new Intl.DateTimeFormat("en-IN", {
+  return new Date(timestamp);
+}
+
+function addLocalHours(localDateTime, hours) {
+  const [date, time] = localDateTime.split("T");
+  const [year, month, day] = date.split("-").map(Number);
+  const [hour, minute, second = 0] = time.split(":").map(Number);
+  const next = new Date(Date.UTC(year, month - 1, day, hour + hours, minute, second));
+  const pad = (value) => String(value).padStart(2, "0");
+  return `${next.getUTCFullYear()}-${pad(next.getUTCMonth() + 1)}-${pad(next.getUTCDate())}T${pad(next.getUTCHours())}:${pad(next.getUTCMinutes())}:${pad(next.getUTCSeconds())}`;
+}
+
+function getGuestName() {
+  const rawName = new URLSearchParams(window.location.search).get("to");
+  if (!rawName) return "";
+  return Array.from(rawName.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim())
+    .slice(0, 80)
+    .join("");
+}
+
+const guestName = getGuestName();
+
+function currentLanguage() {
+  const params = new URLSearchParams(window.location.search);
+  const requested = params.get("lang");
+  if (Object.hasOwn(TRANSLATIONS, requested)) return requested;
+
+  try {
+    const saved = window.sessionStorage.getItem("invitation-language");
+    if (Object.hasOwn(TRANSLATIONS, saved)) return saved;
+  } catch {
+    // The page can still use its English default when storage is disabled.
+  }
+  return "en";
+}
+
+let language = currentLanguage();
+let countdownInterval;
+let lastCountdown = "";
+let countdownState = "upcoming";
+let opened = false;
+let dragged = false;
+let pointerStart;
+
+function setLocalizedHtml(element, html) {
+  element.innerHTML = html;
+}
+
+function formatEventDate(locale) {
+  const localeTag = locale === "te" ? "te-IN-u-ca-gregory" :
+    locale === "kn" ? "kn-IN-u-ca-gregory" : "en-GB";
+  return new Intl.DateTimeFormat(localeTag, {
     timeZone: INVITATION.timeZone,
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric"
-  }).formatToParts(eventStart);
-  const datePart = (type) => dateParts.find((part) => part.type === type).value;
-  const eventTime = new Intl.DateTimeFormat("en-US", {
-    timeZone: INVITATION.timeZone,
-    hour: "numeric",
-    minute: "2-digit",
-    hourCycle: "h12"
   }).format(eventStart);
+}
 
-  $("#card-event").textContent = INVITATION.occasion;
-  $("#card-date").textContent =
-    `${datePart("weekday")}, ${datePart("day")} ${datePart("month")} ${datePart("year")}`;
-  $("#card-time").textContent = `${eventTime} IST · ${INVITATION.venue.name}, ${INVITATION.venue.city}`;
-  $("#date-weekday").textContent = datePart("weekday");
-  $("#date-day").textContent = datePart("day");
-  $("#date-month").textContent = datePart("month");
-  $("#date-year").textContent = datePart("year");
-  $("#occasion-label").textContent = INVITATION.occasion;
-  $("#venue-name").textContent = INVITATION.venue.name;
-  $("#venue-address").textContent =
-    `${INVITATION.venue.city}, ${INVITATION.venue.state}, ${INVITATION.venue.country}`;
+function formatLocalCalendarDate(date) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: INVITATION.timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return `${values.year}${values.month}${values.day}T${values.hour}${values.minute}00`;
+}
 
-  const mapUrl = new URL("https://www.google.com/maps/search/");
-  mapUrl.searchParams.set("api", "1");
-  mapUrl.searchParams.set("query", INVITATION.venue.mapsQuery);
-  $("#directions-link").href = mapUrl.toString();
-
+function updateCalendarAndDirections() {
   const calendarUrl = new URL("https://calendar.google.com/calendar/render");
   calendarUrl.searchParams.set("action", "TEMPLATE");
-  calendarUrl.searchParams.set(
-    "text",
-    `${INVITATION.occasion} — ${INVITATION.couple.first} & ${INVITATION.couple.second}`
-  );
+  calendarUrl.searchParams.set("text", "Engagement Ceremony — Sharanya & Rohan");
   calendarUrl.searchParams.set(
     "dates",
-    `${calendarDate(eventStart)}/${calendarDate(eventEnd)}`
+    `${formatLocalCalendarDate(eventStart)}/${formatLocalCalendarDate(eventEnd)}`
   );
   calendarUrl.searchParams.set("details", INVITATION.description);
   calendarUrl.searchParams.set("location", fullVenue);
   calendarUrl.searchParams.set("ctz", INVITATION.timeZone);
   $("#calendar-link").href = calendarUrl.toString();
+
+  $("#directions-link").href =
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(INVITATION.venue.mapsQuery).replaceAll("%20", "+")}`;
 }
 
-function calendarDate(date) {
-  return date.toISOString().replaceAll("-", "").replaceAll(":", "").replace(".000", "");
-}
+function renderLanguage(nextLanguage, { updateUrl = false } = {}) {
+  language = Object.hasOwn(TRANSLATIONS, nextLanguage) ? nextLanguage : "en";
+  const copy = TRANSLATIONS[language];
+  const html = document.documentElement;
+  html.lang = language;
+  document.title = copy.pageTitle;
+  document.querySelector('meta[name="description"]').content = copy.pageDescription;
+  document.querySelector('meta[property="og:title"]').content = copy.pageTitle;
+  document.querySelector('meta[property="og:description"]').content = copy.pageDescription;
+  document.querySelector('meta[property="og:url"]').content = INVITATION.canonicalUrl;
+  document.querySelector('link[rel="canonical"]').href = INVITATION.canonicalUrl;
 
-let lastCountdown = "";
-let countdownInterval;
+  for (const element of document.querySelectorAll("[data-i18n]")) {
+    const value = copy[element.dataset.i18n];
+    if (typeof value === "string") setLocalizedHtml(element, value);
+  }
+
+  if (opened) $("#skip-opening span[data-i18n='skip']").textContent = copy.continue;
+  $("#skip-to-celebration").textContent = copy.skipPage;
+  $(".monogram").setAttribute("aria-label", copy.monogramLabel);
+  languageSelect.setAttribute("aria-label", copy.languageLabel);
+  $("#ribbon-control").setAttribute("aria-label", copy.openingAria);
+  $("#calendar-link").setAttribute("aria-label", copy.calendarAria);
+  $("#directions-link").setAttribute("aria-label", copy.directionsAria);
+  $("#share-button").setAttribute("aria-label", copy.shareAria);
+  $("#date-weekday").textContent = new Intl.DateTimeFormat(
+    language === "te" ? "te-IN-u-ca-gregory" : language === "kn" ? "kn-IN-u-ca-gregory" : "en-GB",
+    { timeZone: INVITATION.timeZone, weekday: "long" }
+  ).format(eventStart);
+  $("#date-day").textContent = new Intl.NumberFormat(language === "en" ? "en-GB" : `${language}-IN`, {
+    useGrouping: false
+  }).format(EVENT_DATE_PARTS.day);
+  $("#date-month").textContent = new Intl.DateTimeFormat(language === "te" ? "te-IN-u-ca-gregory" : language === "kn" ? "kn-IN-u-ca-gregory" : "en-GB", {
+    timeZone: INVITATION.timeZone,
+    month: "long"
+  }).format(eventStart);
+  $("#date-year").textContent = new Intl.NumberFormat(language === "en" ? "en-GB" : `${language}-IN`, {
+    useGrouping: false
+  }).format(EVENT_DATE_PARTS.year);
+  $("#occasion-label").textContent = language === "en" ? INVITATION.occasion :
+    language === "te" ? "నిశ్చితార్థ వేడుక" : "ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭ";
+  $("#card-date").textContent = formatEventDate(language);
+  $("#card-event").textContent = language === "en" ? INVITATION.occasion :
+    language === "te" ? "నిశ్చితార్థ వేడుక" : "ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭ";
+  $("#card-time").textContent = language === "en"
+    ? `${INVITATION.time} · ${INVITATION.venue.name}, ${INVITATION.venue.city}`
+    : `${INVITATION.time} · ${INVITATION.venue.name}, ${INVITATION.venue.city}`;
+  $("#venue-name").textContent = copy.venueDisplay;
+  $("#venue-address").textContent = copy.venueLocation;
+
+  const greeting = guestName ? copy.guestGreeting(guestName) : copy.greetingGeneric;
+  $("#guest-greeting").textContent = greeting;
+  $("#guest-greeting").setAttribute("aria-label", greeting.replace("\n", " "));
+
+  if (language === "en") {
+    $("#rohan-name").textContent = INVITATION.couple.second;
+    $("#couple-ampersand").textContent = "&";
+    $("#farewell-ampersand").textContent = "&";
+    $("#farewell-rohan").textContent = INVITATION.couple.second;
+  } else {
+    $("#rohan-name").textContent = INVITATION.couple.second;
+    $("#couple-ampersand").textContent = "&";
+    $("#farewell-ampersand").textContent = "&";
+    $("#farewell-rohan").textContent = INVITATION.couple.second;
+  }
+
+  if (lastCountdown && countdownState === "upcoming") {
+    const [days, hours, minutes, seconds] = lastCountdown.split(":");
+    $("#countdown").setAttribute("aria-label", copy.countdownAria(days, hours, minutes, seconds));
+  } else if (countdownState === "ongoing") {
+    $("#countdown").setAttribute("aria-label", copy.eventNowNote);
+  } else if (countdownState === "passed") {
+    $("#countdown").setAttribute("aria-label", copy.eventPassedNote);
+  } else {
+    $("#countdown").setAttribute("aria-label", copy.countdownNote);
+  }
+
+  try {
+    window.sessionStorage.setItem("invitation-language", language);
+  } catch {
+    // URL state keeps the selected language shareable when session storage is disabled.
+  }
+  if (shareStatusKey) shareStatus.textContent = copy[shareStatusKey];
+  languageSelect.value = language;
+  if (updateUrl) {
+    const nextUrl = new URL(window.location.href);
+    nextUrl.searchParams.set("lang", language);
+    if (guestName) nextUrl.searchParams.set("to", guestName);
+    else nextUrl.searchParams.delete("to");
+    window.history.replaceState({}, "", nextUrl);
+  }
+  updateCalendarAndDirections();
+}
 
 function updateCountdown() {
-  const remaining = eventStart.getTime() - Date.now();
+  const now = Date.now();
+  const remaining = eventStart.getTime() - now;
+  const copy = TRANSLATIONS[language];
   const values = {};
+  const state = remaining > 0 ? "upcoming" : now < eventEnd.getTime() ? "ongoing" : "passed";
   if (remaining > 0) {
     const totalSeconds = Math.floor(remaining / 1000);
     values.days = String(Math.floor(totalSeconds / 86400)).padStart(2, "0");
     values.hours = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, "0");
     values.minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
     values.seconds = String(totalSeconds % 60).padStart(2, "0");
-    $("#countdown-note").textContent =
-      "Every second brings us closer to a day we’ll hold forever.";
+    setLocalizedHtml($("#countdown-title"), copy.countdownTitle);
+    $("#countdown-note").textContent = copy.countdownNote;
   } else {
     Object.assign(values, { days: "00", hours: "00", minutes: "00", seconds: "00" });
-    if (Date.now() < eventEnd.getTime()) {
-      $("#countdown-title").innerHTML = "Our day is<br><em>here.</em>";
-      $("#countdown-note").textContent =
-        "Our celebration is underway. We’re so glad you’re here.";
+    if (now < eventEnd.getTime()) {
+      setLocalizedHtml($("#countdown-title"), copy.eventNowTitle);
+      $("#countdown-note").textContent = copy.eventNowNote;
     } else {
-      $("#countdown-title").innerHTML = "A day held<br><em>forever.</em>";
-      $("#countdown-note").textContent =
-        "With grateful hearts, thank you for celebrating this beautiful beginning with us.";
+      setLocalizedHtml($("#countdown-title"), copy.eventPassedTitle);
+      $("#countdown-note").textContent = copy.eventPassedNote;
     }
   }
 
@@ -139,22 +458,19 @@ function updateCountdown() {
       number.classList.add("is-changing");
     }
   }
-  if (currentCountdown !== lastCountdown) {
-    $("#countdown").setAttribute(
-      "aria-label",
-      remaining > 0
-        ? `${values.days} days, ${values.hours} hours, ${values.minutes} minutes, ${values.seconds} seconds remaining`
-        : $("#countdown-note").textContent
-    );
+  if (currentCountdown !== lastCountdown || state !== countdownState) {
+    const countdownLabel = state === "upcoming"
+      ? copy.countdownAria(values.days, values.hours, values.minutes, values.seconds)
+      : state === "ongoing" ? copy.eventNowNote : copy.eventPassedNote;
+    $("#countdown").setAttribute("aria-label", countdownLabel);
     lastCountdown = currentCountdown;
+    countdownState = state;
   }
-  if (remaining <= 0 && countdownInterval) {
+  if (state === "passed" && countdownInterval) {
     window.clearInterval(countdownInterval);
     countdownInterval = undefined;
   }
 }
-
-let opened = false;
 
 function openInvitation(focusCard = true) {
   if (opened) return;
@@ -167,60 +483,28 @@ function openInvitation(focusCard = true) {
     page.classList.remove("page--sealed", "is-opening");
     page.classList.add("is-open");
     $("#invitation-card").inert = false;
-    if (focusCard) $("#card-continue").focus({ preventScroll: true });
+    $("#skip-opening span[data-i18n='skip']").textContent = TRANSLATIONS[language].continue;
+    if (focusCard) $("#skip-opening").focus({ preventScroll: true });
   }, revealDelay);
 }
 
-$("#skip-opening").addEventListener("click", openInvitation);
-ribbon.addEventListener("click", openInvitation);
-
-let pointerStart;
-let dragged = false;
-
-ribbon.addEventListener("pointerdown", (event) => {
-  pointerStart = { x: event.clientX, y: event.clientY };
-  dragged = false;
-  ribbon.setPointerCapture(event.pointerId);
-});
-
-ribbon.addEventListener("pointermove", (event) => {
-  if (!pointerStart || opened) return;
-  const deltaX = event.clientX - pointerStart.x;
-  const deltaY = event.clientY - pointerStart.y;
-  ribbon.style.setProperty("--drag-x", `${deltaX * 0.32}px`);
-  ribbon.style.setProperty("--drag-y", `${deltaY * 0.32}px`);
-  if (Math.hypot(deltaX, deltaY) > 48) {
-    dragged = true;
-    openInvitation();
-  }
-});
-
-function resetRibbonDrag() {
-  pointerStart = undefined;
-  if (!opened) {
-    ribbon.style.removeProperty("--drag-x");
-    ribbon.style.removeProperty("--drag-y");
-  }
-}
-
-ribbon.addEventListener("pointerup", resetRibbonDrag);
-ribbon.addEventListener("pointercancel", resetRibbonDrag);
-ribbon.addEventListener("lostpointercapture", resetRibbonDrag);
-ribbon.addEventListener("click", (event) => {
-  if (dragged) event.preventDefault();
-});
-
-const shareStatus = $("#share-status");
-
-function invitationUrl() {
+function buildInvitationUrl() {
   const url = new URL(window.location.href);
   url.hash = "";
+  url.searchParams.set("lang", language);
+  if (guestName) url.searchParams.set("to", guestName);
+  else url.searchParams.delete("to");
   return url.toString();
 }
 
+function showShareStatus(messageKey) {
+  shareStatusKey = messageKey;
+  shareStatus.textContent = TRANSLATIONS[language][messageKey];
+}
+
 async function copyInvitationLink() {
-  const url = invitationUrl();
   try {
+    const url = buildInvitationUrl();
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(url);
     } else {
@@ -233,60 +517,48 @@ async function copyInvitationLink() {
       field.select();
       const copied = document.execCommand("copy");
       field.remove();
-      if (!copied) throw new Error("The browser could not copy the invitation link.");
+      if (!copied) throw new Error("Copy command was unsuccessful.");
     }
-    shareStatus.textContent = "Invitation link copied.";
-  } catch (error) {
-    shareStatus.textContent =
-      error instanceof Error && error.message !== "The browser could not copy the invitation link."
-        ? "Copy is unavailable here. Select and copy the page address from your browser."
-        : "Copy isn’t available right now. Select and copy the page address from your browser.";
+    showShareStatus("copied");
+  } catch {
+    showShareStatus("copyError");
   }
 }
 
-$("#copy-button").addEventListener("click", copyInvitationLink);
-$("#share-button").addEventListener("click", async () => {
-  if (!navigator.share) {
-    await copyInvitationLink();
+function initScrollReveal() {
+  const sections = document.querySelectorAll(".chapter, .countdown-inner, .venue-art, .venue-copy, .farewell");
+  if (!("IntersectionObserver" in window)) {
+    sections.forEach((section) => section.classList.add("is-visible"));
     return;
   }
 
-  try {
-    await navigator.share({
-      title: `${INVITATION.couple.first} & ${INVITATION.couple.second} — ${INVITATION.occasion}`,
-      text: INVITATION.description,
-      url: invitationUrl()
-    });
-  } catch (error) {
-    if (error instanceof Error && error.name !== "AbortError") {
-      shareStatus.textContent =
-        "Sharing isn’t available right now. You can copy the invitation link instead.";
-    }
-  }
-});
-
-displayEventDetails();
-updateCountdown();
-countdownInterval = window.setInterval(updateCountdown, 1000);
-
-if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
+  const observer = new IntersectionObserver((entries, currentObserver) => {
     for (const entry of entries) {
       if (entry.isIntersecting) {
         entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
+        currentObserver.unobserve(entry.target);
       }
     }
   }, { threshold: 0.12 });
-  document.querySelectorAll(".chapter, .countdown-inner, .venue-art, .venue-copy, .farewell").forEach((section) => {
+  sections.forEach((section) => {
     section.classList.add("reveal-on-scroll");
-    revealObserver.observe(section);
+    observer.observe(section);
   });
-} else {
-  document.querySelectorAll(".chapter, .countdown-inner, .venue-art, .venue-copy, .farewell")
-    .forEach((section) => section.classList.add("is-visible"));
 }
 
+languageSelect.addEventListener("change", () => {
+  renderLanguage(languageSelect.value, { updateUrl: true });
+  updateCountdown();
+});
+$("#skip-opening").addEventListener("click", () => {
+  if (opened) {
+    $("#our-day").scrollIntoView();
+    $("#day-title").focus({ preventScroll: true });
+  } else {
+    openInvitation();
+  }
+});
+ribbon.addEventListener("click", openInvitation);
 $("#skip-to-celebration").addEventListener("click", (event) => {
   event.preventDefault();
   if (opened) {
@@ -300,3 +572,56 @@ $("#skip-to-celebration").addEventListener("click", (event) => {
     $("#day-title").focus({ preventScroll: true });
   }, revealDelay);
 });
+ribbon.addEventListener("pointerdown", (event) => {
+  pointerStart = { x: event.clientX, y: event.clientY };
+  dragged = false;
+  ribbon.setPointerCapture(event.pointerId);
+});
+ribbon.addEventListener("pointermove", (event) => {
+  if (!pointerStart || opened) return;
+  const deltaX = event.clientX - pointerStart.x;
+  const deltaY = event.clientY - pointerStart.y;
+  ribbon.style.setProperty("--drag-x", `${deltaX * 0.32}px`);
+  ribbon.style.setProperty("--drag-y", `${deltaY * 0.32}px`);
+  if (Math.hypot(deltaX, deltaY) > 48) {
+    dragged = true;
+    openInvitation();
+  }
+});
+function resetRibbonDrag() {
+  pointerStart = undefined;
+  if (!opened) {
+    ribbon.style.removeProperty("--drag-x");
+    ribbon.style.removeProperty("--drag-y");
+  }
+}
+ribbon.addEventListener("pointerup", resetRibbonDrag);
+ribbon.addEventListener("pointercancel", resetRibbonDrag);
+ribbon.addEventListener("lostpointercapture", resetRibbonDrag);
+ribbon.addEventListener("click", (event) => {
+  if (dragged) event.preventDefault();
+});
+$("#copy-button").addEventListener("click", copyInvitationLink);
+$("#share-button").addEventListener("click", async () => {
+  const copy = TRANSLATIONS[language];
+  if (!navigator.share) {
+    await copyInvitationLink();
+    return;
+  }
+  try {
+    await navigator.share({
+      title: copy.pageTitle,
+      text: copy.shareDescription,
+      url: buildInvitationUrl()
+    });
+  } catch (error) {
+    if (error instanceof Error && error.name !== "AbortError") {
+      showShareStatus("shareError");
+    }
+  }
+});
+
+renderLanguage(language);
+updateCountdown();
+countdownInterval = window.setInterval(updateCountdown, 1000);
+initScrollReveal();

@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#122b24">
-    <meta name="description" content="An invitation to the engagement of Sharanya and Roshan. Join us in Kadapa on Wednesday, 27 January 2027, at 7:00 PM IST.">
+    <meta name="description" content="Sharanya & Rohan invite you to celebrate their engagement on Wednesday, 27 January 2027, at 7:00 PM at DSR Function Hall, Kadapa.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Sharanya & Roshan — An Engagement Celebration">
-    <meta property="og:description" content="With the blessings of our families, we joyfully invite you to celebrate the beginning of our forever. Wednesday, 27 January 2027 · Kadapa.">
-    <meta property="og:url" content="https://shankgv.github.io/">
+    <meta property="og:title" content="Sharanya & Rohan — Engagement Ceremony">
+    <meta property="og:description" content="With the blessings of our families, join Sharanya & Rohan on Wednesday, 27 January 2027, at 7:00 PM in Kadapa.">
+    <meta property="og:url" content="https://shankgv.github.io/sharanya-roshan-engagement/">
     <meta name="color-scheme" content="light">
-    <link rel="canonical" href="https://shankgv.github.io/">
-    <title>Sharanya & Roshan — An Engagement Celebration</title>
+    <link rel="canonical" href="https://shankgv.github.io/sharanya-roshan-engagement/">
+    <title>Sharanya & Rohan — Engagement Ceremony</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
@@ -20,9 +20,17 @@
     <a class="skip-link" id="skip-to-celebration" href="#celebration">Skip to event details</a>
     <div class="page page--sealed" id="page">
       <header class="masthead">
-        <a class="monogram" href="#welcome" aria-label="Sharanya and Roshan">S<span>&</span>R</a>
-        <span class="masthead-note">A promise, a beginning, a lifetime</span>
+        <a class="monogram" href="#welcome" aria-label="Sharanya and Rohan">S<span>&</span>R</a>
+        <span class="masthead-note" data-i18n="mastheadNote">A promise, a beginning, a lifetime</span>
         <a class="masthead-date" href="#our-day">27 <i>·</i> 01 <i>·</i> 2027</a>
+        <label class="language-picker">
+          <span class="sr-only" data-i18n="languageLabel">Choose language</span>
+          <select id="language-select" aria-label="Choose language">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="kn">ಕನ್ನಡ</option>
+          </select>
+        </label>
       </header>
 
       <main>
@@ -39,8 +47,8 @@
           </div>
 
           <div class="welcome-copy">
-            <p class="eyebrow eyebrow--light">A note from our families</p>
-            <h1 id="envelope-title">A special invitation<br><em>awaits you.</em></h1>
+            <p class="eyebrow eyebrow--light" data-i18n="welcomeEyebrow">A note from our families</p>
+            <h1 id="envelope-title" data-i18n="envelopeTitle">A special invitation<br><em>awaits you.</em></h1>
           </div>
 
           <div class="envelope-stage" id="envelope-stage">
@@ -50,19 +58,20 @@
                   <path d="M80 39C65 20 48 10 18 11m62 28c15-19 32-29 62-28M57 16c-7-10-17-10-22-4 7 3 10 7 11 13m68-9c7-10 17-10 22-4-7 3-10 7-11 13M80 39V8m0 15c-8-12-17-13-22-9 9 2 14 8 17 16m8-7c8-12 17-13 22-9-9 2-14 8-17 16"/>
                   <circle cx="80" cy="5" r="2"/>
                 </svg>
-                <p class="card-blessing">With the blessings of our families</p>
+                <p class="card-blessing" data-i18n="blessing">With the blessings of our families</p>
                 <p class="card-greeting" id="guest-greeting" aria-live="polite"></p>
-                <h2 class="couple-names" aria-label="Sharanya and Roshan">
+                <h2 class="couple-names" aria-label="Sharanya & Rohan">
                   <span id="sharanya-name">Sharanya</span>
-                  <i aria-hidden="true">&</i>
-                  <span id="roshan-name">Roshan</span>
+                  <i id="couple-ampersand" aria-hidden="true">&</i>
+                  <span id="rohan-name">Rohan</span>
                 </h2>
-                <p class="card-message">We joyfully invite you to celebrate<br>the beginning of our forever.</p>
+                <p class="card-message" data-i18n="invitationMessage">We joyfully invite you to celebrate<br>the beginning of our forever.</p>
                 <div class="card-rule" aria-hidden="true"><span>✧</span></div>
                 <p class="card-event" id="card-event"></p>
                 <p class="card-date" id="card-date"></p>
                 <p class="card-venue" id="card-time"></p>
-                <a class="card-continue" id="card-continue" href="#our-day">Continue to the celebration <span aria-hidden="true">↓</span></a>
+                <p class="card-closing" data-i18n="cardClosing">Your presence will make our celebration even more special.</p>
+                <a class="card-continue" id="card-continue" href="#our-day"><span data-i18n="continue">Continue to the celebration</span> <span aria-hidden="true">↓</span></a>
               </div>
             </div>
 
@@ -91,10 +100,10 @@
           </div>
 
           <div class="opening-controls">
-            <p class="opening-hint" id="opening-hint"><span class="hint-spark">✧</span> Tap or pull the ribbon to open <span class="hint-spark">✧</span></p>
-            <button class="skip-opening" id="skip-opening" type="button">Skip to invitation <span aria-hidden="true">→</span></button>
+            <p class="opening-hint" id="opening-hint"><span class="hint-spark" aria-hidden="true">✧</span> <span data-i18n="openingHint">Pull the ribbon to open your invitation · Tap to open</span> <span class="hint-spark" aria-hidden="true">✧</span></p>
+            <button class="skip-opening" id="skip-opening" type="button"><span data-i18n="skip">Skip to invitation</span> <span aria-hidden="true">→</span></button>
           </div>
-          <p class="welcome-caption">A celebration of two hearts, held close by many.</p>
+          <p class="welcome-caption" data-i18n="welcomeCaption">A celebration of two hearts, held close by many.</p>
         </section>
 
         <div class="celebration" id="celebration" inert>
@@ -102,9 +111,9 @@
             <div class="chapter-ornament" aria-hidden="true">
               <svg viewBox="0 0 220 54"><path d="M10 27h70m60 0h70M80 27c10-15 17-15 30 0-13 15-20 15-30 0Zm30 0c13-15 20-15 30 0-10 15-17 15-30 0Z"/><circle cx="110" cy="27" r="2"/></svg>
             </div>
-            <p class="eyebrow">The beginning of forever</p>
-            <h2 class="chapter-title" id="day-title" tabindex="-1">Our <em>special</em> day</h2>
-            <p class="chapter-intro">Some moments ask to be shared. This is one of ours.<br>Join us as we celebrate a new beginning.</p>
+            <p class="eyebrow" data-i18n="dayEyebrow">The beginning of forever</p>
+            <h2 class="chapter-title" id="day-title" tabindex="-1" data-i18n="dayTitle">Our <em>special</em> day</h2>
+            <p class="chapter-intro" data-i18n="dayIntro">Some moments ask to be shared. This is one of ours.<br>Join us as we celebrate a new beginning.</p>
             <div class="date-composition">
               <span class="date-weekday" id="date-weekday"></span>
               <span class="date-day" id="date-day"></span>
@@ -114,25 +123,25 @@
             <p class="occasion-label" id="occasion-label"></p>
             <a class="calendar-link" id="calendar-link" href="#" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13" rx="1.5"/><path d="M6 2v4m8-4v4M3 8h14"/></svg>
-              Add to Google Calendar
+              <span data-i18n="calendar">Add to Calendar</span>
             </a>
           </section>
 
           <section class="countdown-section" aria-labelledby="countdown-title">
             <div class="countdown-inner">
               <div class="countdown-copy">
-                <p class="eyebrow eyebrow--light">Until the day we say yes</p>
-                <h2 id="countdown-title">A little closer<br>to <em>always.</em></h2>
-                <p class="countdown-note" id="countdown-note">Every second brings us closer to a day we’ll hold forever.</p>
+                <p class="eyebrow eyebrow--light" data-i18n="countdownEyebrow">Until the day we say yes</p>
+                <h2 id="countdown-title" data-i18n="countdownTitle">A little closer<br>to <em>always.</em></h2>
+                <p class="countdown-note" id="countdown-note" data-i18n="countdownNote">Every second brings us closer to a day we’ll hold forever.</p>
               </div>
               <div class="countdown" id="countdown" role="timer" aria-label="Time remaining until the engagement">
-                <div class="count-unit"><span class="count-number" id="days">—</span><span class="count-label">Days</span></div>
+                <div class="count-unit"><span class="count-number" id="days">—</span><span class="count-label" data-i18n="days">Days</span></div>
                 <span class="count-separator" aria-hidden="true">:</span>
-                <div class="count-unit"><span class="count-number" id="hours">—</span><span class="count-label">Hours</span></div>
+                <div class="count-unit"><span class="count-number" id="hours">—</span><span class="count-label" data-i18n="hours">Hours</span></div>
                 <span class="count-separator" aria-hidden="true">:</span>
-                <div class="count-unit"><span class="count-number" id="minutes">—</span><span class="count-label">Minutes</span></div>
+                <div class="count-unit"><span class="count-number" id="minutes">—</span><span class="count-label" data-i18n="minutes">Minutes</span></div>
                 <span class="count-separator" aria-hidden="true">:</span>
-                <div class="count-unit"><span class="count-number" id="seconds">—</span><span class="count-label">Seconds</span></div>
+                <div class="count-unit"><span class="count-number" id="seconds">—</span><span class="count-label" data-i18n="seconds">Seconds</span></div>
               </div>
             </div>
             <div class="countdown-ornament" aria-hidden="true"></div>
@@ -147,36 +156,36 @@
               <div class="venue-ground"></div>
             </div>
             <div class="venue-copy">
-              <p class="eyebrow">A place for our people</p>
-              <h2 id="venue-title">Meet us in<br><em>Kadapa.</em></h2>
+              <p class="eyebrow" data-i18n="venueEyebrow">A place for our people</p>
+              <h2 id="venue-title" data-i18n="venueTitle">Meet us in<br><em>Kadapa.</em></h2>
               <div class="venue-divider" aria-hidden="true"><span></span><i>✧</i><span></span></div>
               <p class="venue-name" id="venue-name"></p>
               <p class="venue-address" id="venue-address"></p>
               <a class="directions-link" id="directions-link" href="#" target="_blank" rel="noopener noreferrer">
-                Get directions <span aria-hidden="true">↗</span>
+                <span data-i18n="directions">Get Directions</span> <span aria-hidden="true">↗</span>
               </a>
-              <p class="venue-note">We look forward to welcoming you.</p>
+              <p class="venue-note" data-i18n="venueNote">We look forward to welcoming you.</p>
             </div>
           </section>
 
           <section class="farewell" aria-labelledby="farewell-title">
             <svg class="farewell-ornament" viewBox="0 0 160 42" aria-hidden="true"><path d="M80 38C64 17 45 9 17 11m63 27c16-21 35-29 63-27M56 17c-8-10-18-9-22-3 7 3 11 7 13 13m66-10c8-10 18-9 22-3-7 3-11 7-13 13M80 38V7m0 17c-7-12-17-13-22-9 8 2 14 8 17 16m10-7c7-12 17-13 22-9-8 2-14 8-17 16"/><circle cx="80" cy="4" r="2"/></svg>
-            <p class="eyebrow eyebrow--light">Held close, shared with love</p>
-            <h2 id="farewell-title"><span id="farewell-sharanya">Sharanya</span> <i>&</i> <span id="farewell-roshan">Roshan</span></h2>
-            <p class="farewell-copy">A little love goes a long way. Share the joy with someone dear.</p>
+            <p class="eyebrow eyebrow--light" data-i18n="farewellEyebrow">Held close, shared with love</p>
+            <h2 id="farewell-title"><span id="farewell-sharanya">Sharanya</span> <i id="farewell-ampersand">&</i> <span id="farewell-rohan">Rohan</span></h2>
+            <p class="farewell-copy" data-i18n="farewellCopy">A little love goes a long way. Share the joy with someone dear.</p>
             <div class="share-actions">
               <button class="share-button" id="share-button" type="button">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4" r="2.3"/><circle cx="5" cy="10" r="2.3"/><circle cx="15" cy="16" r="2.3"/><path d="m7 9 5.8-3.8M7 11l5.8 3.8"/></svg>
-                Share invitation
+                <span data-i18n="share">Share Invitation</span>
               </button>
-              <button class="copy-button" id="copy-button" type="button">Copy invitation link</button>
+              <button class="copy-button" id="copy-button" type="button" data-i18n="copy">Copy invitation link</button>
             </div>
             <p class="share-status" id="share-status" aria-live="polite"></p>
-            <p class="footer-note">Made with love · Kadapa, Andhra Pradesh</p>
+            <p class="footer-note" data-i18n="footer">Made with love · Kadapa, Andhra Pradesh</p>
           </section>
         </div>
       </main>
     </div>
-    <noscript><p class="no-script">Sharanya and Roshan invite you to their engagement ceremony on Wednesday, 27 January 2027, at 7:00 PM IST at DSR Function Hall, Kadapa.</p></noscript>
+    <noscript><p class="no-script">Sharanya & Rohan invite you to their engagement ceremony on Wednesday, 27 January 2027, at 7:00 PM at DSR Function Hall, Kadapa, Andhra Pradesh, India.</p></noscript>
   </body>
 </html>
