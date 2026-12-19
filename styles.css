@@ -809,7 +809,7 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 
 
 
-/* COHESIVE_GEOMETRY_LOCK_20261219f: ceremonial motion and cache-verified interaction styles. */
+/* COHESIVE_GEOMETRY_LOCK_20261219g: ceremonial motion and cache-verified interaction styles. */
 #our-day { scroll-margin-top: 5rem; }
 .opening-halo {
   position:absolute; z-index:2; top:48%; left:50%; width:22px; height:22px;
@@ -861,6 +861,9 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
   100% { opacity:0; transform:rotate(var(--spark-angle)) translateY(calc(-1 * var(--spark-distance))) scale(0); }
 }
 @media (max-width:699px) {
+  /* Keep the card below the fixed mobile header in both reveal states. */
+  .page.is-opening .invitation-card,
+  .page.is-open .invitation-card { top:calc(50% + 28px); }
   .invitation-card { width:calc(100vw - 2rem); }
   .card-frame { gap:.42rem; padding:1.05rem .95rem; }
   .card-flourish { margin-bottom:.15rem; }
