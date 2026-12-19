@@ -451,7 +451,7 @@ function renderLanguage(nextLanguage, { updateUrl = false } = {}) {
   $("#card-event").textContent = language === "en" ? INVITATION.occasion :
     language === "te" ? "నిశ్చితార్థ వేడుక" : "ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭ";
   $("#card-time").textContent = INVITATION.time;
-  $("#venue-name").textContent = copy.venueDisplay;
+  $("#venue-door-name").textContent = copy.venueDisplay;
   $("#venue-address").textContent = copy.venueLocation;
 
   const greeting = guestName ? copy.guestGreeting(guestName) : copy.greetingGeneric;
@@ -692,19 +692,24 @@ languageSelect.addEventListener("change", async () => {
 document.querySelectorAll("[data-language-choice]").forEach((button) => {
   button.addEventListener("click", () => selectLanguage(button.dataset.languageChoice));
 });
+function scrollToChapter(target) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mastheadHeight = $(".masthead").getBoundingClientRect().height;
+  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - mastheadHeight - 12);
+  target.querySelector("h2")?.focus({ preventScroll: true });
+  window.requestAnimationFrame(() => {
+    window.scrollTo({ top, behavior: reducedMotion ? "auto" : "smooth" });
+  });
+}
+
 $("#card-continue").addEventListener("click", (event) => {
   event.preventDefault();
-  $("#our-day").scrollIntoView({
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    block: "start"
-  });
-  $("#day-title").focus({ preventScroll: true });
+  scrollToChapter($("#our-day"));
 });
 
 $("#skip-opening").addEventListener("click", () => {
   if (opened) {
-    $("#our-day").scrollIntoView();
-    $("#day-title").focus({ preventScroll: true });
+    scrollToChapter($("#our-day"));
   } else {
     openInvitation();
   }
@@ -716,12 +721,11 @@ $("#skip-to-celebration").addEventListener("click", async (event) => {
     return;
   }
   if (opened) {
-    $("#our-day").scrollIntoView();
+    scrollToChapter($("#our-day"));
     return;
   }
   await openInvitation(false);
-  $("#our-day").scrollIntoView();
-  $("#day-title").focus({ preventScroll: true });
+  scrollToChapter($("#our-day"));
 });
 ribbon.addEventListener("click", () => openInvitation());
 ribbon.addEventListener("pointerdown", (event) => {

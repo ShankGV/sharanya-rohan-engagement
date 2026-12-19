@@ -800,7 +800,7 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 
 
 
-/* COHESIVE_GEOMETRY_LOCK_20261219m: ceremonial motion and cache-verified interaction styles. */
+/* COHESIVE_GEOMETRY_LOCK_20261219n: ceremonial motion and cache-verified interaction styles. */
 #our-day { scroll-margin-top: 5rem; }
 .opening-halo {
   position:absolute; z-index:2; top:48%; left:50%; width:22px; height:22px;
@@ -952,3 +952,25 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 @keyframes bell-petal-drift { from{opacity:0;transform:translate(-50%,0) rotate(0)} 15%{opacity:1} to{opacity:0;transform:translate(calc(-50% + var(--petal-dx)),var(--petal-dy)) rotate(260deg)} }
 @media(max-width:699px) { .venue-art{min-height:410px}.venue-doorway{width:min(78%,300px);height:320px;bottom:22px}.venue-copy{padding-top:3rem} }
 @media(prefers-reduced-motion:reduce) { .grand-door,.doorway-glow,.doorway-rays,.venue-sun{transition:none}.door-spark,.bell-petal{display:none}.welcome-bell-button.is-rung .welcome-bell{animation:none} }
+
+/* Mobile chapter navigation and venue-name reveal — 20261219n */
+#our-day { scroll-margin-top: 5.5rem; }
+.venue-doorway { overflow:visible; }
+.venue-door-name {
+  position:absolute; z-index:1; top:43%; left:50%; width:94%; margin:0;
+  color:#fff0c2; font-family:var(--serif); font-size:clamp(1.55rem,7vw,2.35rem);
+  line-height:1.1; text-align:center; letter-spacing:.025em;
+  text-shadow:0 2px 4px rgba(74,43,20,.72),0 0 18px rgba(255,226,157,.95);
+  opacity:0; visibility:hidden; transform:translate(-50%,12px) scale(.96);
+  transition:opacity .9s ease 1.05s,transform 1s cubic-bezier(.2,.75,.25,1) 1.05s,visibility 0s linear 1.05s;
+  pointer-events:none;
+}
+.venue-section.is-unveiling .venue-door-name {
+  opacity:1; visibility:visible; transform:translate(-50%,0) scale(1);
+}
+.venue-details { margin-top:1.35rem; }
+@media(max-width:699px) {
+  #our-day { scroll-margin-top:4.75rem; }
+  .venue-door-name { top:44%; font-size:clamp(1.65rem,7.5vw,2.2rem); }
+}
+@media(prefers-reduced-motion:reduce) { .venue-door-name { transition:none; } }
