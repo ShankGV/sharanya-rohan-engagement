@@ -1143,3 +1143,5 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 @media (prefers-reduced-motion: reduce) { .hold-open-control,.hold-open-seal { transition:none; } .hold-open-control.is-holding .hold-open-progress { animation:none; transform:scaleX(1); } }
 
 /* COHESIVE_GEOMETRY_LOCK_20261219v */
+
+/* COHESIVE_GEOMETRY_LOCK_20261219w */
