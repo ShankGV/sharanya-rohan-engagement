@@ -6,7 +6,7 @@ A mobile-first ceremonial invitation for Sharanya and Rohan, with a language-fir
 
 - **Date:** Wednesday, 27 January 2027
 - **Time:** 7:00 PM
-- **Venue:** DSR Function Hall, Kadapa, Andhra Pradesh, India
+- **Venue:** DSR Paradise, Kadapa, Andhra Pradesh, India
 
 ## Personalised invitations
 

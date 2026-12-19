@@ -8,11 +8,11 @@ const INVITATION = Object.freeze({
   timeZone: "Asia/Kolkata",
   durationHours: 2,
   venue: Object.freeze({
-    name: "DSR Function Hall",
+    name: "DSR Paradise",
     city: "Kadapa",
     state: "Andhra Pradesh",
     country: "India",
-    mapsQuery: "DSR Function Hall Kadapa Andhra Pradesh"
+    mapsQuery: "DSR Paradise Kadapa Andhra Pradesh"
   }),
   description: "Join us to celebrate the engagement of Sharanya & Rohan.",
   canonicalUrl: "https://shankgv.github.io/sharanya-rohan-engagement/"
@@ -21,7 +21,7 @@ const INVITATION = Object.freeze({
 const TRANSLATIONS = Object.freeze({
   en: Object.freeze({
     pageTitle: "Sharanya & Rohan — Engagement Ceremony",
-    pageDescription: "Sharanya & Rohan invite you to celebrate their engagement on Wednesday, 27 January 2027, at 7:00 PM at DSR Function Hall, Kadapa.",
+    pageDescription: "Sharanya & Rohan invite you to celebrate their engagement on Wednesday, 27 January 2027, at 7:00 PM at DSR Paradise, Kadapa.",
     shareDescription: "Join us to celebrate the engagement of Sharanya & Rohan.",
     languageEyebrow: "A celebration of love and new beginnings",
     languageWelcome: "Welcome to the Engagement Celebration",
@@ -40,9 +40,11 @@ const TRANSLATIONS = Object.freeze({
     invitationMessage: "“We joyfully invite you to celebrate the beginning of our forever.”",
     cardClosing: "Your presence will make our celebration even more special.",
     placeAwaiting: "A special place awaits. Discover it inside.",
-    venueTeaser: "We have one last detail to share. Tap below when you are ready.",
-    venueReveal: "Unveil the venue",
-    venueRevealed: "The place where we begin our forever",
+    venueTeaser: "A grand entrance awaits. Open the doors when you are ready.",
+    venueReveal: "Open the grand doors",
+    venueRevealed: "Welcome to DSR Paradise",
+    ringBell: "Ring the welcome bell",
+    bellRung: "A warm welcome awaits you at DSR Paradise.",
     continue: "Continue to the celebration",
     openingAria: "Pull the ribbon or tap to open your invitation",
     openingHint: "Pull the ribbon to open your invitation · Tap to open",
@@ -66,10 +68,10 @@ const TRANSLATIONS = Object.freeze({
     eventPassedTitle: "A day held<br><em>forever.</em>",
     eventPassedNote: "With grateful hearts, thank you for celebrating this beautiful beginning with us.",
     venueEyebrow: "A place for our people",
-    venueTitle: "Meet us in<br><em>Kadapa.</em>",
+    venueTitle: "A grand welcome<br><em>awaits you.</em>",
     directions: "Get Directions",
-    directionsAria: "Get Google Maps directions to DSR Function Hall, Kadapa",
-    venueDisplay: "DSR Function Hall",
+    directionsAria: "Get Google Maps directions to DSR Paradise, Kadapa",
+    venueDisplay: "DSR Paradise",
     venueLocation: "Kadapa, Andhra Pradesh, India",
     venueNote: "We look forward to welcoming you.",
     farewellEyebrow: "Held close, shared with love",
@@ -90,7 +92,7 @@ const TRANSLATIONS = Object.freeze({
   }),
   te: Object.freeze({
     pageTitle: "Sharanya & Rohan — నిశ్చితార్థ వేడుక",
-    pageDescription: "Sharanya & Rohan నిశ్చితార్థ వేడుకకు మిమ్మల్ని ఆహ్వానిస్తున్నారు. బుధవారం, 27 జనవరి 2027, సాయంత్రం 7:00 PM, DSR ఫంక్షన్ హాల్, కడప.",
+    pageDescription: "Sharanya & Rohan నిశ్చితార్థ వేడుకకు మిమ్మల్ని ఆహ్వానిస్తున్నారు. బుధవారం, 27 జనవరి 2027, సాయంత్రం 7:00 PM, DSR Paradise, కడప.",
     shareDescription: "Sharanya & Rohan నిశ్చితార్థ వేడుకలో పాల్గొనండి.",
     languageEyebrow: "ప్రేమ, కొత్త ఆరంభాల వేడుక",
     languageWelcome: "నిశ్చితార్థ వేడుకకు స్వాగతం",
@@ -109,9 +111,11 @@ const TRANSLATIONS = Object.freeze({
     invitationMessage: "“మా కొత్త జీవిత ఆరంభాన్ని మాతో కలిసి ఆనందంగా జరుపుకోవాలని ఆహ్వానిస్తున్నాము.”",
     cardClosing: "మీ రాక మా వేడుకను మరింత ప్రత్యేకంగా మారుస్తుంది.",
     placeAwaiting: "ఒక ప్రత్యేకమైన ప్రదేశం మీ కోసం వేచి ఉంది. లోపల తెలుసుకోండి.",
-    venueTeaser: "మేము చివరి ఒక వివరాన్ని మీతో పంచుకోవాలి. సిద్ధమైనప్పుడు నొక్కండి.",
-    venueReveal: "వేదికను ఆవిష్కరించండి",
-    venueRevealed: "మన కొత్త ప్రయాణం ప్రారంభమయ్యే ప్రదేశం",
+    venueTeaser: "ఒక అద్భుతమైన ప్రవేశద్వారం మీ కోసం వేచి ఉంది. సిద్ధమైనప్పుడు తలుపులు తెరవండి.",
+    venueReveal: "ప్రధాన ద్వారాలను తెరవండి",
+    venueRevealed: "DSR Paradise కు స్వాగతం",
+    ringBell: "స్వాగత గంటను మోగించండి",
+    bellRung: "DSR Paradise లో మీకు హృదయపూర్వక స్వాగతం.",
     continue: "వేడుక వివరాలు చూడండి",
     openingAria: "రిబ్బన్‌ను లాగండి లేదా ఆహ్వానాన్ని తెరవడానికి తాకండి",
     openingHint: "ఆహ్వానాన్ని తెరవడానికి రిబ్బన్‌ను లాగండి · తాకినా తెరుచుకుంటుంది",
@@ -135,10 +139,10 @@ const TRANSLATIONS = Object.freeze({
     eventPassedTitle: "మరచిపోలేని<br><em>మధుర జ్ఞాపకం.</em>",
     eventPassedNote: "మా ఆనందంలో భాగమైనందుకు హృదయపూర్వక ధన్యవాదాలు.",
     venueEyebrow: "మనవారందరి కలయిక",
-    venueTitle: "కడపలో<br><em>కలుద్దాం.</em>",
+    venueTitle: "ఘన స్వాగతం<br><em>మీ కోసం.</em>",
     directions: "దారి చూపించండి",
-    directionsAria: "DSR ఫంక్షన్ హాల్, కడపకు Google మ్యాప్స్‌లో దారి చూపించండి",
-    venueDisplay: "DSR ఫంక్షన్ హాల్",
+    directionsAria: "DSR Paradise, కడపకు Google మ్యాప్స్‌లో దారి చూపించండి",
+    venueDisplay: "DSR Paradise",
     venueLocation: "కడప, ఆంధ్రప్రదేశ్, భారతదేశం",
     venueNote: "మీ రాక కోసం ఎదురుచూస్తున్నాము.",
     farewellEyebrow: "మనసుకు దగ్గరగా, ప్రేమతో పంచుకుంటూ",
@@ -159,7 +163,7 @@ const TRANSLATIONS = Object.freeze({
   }),
   kn: Object.freeze({
     pageTitle: "Sharanya & Rohan — ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭ",
-    pageDescription: "Sharanya & Rohan ಅವರ ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭಕ್ಕೆ ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ. ಬುಧವಾರ, 27 ಜನವರಿ 2027, ಸಂಜೆ 7:00 PM, DSR ಫಂಕ್ಷನ್ ಹಾಲ್, ಕಡಪ.",
+    pageDescription: "Sharanya & Rohan ಅವರ ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭಕ್ಕೆ ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ. ಬುಧವಾರ, 27 ಜನವರಿ 2027, ಸಂಜೆ 7:00 PM, DSR Paradise, ಕಡಪ.",
     shareDescription: "Sharanya & Rohan ಅವರ ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭದಲ್ಲಿ ನಮ್ಮೊಂದಿಗೆ ಸೇರಿ.",
     languageEyebrow: "ಪ್ರೀತಿ ಮತ್ತು ಹೊಸ ಆರಂಭಗಳ ಸಂಭ್ರಮ",
     languageWelcome: "ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭಕ್ಕೆ ಸ್ವಾಗತ",
@@ -178,9 +182,11 @@ const TRANSLATIONS = Object.freeze({
     invitationMessage: "“ನಮ್ಮ ಹೊಸ ಬದುಕಿನ ಆರಂಭವನ್ನು ನಮ್ಮೊಂದಿಗೆ ಸಂತೋಷದಿಂದ ಆಚರಿಸಲು ಆಹ್ವಾನಿಸುತ್ತೇವೆ.”",
     cardClosing: "ನಿಮ್ಮ ಆಗಮನ ನಮ್ಮ ಸಂಭ್ರಮವನ್ನು ಇನ್ನಷ್ಟು ವಿಶೇಷವಾಗಿಸುತ್ತದೆ.",
     placeAwaiting: "ಒಂದು ವಿಶೇಷ ಸ್ಥಳ ನಿಮಗಾಗಿ ಕಾಯುತ್ತಿದೆ. ಒಳಗೆ ತಿಳಿದುಕೊಳ್ಳಿ.",
-    venueTeaser: "ನಿಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲು ಇನ್ನೊಂದು ಕೊನೆಯ ವಿವರವಿದೆ. ಸಿದ್ಧರಾದಾಗ ಒತ್ತಿರಿ.",
-    venueReveal: "ಸ್ಥಳವನ್ನು ಅನಾವರಣಗೊಳಿಸಿ",
-    venueRevealed: "ನಮ್ಮ ಹೊಸ ಆರಂಭದ ಸ್ಥಳ",
+    venueTeaser: "ಭವ್ಯ ಪ್ರವೇಶದ್ವಾರ ನಿಮಗಾಗಿ ಕಾಯುತ್ತಿದೆ. ಸಿದ್ಧರಾದಾಗ ಬಾಗಿಲು ತೆರೆಯಿರಿ.",
+    venueReveal: "ಭವ್ಯ ಬಾಗಿಲುಗಳನ್ನು ತೆರೆಯಿರಿ",
+    venueRevealed: "DSR Paradise ಗೆ ಸ್ವಾಗತ",
+    ringBell: "ಸ್ವಾಗತದ ಗಂಟೆ ಬಾರಿಸಿ",
+    bellRung: "DSR Paradise ನಲ್ಲಿ ನಿಮಗೆ ಆತ್ಮೀಯ ಸ್ವಾಗತ.",
     continue: "ಸಮಾರಂಭದ ವಿವರಗಳನ್ನು ನೋಡಿ",
     openingAria: "ರಿಬ್ಬನ್ ಎಳೆಯಿರಿ ಅಥವಾ ಆಹ್ವಾನ ತೆರೆಯಲು ಸ್ಪರ್ಶಿಸಿ",
     openingHint: "ಆಹ್ವಾನ ತೆರೆಯಲು ರಿಬ್ಬನ್ ಎಳೆಯಿರಿ · ಸ್ಪರ್ಶಿಸಿದರೂ ತೆರೆಯುತ್ತದೆ",
@@ -204,10 +210,10 @@ const TRANSLATIONS = Object.freeze({
     eventPassedTitle: "ಮರೆಯಲಾಗದ<br><em>ಮಧುರ ನೆನಪು.</em>",
     eventPassedNote: "ನಮ್ಮ ಸಂಭ್ರಮದಲ್ಲಿ ಪಾಲ್ಗೊಂಡಿದ್ದಕ್ಕಾಗಿ ಹೃತ್ಪೂರ್ವಕ ಧನ್ಯವಾದಗಳು.",
     venueEyebrow: "ನಮ್ಮ ಆತ್ಮೀಯರೊಂದಿಗೆ",
-    venueTitle: "ಕಡಪದಲ್ಲಿ<br><em>ಸಿಗೋಣ.</em>",
+    venueTitle: "ಭವ್ಯ ಸ್ವಾಗತ<br><em>ನಿಮಗಾಗಿ.</em>",
     directions: "ದಾರಿ ನೋಡಿ",
-    directionsAria: "DSR ಫಂಕ್ಷನ್ ಹಾಲ್, ಕಡಪಕ್ಕೆ Google Maps ದಾರಿ ನೋಡಿ",
-    venueDisplay: "DSR ಫಂಕ್ಷನ್ ಹಾಲ್",
+    directionsAria: "DSR Paradise, ಕಡಪಕ್ಕೆ Google Maps ದಾರಿ ನೋಡಿ",
+    venueDisplay: "DSR Paradise",
     venueLocation: "ಕಡಪ, ಆಂಧ್ರಪ್ರದೇಶ, ಭಾರತ",
     venueNote: "ನಿಮ್ಮ ಆಗಮನಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದ್ದೇವೆ.",
     farewellEyebrow: "ಪ್ರೀತಿಯಿಂದ ಹಂಚಿಕೊಂಡ ಸಂತಸ",
@@ -800,14 +806,48 @@ blessingsButton.addEventListener("click", () => {
 $("#venue-reveal-button").addEventListener("click", () => {
   const button = $("#venue-reveal-button");
   const details = $("#venue-details");
+  const section = $("#venue");
   if (button.disabled) return;
   button.disabled = true;
   button.classList.add("is-unveiling");
+  section.classList.add("is-unveiling");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealDelay = reducedMotion ? 0 : 2050;
+  if (!reducedMotion) {
+    const host = $("#door-sparkles");
+    for (let index = 0; index < 28; index += 1) {
+      const spark = document.createElement("i");
+      spark.className = "door-spark";
+      spark.style.setProperty("--spark-x", `${(index * 37) % 100}%`);
+      spark.style.setProperty("--spark-delay", `${(index % 9) * 85}ms`);
+      spark.style.setProperty("--spark-rise", `${34 + (index % 5) * 17}px`);
+      host.append(spark);
+      window.setTimeout(() => spark.remove(), 2600);
+    }
+  }
   window.setTimeout(() => {
     details.hidden = false;
     details.classList.add("is-revealed");
     button.hidden = true;
-  }, 260);
+    $("#venue-title").focus({ preventScroll: true });
+  }, revealDelay);
+});
+
+$("#welcome-bell-button").addEventListener("click", () => {
+  const button = $("#welcome-bell-button");
+  if (button.classList.contains("is-rung")) return;
+  button.classList.add("is-rung");
+  $("#bell-status").textContent = TRANSLATIONS[language].bellRung;
+  const section = $("#venue");
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (let index = 0; index < 16; index += 1) {
+      const petal = document.createElement("i");
+      petal.className = "bell-petal";
+      petal.style.setProperty("--petal-angle", `${index * 22.5}deg`);
+      section.append(petal);
+      window.setTimeout(() => petal.remove(), 2300);
+    }
+  }
 });
 
 $("#copy-button").addEventListener("click", copyInvitationLink);

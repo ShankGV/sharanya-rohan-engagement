@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#12372d">
-    <meta name="description" content="Sharanya & Rohan invite you to celebrate their engagement on Wednesday, 27 January 2027, at 7:00 PM at DSR Function Hall, Kadapa.">
+    <meta name="description" content="Sharanya & Rohan invite you to celebrate their engagement on Wednesday, 27 January 2027, at 7:00 PM at DSR Paradise, Kadapa.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Sharanya & Rohan — Engagement Ceremony">
     <meta property="og:description" content="With the blessings of our families, join Sharanya & Rohan on Wednesday, 27 January 2027, at 7:00 PM in Kadapa.">
@@ -13,8 +13,8 @@
     <link rel="canonical" href="https://shankgv.github.io/sharanya-rohan-engagement/">
     <title>Sharanya & Rohan — Engagement Ceremony</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261219k">
-    <script src="script.js?v=20261219k" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261219m">
+    <script src="script.js?v=20261219m" defer></script>
   </head>
   <body>
     <a class="skip-link" id="skip-to-celebration" href="#celebration">Skip to event details</a>
@@ -203,14 +203,23 @@
               <svg class="venue-flower venue-flower--left" viewBox="0 0 120 160"><path d="M60 158V48m0 62c-25-3-39-17-41-37 20 3 34 15 41 37Zm0-29c20-5 33-19 33-39-20 4-31 18-33 39ZM59 82C38 73 29 59 32 40c19 7 28 21 27 42Zm3-23C78 47 82 31 74 14c-16 12-21 27-12 45Z"/><circle cx="60" cy="43" r="15"/><circle cx="60" cy="43" r="6"/></svg>
               <svg class="venue-flower venue-flower--right" viewBox="0 0 120 160"><path d="M60 158V48m0 62c-25-3-39-17-41-37 20 3 34 15 41 37Zm0-29c20-5 33-19 33-39-20 4-31 18-33 39ZM59 82C38 73 29 59 32 40c19 7 28 21 27 42Zm3-23C78 47 82 31 74 14c-16 12-21 27-12 45Z"/><circle cx="60" cy="43" r="15"/><circle cx="60" cy="43" r="6"/></svg>
               <div class="venue-ground"></div>
+              <div class="venue-doorway" id="venue-doorway">
+                <div class="doorway-glow"></div>
+                <div class="doorway-rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="grand-door grand-door--left"><span class="door-panel door-panel--top"></span><span class="door-panel door-panel--bottom"></span><span class="door-medallion">✧</span><span class="door-handle"></span></div>
+                <div class="grand-door grand-door--right"><span class="door-panel door-panel--top"></span><span class="door-panel door-panel--bottom"></span><span class="door-medallion">✧</span><span class="door-handle"></span></div>
+                <div class="doorway-lintel"><span>✦</span></div>
+                <div class="doorstep"></div>
+                <div class="door-sparkles" id="door-sparkles"></div>
+              </div>
             </div>
             <div class="venue-copy">
               <p class="eyebrow" data-i18n="venueEyebrow">A place for our people</p>
               <h2 id="venue-title" data-i18n="venueTitle">A little<br><em>mystery.</em></h2>
-              <p class="venue-teaser" data-i18n="venueTeaser">We have one last detail to share. Tap below when you are ready.</p>
+              <p class="venue-teaser" data-i18n="venueTeaser">A grand entrance awaits. Open the doors when you are ready.</p>
               <button class="venue-reveal-button" id="venue-reveal-button" type="button">
                 <span class="venue-reveal-icon" aria-hidden="true">✧</span>
-                <span data-i18n="venueReveal">Unveil the venue</span>
+                <span data-i18n="venueReveal">Open the grand doors</span>
               </button>
               <div class="venue-details" id="venue-details" hidden>
                 <div class="venue-divider" aria-hidden="true"><span></span><i>✧</i><span></span></div>
@@ -220,6 +229,8 @@
                   <span data-i18n="directions">Get Directions</span> <span aria-hidden="true">↗</span>
                 </a>
                 <p class="venue-note" data-i18n="venueNote">We look forward to welcoming you.</p>
+                  <button class="welcome-bell-button" id="welcome-bell-button" type="button"><span class="welcome-bell" aria-hidden="true">♧</span><span data-i18n="ringBell">Ring the welcome bell</span></button>
+                  <p class="bell-status" id="bell-status" aria-live="polite"></p>
               </div>
             </div>
           </section>
