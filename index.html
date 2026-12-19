@@ -8,9 +8,9 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Sharanya & Rohan — Engagement Ceremony">
     <meta property="og:description" content="With the blessings of our families, join Sharanya & Rohan on Wednesday, 27 January 2027, at 7:00 PM in Kadapa.">
-    <meta property="og:url" content="https://shankgv.github.io/sharanya-roshan-engagement/">
+    <meta property="og:url" content="https://shankgv.github.io/sharanya-rohan-engagement/">
     <meta name="color-scheme" content="light">
-    <link rel="canonical" href="https://shankgv.github.io/sharanya-roshan-engagement/">
+    <link rel="canonical" href="https://shankgv.github.io/sharanya-rohan-engagement/">
     <title>Sharanya & Rohan — Engagement Ceremony</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
@@ -142,6 +142,9 @@
         </section>
 
         <div class="celebration" id="celebration" inert>
+          <div class="floating-petals" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
           <section class="chapter" id="our-day" aria-labelledby="day-title">
             <div class="chapter-ornament" aria-hidden="true">
               <svg viewBox="0 0 220 54"><path d="M10 27h70m60 0h70M80 27c10-15 17-15 30 0-13 15-20 15-30 0Zm30 0c13-15 20-15 30 0-10 15-17 15-30 0Z"/><circle cx="110" cy="27" r="2"/></svg>
@@ -149,6 +152,16 @@
             <p class="eyebrow" data-i18n="dayEyebrow">The beginning of forever</p>
             <h2 class="chapter-title" id="day-title" tabindex="-1" data-i18n="dayTitle">Our <em>special</em> day</h2>
             <p class="chapter-intro" data-i18n="dayIntro">Some moments ask to be shared. This is one of ours.<br>Join us as we celebrate a new beginning.</p>
+            <div class="diya-interaction">
+              <button class="diya-button" id="diya-button" type="button" aria-pressed="false">
+                <span class="diya-flame" aria-hidden="true"></span>
+                <span class="diya-wick" aria-hidden="true"></span>
+                <span class="diya-bowl" aria-hidden="true"></span>
+                <span class="diya-base" aria-hidden="true"></span>
+                <span class="diya-label" data-i18n="diyaInstruction">Light a diya</span>
+              </button>
+              <p class="diya-status" id="diya-status" aria-live="polite"></p>
+            </div>
             <div class="date-composition">
               <span class="date-weekday" id="date-weekday"></span>
               <span class="date-day" id="date-day"></span>
@@ -208,6 +221,10 @@
             <p class="eyebrow eyebrow--light" data-i18n="farewellEyebrow">Held close, shared with love</p>
             <h2 id="farewell-title"><span id="farewell-sharanya">Sharanya</span> <i id="farewell-ampersand">&</i> <span id="farewell-rohan">Rohan</span></h2>
             <p class="farewell-copy" data-i18n="farewellCopy">A little love goes a long way. Share the joy with someone dear.</p>
+            <div class="blessings-interaction">
+              <button class="blessings-button" id="blessings-button" type="button" data-i18n="blessingsButton">Send Your Blessings</button>
+              <p class="blessings-status" id="blessings-status" aria-live="polite"></p>
+            </div>
             <div class="share-actions">
               <button class="share-button" id="share-button" type="button">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4" r="2.3"/><circle cx="5" cy="10" r="2.3"/><circle cx="15" cy="16" r="2.3"/><path d="m7 9 5.8-3.8M7 11l5.8 3.8"/></svg>
