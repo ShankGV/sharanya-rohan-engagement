@@ -580,7 +580,8 @@ function createOpeningBurst() {
 function openInvitation(focusCard = true) {
   if (opened) return openingComplete || Promise.resolve();
   opened = true;
-  ribbon.disabled = true;
+  const holdControl = document.querySelector("#hold-open-control");
+  if (holdControl) holdControl.disabled = true;
   document.body.classList.remove("is-sealed");
   createOpeningBurst();
   page.classList.add("is-opening");
@@ -750,6 +751,7 @@ function cancelHold() {
   holdStarted = false;
   holdOpenControl.classList.remove("is-holding");
   holdOpenControl.style.setProperty("--hold-progress", "0");
+  holdOpenControl.setAttribute("aria-pressed", "false");
 }
 holdOpenControl.addEventListener("pointerdown", (event) => {
   if (opened || holdStarted) return;
@@ -759,10 +761,12 @@ holdOpenControl.addEventListener("pointerdown", (event) => {
   holdOpenControl.setPointerCapture(event.pointerId);
   holdOpenControl.classList.add("is-holding");
   holdOpenControl.style.setProperty("--hold-progress", "1");
+  holdOpenControl.setAttribute("aria-pressed", "true");
   holdTimer = window.setTimeout(() => {
     holdTimer = undefined;
     holdOpenControl.classList.add("is-complete");
     holdOpenControl.classList.remove("is-holding");
+    holdOpenControl.disabled = true;
     holdOpenControl.setAttribute("aria-label", "Invitation opening");
     openInvitation();
     holdPointerId = undefined;
