@@ -524,6 +524,29 @@ function updateCountdown() {
   }
 }
 
+function createOpeningBurst() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const host = $(".welcome");
+  const halo = document.createElement("span");
+  halo.className = "opening-halo";
+  halo.setAttribute("aria-hidden", "true");
+  host.append(halo);
+  window.setTimeout(() => halo.remove(), 1500);
+  for (let index = 0; index < 24; index += 1) {
+    const angle = (index / 24) * Math.PI * 2;
+    const distance = 92 + (index % 4) * 24;
+    const petal = document.createElement("span");
+    petal.className = "opening-petal";
+    petal.setAttribute("aria-hidden", "true");
+    petal.style.setProperty("--dx", `${Math.round(Math.cos(angle) * distance)}px`);
+    petal.style.setProperty("--dy", `${Math.round(Math.sin(angle) * distance)}px`);
+    petal.style.setProperty("--turn", `${index * 31}deg`);
+    petal.style.setProperty("--delay", `${(index % 6) * 22}ms`);
+    host.append(petal);
+    window.setTimeout(() => petal.remove(), 2300);
+  }
+}
+
 function openInvitation(focusCard = true) {
   if (opened) return openingComplete || Promise.resolve();
   opened = true;
@@ -538,8 +561,9 @@ function openInvitation(focusCard = true) {
         page.classList.add("is-open");
         celebration.inert = false;
         $("#invitation-card").inert = false;
-        $("#skip-opening span[data-i18n='skip']").textContent = TRANSLATIONS[language].continue;
-        $(".opening-controls").classList.add("is-dismissed");
+        const openingControls = $(".opening-controls");
+        openingControls.inert = true;
+        openingControls.setAttribute("aria-hidden", "true");
         if (focusCard) $("#invitation-card").focus({ preventScroll: true });
         resolve();
       };
@@ -552,6 +576,7 @@ function openInvitation(focusCard = true) {
 
       $("#invitation-card").addEventListener("transitionend", onCardTransition);
       document.body.classList.remove("is-sealed");
+      createOpeningBurst();
       page.classList.add("is-opening");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.setTimeout(() => {
@@ -651,6 +676,15 @@ languageSelect.addEventListener("change", async () => {
 document.querySelectorAll("[data-language-choice]").forEach((button) => {
   button.addEventListener("click", () => selectLanguage(button.dataset.languageChoice));
 });
+$("#card-continue").addEventListener("click", (event) => {
+  event.preventDefault();
+  $("#our-day").scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "start"
+  });
+  $("#day-title").focus({ preventScroll: true });
+});
+
 $("#skip-opening").addEventListener("click", () => {
   if (opened) {
     $("#our-day").scrollIntoView();

@@ -42,4 +42,4 @@ Telugu and Kannada fonts are bundled from the Noto project under the SIL Open Fo
 
 The invitation begins with a language welcome. The selected language is kept for the current browser session and can be changed from the selector in the page header. Opening the ribbon or selecting the skip control reveals the invitation; reduced-motion preferences shorten the transitions.
 
-The reveal card uses a content-driven vertical layout: the card and each line of invitation copy keep their natural height, and only opacity is animated for the text. This avoids the prior fixed-height flex layout changing to `auto` during the reveal, which could recenter and crowd text as it wrapped.
+The invitation card keeps the same absolute position, width and viewport scroll boundary before, during and after the reveal. The ribbon and seal open with a gold-and-petal burst. Exactly one continuation link on the card leads into the celebration; opening controls become hidden and inert after use.
