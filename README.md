@@ -34,7 +34,7 @@ Then visit `http://localhost:8000/`.
 
 ## Deploy and root URL
 
-GitHub Pages is configured to deploy with GitHub Actions. Every push to `main` runs `.github/workflows/pages.yml`, which uploads this static site and deploys it with the official GitHub Pages actions. A manual run is also available from the Actions tab. The same workflow deploys the site from the repository root.
+GitHub Pages is configured to deploy with GitHub Actions. Every push to `main` runs `.github/workflows/pages.yml`, which uploads this static site and deploys it with the official GitHub Pages actions. The workflow then checks that the live HTML, stylesheet, script and favicon return successfully. A manual run is also available from the Actions tab. The same workflow deploys the site from the repository root.
 
 To serve the site at `https://shankgv.github.io/`, an owner must rename this repository to **`ShankGV.github.io`**:
 
