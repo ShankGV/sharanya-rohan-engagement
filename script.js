@@ -539,6 +539,7 @@ function openInvitation(focusCard = true) {
         celebration.inert = false;
         $("#invitation-card").inert = false;
         $("#skip-opening span[data-i18n='skip']").textContent = TRANSLATIONS[language].continue;
+        $(".opening-controls").classList.add("is-dismissed");
         if (focusCard) $("#invitation-card").focus({ preventScroll: true });
         resolve();
       };
@@ -712,8 +713,19 @@ diyaButton.addEventListener("click", () => {
   if (diyaButton.getAttribute("aria-pressed") === "true") return;
   diyaButton.setAttribute("aria-pressed", "true");
   diyaButton.classList.add("is-lit");
-  diyaButton.querySelector(".diya-label").textContent = TRANSLATIONS[language].diyaInstruction;
   diyaStatus.textContent = TRANSLATIONS[language].diyaLit;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reducedMotion) {
+    for (let index = 0; index < 14; index += 1) {
+      const spark = document.createElement("span");
+      spark.className = "diya-spark";
+      spark.setAttribute("aria-hidden", "true");
+      spark.style.setProperty("--spark-angle", `${index * (360 / 14)}deg`);
+      spark.style.setProperty("--spark-distance", `${42 + (index % 3) * 12}px`);
+      diyaButton.append(spark);
+      window.setTimeout(() => spark.remove(), 1500);
+    }
+  }
 });
 
 blessingsButton.addEventListener("click", () => {
