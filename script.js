@@ -729,6 +729,8 @@ blessingsButton.addEventListener("click", () => {
       petal.className = "blessing-petal";
       petal.setAttribute("aria-hidden", "true");
       petal.style.setProperty("--petal-index", String(index));
+      petal.style.setProperty("--dx", `${(index - 9) * 13}px`);
+      petal.style.setProperty("--angle", `${index * 20}deg`);
       host.append(petal);
       window.setTimeout(() => petal.remove(), 2600);
     }
