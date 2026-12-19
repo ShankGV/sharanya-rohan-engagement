@@ -809,7 +809,7 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 
 
 
-/* COHESIVE_GEOMETRY_LOCK_20261219e: ceremonial motion and cache-verified interaction styles. */
+/* COHESIVE_GEOMETRY_LOCK_20261219f: ceremonial motion and cache-verified interaction styles. */
 #our-day { scroll-margin-top: 5rem; }
 .opening-halo {
   position:absolute; z-index:2; top:48%; left:50%; width:22px; height:22px;
@@ -872,7 +872,7 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 
 /* Keep the header available while guests move through the invitation. */
 .page.is-open .masthead {
-  position: sticky;
+  position: fixed;
   top: 0;
   z-index: 12;
   background: linear-gradient(180deg, #102d25 0%, #102d25 84%, rgba(16,45,37,.96) 100%);
