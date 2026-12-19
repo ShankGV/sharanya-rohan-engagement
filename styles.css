@@ -696,7 +696,7 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 .gate-eyebrow { margin: 0; color: #e4c87d; font-size: .82rem; letter-spacing: .16em; line-height: 1.6; text-transform: uppercase; }
 .language-gate h1 { max-width: 700px; margin: .8rem 0 0; color: #fff8e9; font-family: var(--serif); font-size: clamp(2.15rem, 8vw, 4.25rem); font-weight: 400; line-height: 1.12; text-wrap: balance; }
 .gate-prompt { margin: .85rem 0 1.5rem; color: rgba(255, 248, 233, .79); font-size: clamp(1.125rem, 4vw, 1.25rem); line-height: 1.6; }
-.language-options { display: grid; width: min(100%, 680px); grid-template-columns: 1fr; gap: .7rem; }
+.language-options { display: grid; width: min(78vw, 430px); grid-template-columns: 1fr; gap: .7rem; margin-inline:auto; }
 .language-option { position: relative; display: flex; min-height: 58px; align-items: center; justify-content: center; gap: .85rem; padding: .8rem 1rem; border: 1px solid rgba(226, 200, 136, .6); color: #f7ecd5; background: linear-gradient(110deg, rgba(255,255,255,.025), rgba(207, 159, 74, .08), rgba(255,255,255,.025)); cursor: pointer; font-family: var(--sans); font-size: 1.15rem; transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
 .language-option::before { position: absolute; inset: 4px; border: 1px solid rgba(226, 200, 136, .14); content: ""; pointer-events: none; }
 .language-option i { color: #e5bf69; font-size: .8rem; font-style: normal; opacity: .75; }
@@ -758,7 +758,7 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 @keyframes diya-flicker { from { opacity: .82; transform: translateX(-50%) scale(.92) rotate(-2deg); } to { opacity: 1; transform: translateX(-50%) scale(1.08) rotate(2deg); } }
 
 @media (min-width: 700px) {
-  .language-options { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .language-options { width:min(92vw, 680px); grid-template-columns: repeat(3, 1fr); gap: 1rem; }
   .language-option { min-height: 76px; font-size: 1.25rem; }
   .gate-content { padding: 2rem 0; }
   .gate-kalash { margin-bottom: 1.6rem; }
@@ -1138,3 +1138,6 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 /* COHESIVE_GEOMETRY_LOCK_20261219v */
 
 /* COHESIVE_GEOMETRY_LOCK_20261219w */
+
+/* Keep the language choices compact on narrow screens. */
+@media (max-width: 600px) { .language-options { width:min(78vw, 430px); } .language-options button { min-height:54px; padding:.7rem .55rem; } }
