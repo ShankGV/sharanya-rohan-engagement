@@ -1023,7 +1023,6 @@ $("#reexperience-button").addEventListener("click", () => {
   else restartUrl.searchParams.delete("to");
   window.location.assign(restartUrl.toString());
 });
-\n
 function safeSvgText(value){return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function downloadInvitationArtwork(){
  const date=new Intl.DateTimeFormat(language==="te"?"te-IN":language==="kn"?"kn-IN":"en-GB",{timeZone:INVITATION.timeZone,weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(eventStart);
