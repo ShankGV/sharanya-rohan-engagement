@@ -736,28 +736,44 @@ ribbon.addEventListener("click", (event) => {
   // Keep keyboard activation accessible; pointer users must deliberately pull.
   if (event.detail === 0 && !opened) openInvitation();
 });
+const scissorsCursor = $("#scissors-cursor");
+function moveScissors(x, y, snipping = false) {
+  scissorsCursor.style.transform = `translate3d(${x - 27}px, ${y - 38}px, 0) rotate(-12deg)`;
+  scissorsCursor.classList.toggle("is-snipping", snipping);
+  scissorsCursor.classList.add("is-visible");
+}
+function hideScissors() {
+  scissorsCursor.classList.remove("is-visible", "is-snipping");
+}
 ribbon.addEventListener("pointerdown", (event) => {
   if (opened) return;
   pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
   dragged = false;
+  moveScissors(event.clientX, event.clientY, true);
   ribbon.setPointerCapture(event.pointerId);
 });
 ribbon.addEventListener("pointermove", (event) => {
   if (!pointerStart || opened || pointerStart.id !== event.pointerId) return;
   const deltaX = event.clientX - pointerStart.x;
   const deltaY = event.clientY - pointerStart.y;
-  // Let the ribbon visibly follow the finger; a short tap never opens it.
+  moveScissors(event.clientX, event.clientY, true);
   ribbon.style.setProperty("--drag-x", `${Math.max(-115, Math.min(115, deltaX * .72))}px`);
   ribbon.style.setProperty("--drag-y", `${Math.max(-34, Math.min(34, deltaY * .2))}px`);
-  if (Math.abs(deltaX) >= 105 && Math.abs(deltaX) > Math.abs(deltaY) * 1.35) dragged = true;
+  if (Math.abs(deltaX) >= 105 && Math.abs(deltaX) > Math.abs(deltaY) * 1.35) {
+    dragged = true;
+    scissorsCursor.classList.add("has-cut");
+  }
 });
 function resetRibbonDrag(event) {
   if (!pointerStart || (event && pointerStart.id !== event.pointerId)) return;
   const shouldOpen = dragged;
   pointerStart = undefined;
+  hideScissors();
+  scissorsCursor.classList.remove("has-cut");
   if (shouldOpen && !opened) {
+    ribbon.classList.add("is-cutting");
     ribbon.style.setProperty("--drag-x", "0px");
-    openInvitation();
+    window.setTimeout(() => openInvitation(), 280);
   } else if (!opened) {
     ribbon.style.removeProperty("--drag-x");
     ribbon.style.removeProperty("--drag-y");

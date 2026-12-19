@@ -297,6 +297,20 @@ button:focus-visible, a:focus-visible, .invitation-card:focus-visible { outline:
   touch-action: none;
 }
 .ribbon-control:active { cursor: grabbing; }
+/* Finger-tracking ceremonial scissors: a decorative overlay that never steals touch input. */
+.scissors-cursor { position:fixed; z-index:1000; top:0; left:0; width:58px; height:58px; opacity:0; pointer-events:none; transform:translate3d(-100px,-100px,0); transition:opacity 130ms ease; filter:drop-shadow(0 3px 4px rgba(32,22,12,.45)); }
+.scissors-cursor.is-visible { opacity:1; }
+.scissors-cursor svg { display:block; width:100%; height:100%; overflow:visible; }
+.scissor-handle { fill:rgba(18,54,43,.96); stroke:#e6c77d; stroke-width:2.5; }
+.scissor-blade { fill:none; stroke:#f6e6bd; stroke-width:3.5; stroke-linecap:round; transform-box:fill-box; transform-origin:24px 52px; transition:transform 90ms ease; }
+.scissor-blade--two { stroke:#c99d54; transform-origin:24px 52px; }
+.scissors-cursor.is-snipping .scissor-blade--one { transform:rotate(-9deg); }
+.scissors-cursor.is-snipping .scissor-blade--two { transform:rotate(9deg); }
+.scissor-pivot { fill:#e7c778; stroke:#79552f; stroke-width:1.5; }
+.ribbon-control.is-cutting .ribbon-horizontal { clip-path:polygon(0 0,49% 0,47% 100%,0 100%); }
+.ribbon-control.is-cutting .ribbon-vertical { opacity:0; }
+@media (prefers-reduced-motion: reduce) { .scissors-cursor, .scissor-blade { transition:none; } }
+
 .ribbon-horizontal, .ribbon-vertical {
   position: absolute;
   display: block;
@@ -800,7 +814,7 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 
 
 
-/* COHESIVE_GEOMETRY_LOCK_20261219r: ceremonial motion and cache-verified interaction styles. */
+/* COHESIVE_GEOMETRY_LOCK_20261219s: ceremonial motion and cache-verified interaction styles. */
 #our-day { scroll-margin-top: 5rem; }
 .opening-halo {
   position:absolute; z-index:2; top:48%; left:50%; width:22px; height:22px;
