@@ -1141,3 +1141,5 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 
 /* Keep the language choices compact on narrow screens. */
 @media (max-width: 600px) { .language-options { width:min(78vw, 430px); } .language-options button { min-height:54px; padding:.7rem .55rem; } }
+
+/* COHESIVE_GEOMETRY_LOCK_20261219y */
