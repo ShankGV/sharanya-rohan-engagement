@@ -37,7 +37,7 @@ jobs:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           curl --fail --show-error --silent --location --retry 5 --retry-delay 5 --retry-connrefused "$PAGE_URL" |
-            grep --fixed-strings --quiet '<title>Sharanya &amp; Rohan'
+            grep --fixed-strings --quiet '<title>Sharanya & Rohan'
           curl --fail --show-error --silent --location --retry 5 --retry-delay 5 --retry-connrefused "${PAGE_URL}styles.css" --output /dev/null
           curl --fail --show-error --silent --location --retry 5 --retry-delay 5 --retry-connrefused "${PAGE_URL}script.js" --output /dev/null
           curl --fail --show-error --silent --location --retry 5 --retry-delay 5 --retry-connrefused "${PAGE_URL}favicon.svg" --output /dev/null
