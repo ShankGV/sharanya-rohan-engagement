@@ -46,8 +46,10 @@ const TRANSLATIONS = Object.freeze({
     ringBell: "Ring the welcome bell",
     bellRung: "A warm welcome awaits you at DSR Paradise.",
     continue: "Continue to the celebration",
-    openingAria: "Pull the ribbon or tap to open your invitation",
-    openingHint: "Pull the ribbon to open your invitation · Tap to open",
+    openingAria: "Press and hold to open your invitation",
+    holdToOpen: "Press and hold to open",
+    holdHint: "Keep holding until the invitation opens",
+    openingHint: "Press and hold to open your invitation",
     skip: "Skip to invitation",
     welcomeCaption: "A celebration of two hearts, held close by many.",
     dayEyebrow: "The beginning of forever",
@@ -117,8 +119,10 @@ const TRANSLATIONS = Object.freeze({
     ringBell: "స్వాగత గంటను మోగించండి",
     bellRung: "DSR Paradise లో మీకు హృదయపూర్వక స్వాగతం.",
     continue: "వేడుక వివరాలు చూడండి",
-    openingAria: "రిబ్బన్‌ను లాగండి లేదా ఆహ్వానాన్ని తెరవడానికి తాకండి",
-    openingHint: "ఆహ్వానాన్ని తెరవడానికి రిబ్బన్‌ను లాగండి · తాకినా తెరుచుకుంటుంది",
+    openingAria: "ఆహ్వానాన్ని తెరవడానికి నొక్కి పట్టుకోండి",
+    holdToOpen: "తెరవడానికి నొక్కి పట్టుకోండి",
+    holdHint: "ఆహ్వానం తెరుచుకునే వరకు పట్టుకోండి",
+    openingHint: "ఆహ్వానాన్ని తెరవడానికి నొక్కి పట్టుకోండి",
     skip: "ఆహ్వానాన్ని నేరుగా చూడండి",
     welcomeCaption: "అనురాగంతో కలిసిన రెండు మనసుల వేడుక.",
     dayEyebrow: "ఒక అందమైన ఆరంభం",
@@ -188,8 +192,10 @@ const TRANSLATIONS = Object.freeze({
     ringBell: "ಸ್ವಾಗತದ ಗಂಟೆ ಬಾರಿಸಿ",
     bellRung: "DSR Paradise ನಲ್ಲಿ ನಿಮಗೆ ಆತ್ಮೀಯ ಸ್ವಾಗತ.",
     continue: "ಸಮಾರಂಭದ ವಿವರಗಳನ್ನು ನೋಡಿ",
-    openingAria: "ರಿಬ್ಬನ್ ಎಳೆಯಿರಿ ಅಥವಾ ಆಹ್ವಾನ ತೆರೆಯಲು ಸ್ಪರ್ಶಿಸಿ",
-    openingHint: "ಆಹ್ವಾನ ತೆರೆಯಲು ರಿಬ್ಬನ್ ಎಳೆಯಿರಿ · ಸ್ಪರ್ಶಿಸಿದರೂ ತೆರೆಯುತ್ತದೆ",
+    openingAria: "ಆಹ್ವಾನ ತೆರೆಯಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ",
+    holdToOpen: "ತೆರೆಯಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ",
+    holdHint: "ಆಹ್ವಾನ ತೆರೆಯುವವರೆಗೆ ಹಿಡಿದುಕೊಳ್ಳಿ",
+    openingHint: "ಆಹ್ವಾನ ತೆರೆಯಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ",
     skip: "ನೇರವಾಗಿ ಆಹ್ವಾನಕ್ಕೆ ತೆರಳಿ",
     welcomeCaption: "ಪ್ರೀತಿಯಿಂದ ಒಂದಾದ ಎರಡು ಮನಗಳ ಸಂಭ್ರಮ.",
     dayEyebrow: "ಒಂದು ಸುಂದರ ಆರಂಭ",
@@ -427,7 +433,7 @@ function renderLanguage(nextLanguage, { updateUrl = false } = {}) {
   $(".monogram").setAttribute("aria-label", copy.monogramLabel);
   languageSelect.setAttribute("aria-label", copy.languageLabel);
   $("#invitation-card").setAttribute("aria-label", copy.invitationCardAria);
-  $("#ribbon-control").setAttribute("aria-label", copy.openingAria);
+  $("#hold-open-control").setAttribute("aria-label", copy.openingAria);
   $("#calendar-link").setAttribute("aria-label", copy.calendarAria);
   $("#directions-link").setAttribute("aria-label", copy.directionsAria);
   $("#share-button").setAttribute("aria-label", copy.shareAria);
@@ -732,56 +738,51 @@ $("#skip-to-celebration").addEventListener("click", async (event) => {
   await openInvitation(false);
   scrollToChapter($("#our-day"));
 });
-ribbon.addEventListener("click", (event) => {
-  // Keep keyboard activation accessible; pointer users must deliberately pull.
-  if (event.detail === 0 && !opened) openInvitation();
-});
-const scissorsCursor = $("#scissors-cursor");
-function moveScissors(x, y, snipping = false) {
-  scissorsCursor.style.transform = `translate3d(${x - 27}px, ${y - 38}px, 0) rotate(-12deg)`;
-  scissorsCursor.classList.toggle("is-snipping", snipping);
-  scissorsCursor.classList.add("is-visible");
+const holdOpenControl = $("#hold-open-control");
+let holdTimer;
+let holdPointerId;
+let holdStarted = false;
+const HOLD_DURATION = 1100;
+function cancelHold() {
+  if (holdTimer) window.clearTimeout(holdTimer);
+  holdTimer = undefined;
+  holdPointerId = undefined;
+  holdStarted = false;
+  holdOpenControl.classList.remove("is-holding");
+  holdOpenControl.style.setProperty("--hold-progress", "0");
 }
-function hideScissors() {
-  scissorsCursor.classList.remove("is-visible", "is-snipping");
-}
-ribbon.addEventListener("pointerdown", (event) => {
-  if (opened) return;
-  pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
-  dragged = false;
-  moveScissors(event.clientX, event.clientY, true);
-  ribbon.setPointerCapture(event.pointerId);
+holdOpenControl.addEventListener("pointerdown", (event) => {
+  if (opened || holdStarted) return;
+  event.preventDefault();
+  holdStarted = true;
+  holdPointerId = event.pointerId;
+  holdOpenControl.setPointerCapture(event.pointerId);
+  holdOpenControl.classList.add("is-holding");
+  holdOpenControl.style.setProperty("--hold-progress", "1");
+  holdTimer = window.setTimeout(() => {
+    holdTimer = undefined;
+    holdOpenControl.classList.add("is-complete");
+    holdOpenControl.classList.remove("is-holding");
+    holdOpenControl.setAttribute("aria-label", "Invitation opening");
+    openInvitation();
+    holdPointerId = undefined;
+    holdStarted = false;
+  }, HOLD_DURATION);
 });
-ribbon.addEventListener("pointermove", (event) => {
-  if (!pointerStart || opened || pointerStart.id !== event.pointerId) return;
-  const deltaX = event.clientX - pointerStart.x;
-  const deltaY = event.clientY - pointerStart.y;
-  moveScissors(event.clientX, event.clientY, true);
-  ribbon.style.setProperty("--drag-x", `${Math.max(-115, Math.min(115, deltaX * .72))}px`);
-  ribbon.style.setProperty("--drag-y", `${Math.max(-34, Math.min(34, deltaY * .2))}px`);
-  if (Math.abs(deltaX) >= 105 && Math.abs(deltaX) > Math.abs(deltaY) * 1.35) {
-    dragged = true;
-    scissorsCursor.classList.add("has-cut");
+holdOpenControl.addEventListener("pointerup", (event) => {
+  if (holdPointerId === event.pointerId && holdTimer) cancelHold();
+});
+holdOpenControl.addEventListener("pointercancel", cancelHold);
+holdOpenControl.addEventListener("lostpointercapture", () => {
+  if (holdTimer) cancelHold();
+});
+holdOpenControl.addEventListener("keydown", (event) => {
+  if ((event.key === "Enter" || event.key === " ") && !event.repeat && !opened) {
+    event.preventDefault();
+    holdOpenControl.classList.add("is-complete");
+    openInvitation();
   }
 });
-function resetRibbonDrag(event) {
-  if (!pointerStart || (event && pointerStart.id !== event.pointerId)) return;
-  const shouldOpen = dragged;
-  pointerStart = undefined;
-  hideScissors();
-  scissorsCursor.classList.remove("has-cut");
-  if (shouldOpen && !opened) {
-    ribbon.classList.add("is-cutting");
-    ribbon.style.setProperty("--drag-x", "0px");
-    window.setTimeout(() => openInvitation(), 280);
-  } else if (!opened) {
-    ribbon.style.removeProperty("--drag-x");
-    ribbon.style.removeProperty("--drag-y");
-  }
-}
-ribbon.addEventListener("pointerup", resetRibbonDrag);
-ribbon.addEventListener("pointercancel", resetRibbonDrag);
-ribbon.addEventListener("lostpointercapture", resetRibbonDrag);
 
 const diyaButton = $("#diya-button");
 const diyaStatus = $("#diya-status");
