@@ -452,7 +452,8 @@ function renderLanguage(nextLanguage, { updateUrl = false } = {}) {
     language === "te" ? "నిశ్చితార్థ వేడుక" : "ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭ";
   $("#card-time").textContent = INVITATION.time;
   $("#venue-door-name").textContent = copy.venueDisplay;
-  $("#venue-address").textContent = copy.venueLocation;
+  $("#venue-door-address").textContent = copy.venueLocation;
+  $("#directions-link").innerHTML = `${copy.directions} <span aria-hidden="true">↗</span>`;
 
   const greeting = guestName ? copy.guestGreeting(guestName) : copy.greetingGeneric;
   $("#guest-greeting").textContent = greeting;
@@ -611,7 +612,10 @@ async function selectLanguage(nextLanguage) {
   document.querySelectorAll("[data-language-choice]").forEach((button) => {
     button.disabled = true;
   });
-  await ensureLanguageFont(nextLanguage);
+  try { await ensureLanguageFont(nextLanguage); } catch (error) {
+    // A font download failure must never trap guests on the language gate.
+    console.warn("Optional language font could not be loaded.", error);
+  }
   renderLanguage(nextLanguage, { updateUrl: true });
   try {
     window.sessionStorage.setItem("invitation-language-selected", "yes");
@@ -620,6 +624,7 @@ async function selectLanguage(nextLanguage) {
   }
   document.body.classList.add("language-selected");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Hide the gate after its fade; keep a hard fallback if animation events are interrupted.
   window.setTimeout(() => {
     languageGate.hidden = true;
     ribbon.focus({ preventScroll: true });
