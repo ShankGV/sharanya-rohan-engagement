@@ -756,3 +756,33 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 @media (max-height: 700px) and (max-width: 699px) {
   .envelope-stage { height: 36svh; min-height: 225px; }
 }
+
+
+/* Interactive ceremonial details */
+.floating-petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.floating-petals span { position: absolute; top: -8%; left: calc(var(--i) * 17%); width: 10px; height: 17px; border-radius: 90% 8% 90% 8%; background: linear-gradient(145deg,#e9b65b,#a84d36); opacity: 0; animation: ceremonial-petal-fall 15s linear infinite; animation-delay: calc(var(--i) * -2.3s); }
+.floating-petals span:nth-child(1){--i:1}.floating-petals span:nth-child(2){--i:2}.floating-petals span:nth-child(3){--i:3}.floating-petals span:nth-child(4){--i:4}.floating-petals span:nth-child(5){--i:5}.floating-petals span:nth-child(6){--i:6}
+@keyframes ceremonial-petal-fall { 0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0} 12%{opacity:.65} 85%{opacity:.5} 100%{transform:translate3d(28px,115vh,0) rotate(300deg);opacity:0} }
+.diya-interaction { display:grid; justify-items:center; gap:.35rem; margin:1.2rem auto 1.5rem; position:relative; z-index:1; }
+.diya-button { position:relative; display:grid; justify-items:center; gap:.45rem; min-width:112px; padding:1.2rem 1rem .65rem; border:0; background:transparent; color:var(--gold-dark); cursor:pointer; }
+.diya-flame { width:17px; height:25px; border-radius:80% 10% 80% 10%; background:radial-gradient(ellipse at 60% 70%,#fff7bf 0 18%,#f4b83f 43%,#d86a2d 72%,transparent 74%); opacity:0; transform:translateY(5px) scale(.7); transition:opacity .45s ease,transform .45s ease; filter:drop-shadow(0 0 9px rgba(255,183,64,.8)); }
+.diya-wick { width:3px; height:8px; margin-top:-.5rem; background:#76502d; border-radius:2px; }
+.diya-bowl { width:62px; height:22px; border:2px solid #b68b42; border-radius:4px 4px 35px 35px; background:linear-gradient(#f4d88e,#9b6a2c); box-shadow:inset 0 3px 5px #f9e8b5,0 5px 9px #18372b33; }
+.diya-base { width:38px; height:6px; margin-top:-.45rem; border-radius:50%; background:#9b6a2c; }
+.diya-label { font-size:.85rem; letter-spacing:.04em; }
+.diya-button.is-lit .diya-flame { opacity:1; transform:translateY(0) scale(1); animation:diya-flicker 1.1s ease-in-out infinite alternate; }
+.diya-button.is-lit::before { content:""; position:absolute; top:.25rem; width:95px; height:95px; border-radius:50%; background:#e9b65b33; filter:blur(18px); z-index:-1; }
+.diya-status,.blessings-status { min-height:1.3em; margin:0; color:var(--muted); font-size:.9rem; text-align:center; }
+.blessings-interaction { display:grid; justify-items:center; gap:.8rem; margin:1.5rem auto; }
+.blessings-button { padding:.9rem 1.5rem; border:1px solid var(--champagne); background:transparent; color:var(--ivory-light); font:inherit; letter-spacing:.08em; cursor:pointer; transition:background .25s ease,color .25s ease,transform .25s ease; }
+.blessings-button:hover,.blessings-button.is-celebrating { background:var(--gold); color:var(--night); transform:translateY(-2px); }
+.blessings-button:disabled { cursor:default; }
+.blessing-petal { position:absolute; z-index:3; left:50%; top:62%; width:11px; height:18px; pointer-events:none; border-radius:90% 8% 90% 8%; background:linear-gradient(145deg,#f4c56b,#b94c39); animation:blessing-burst 2.4s ease-out forwards; transform:rotate(calc(var(--petal-index) * 20deg)); }
+@keyframes blessing-burst { from{opacity:0;transform:translate(-50%,0) scale(.4)} 15%{opacity:1} to{opacity:0;transform:translate(calc(-50% + (var(--petal-index) - 9) * 13px),-145px) rotate(220deg) scale(.8)} }
+.chapter-ornament { position:relative; }
+.chapter-ornament::after { content:""; position:absolute; inset:-1.3rem auto auto 50%; width:5.5rem; height:5.5rem; border:1px solid #b9965233; border-radius:50%; transform:translateX(-50%) scale(.65); opacity:0; transition:transform 1.2s ease,opacity 1.2s ease; pointer-events:none; }
+.chapter.is-visible .chapter-ornament::after { transform:translateX(-50%) scale(1); opacity:1; }
+@media (prefers-reduced-motion: reduce) {
+  .floating-petals span,.diya-button.is-lit .diya-flame,.blessing-petal { animation:none !important; }
+  .chapter-ornament::after { transition:none; }
+}
