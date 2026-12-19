@@ -15,7 +15,7 @@ const INVITATION = Object.freeze({
     mapsQuery: "DSR Function Hall Kadapa Andhra Pradesh"
   }),
   description: "Join us to celebrate the engagement of Sharanya & Rohan.",
-  canonicalUrl: "https://shankgv.github.io/sharanya-roshan-engagement/"
+  canonicalUrl: "https://shankgv.github.io/sharanya-rohan-engagement/"
 });
 
 const TRANSLATIONS = Object.freeze({
@@ -77,6 +77,10 @@ const TRANSLATIONS = Object.freeze({
     copyError: "Copy isn’t available right now. Select and copy the page address from your browser.",
     shareError: "Sharing isn’t available right now. You can copy the invitation link instead.",
     genericShare: "You are invited to celebrate Sharanya & Rohan.",
+    diyaInstruction: "Light a diya",
+    diyaLit: "May this light bring joy and blessings.",
+    blessingsButton: "Send Your Blessings",
+    blessingsThanks: "Thank you for being part of our happiness. Your blessings mean so much to us.",
     footer: "Made with love · Kadapa, Andhra Pradesh"
   }),
   te: Object.freeze({
@@ -137,6 +141,10 @@ const TRANSLATIONS = Object.freeze({
     copyError: "ఇక్కడ కాపీ చేయడం సాధ్యం కాలేదు. బ్రౌజర్‌లోని పేజీ చిరునామాను కాపీ చేయండి.",
     shareError: "ప్రస్తుతం పంచుకోవడం సాధ్యం కాలేదు. ఆహ్వాన లింక్‌ను కాపీ చేయండి.",
     genericShare: "Sharanya & Rohan నిశ్చితార్థ వేడుకకు మిమ్మల్ని ఆహ్వానిస్తున్నాము.",
+    diyaInstruction: "దీపాన్ని వెలిగించండి",
+    diyaLit: "ఈ వెలుగు ఆనందాన్ని, ఆశీస్సులను తీసుకురావాలి.",
+    blessingsButton: "మీ ఆశీస్సులు అందించండి",
+    blessingsThanks: "మా ఆనందంలో భాగమైనందుకు ధన్యవాదాలు. మీ ఆశీస్సులు మాకు ఎంతో విలువైనవి.",
     footer: "ప్రేమతో · కడప, ఆంధ్రప్రదేశ్"
   }),
   kn: Object.freeze({
@@ -197,6 +205,10 @@ const TRANSLATIONS = Object.freeze({
     copyError: "ಇಲ್ಲಿ ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಬ್ರೌಸರ್‌ನಲ್ಲಿರುವ ಪುಟದ ವಿಳಾಸ ನಕಲಿಸಿ.",
     shareError: "ಈಗ ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಆಹ್ವಾನದ ಲಿಂಕ್ ನಕಲಿಸಿ.",
     genericShare: "Sharanya & Rohan ಅವರ ನಿಶ್ಚಿತಾರ್ಥಕ್ಕೆ ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ.",
+    diyaInstruction: "ದೀಪವನ್ನು ಬೆಳಗಿಸಿ",
+    diyaLit: "ಈ ಬೆಳಕು ಸಂತೋಷ ಮತ್ತು ಆಶೀರ್ವಾದ ತರಲಿ.",
+    blessingsButton: "ನಿಮ್ಮ ಆಶೀರ್ವಾದ ನೀಡಿ",
+    blessingsThanks: "ನಮ್ಮ ಸಂತೋಷದಲ್ಲಿ ಭಾಗಿಯಾದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು. ನಿಮ್ಮ ಆಶೀರ್ವಾದ ನಮಗೆ ಬಹಳ ಅಮೂಲ್ಯ.",
     footer: "ಪ್ರೀತಿಯಿಂದ · ಕಡಪ, ಆಂಧ್ರಪ್ರದೇಶ"
   })
 });
@@ -690,6 +702,39 @@ ribbon.addEventListener("lostpointercapture", resetRibbonDrag);
 ribbon.addEventListener("click", (event) => {
   if (dragged) event.preventDefault();
 });
+
+const diyaButton = $("#diya-button");
+const diyaStatus = $("#diya-status");
+const blessingsButton = $("#blessings-button");
+const blessingsStatus = $("#blessings-status");
+
+diyaButton.addEventListener("click", () => {
+  if (diyaButton.getAttribute("aria-pressed") === "true") return;
+  diyaButton.setAttribute("aria-pressed", "true");
+  diyaButton.classList.add("is-lit");
+  diyaButton.querySelector(".diya-label").textContent = TRANSLATIONS[language].diyaInstruction;
+  diyaStatus.textContent = TRANSLATIONS[language].diyaLit;
+});
+
+blessingsButton.addEventListener("click", () => {
+  if (blessingsButton.disabled) return;
+  blessingsButton.disabled = true;
+  blessingsButton.classList.add("is-celebrating");
+  blessingsStatus.textContent = TRANSLATIONS[language].blessingsThanks;
+  const host = blessingsButton.closest(".farewell");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reducedMotion) {
+    for (let index = 0; index < 18; index += 1) {
+      const petal = document.createElement("span");
+      petal.className = "blessing-petal";
+      petal.setAttribute("aria-hidden", "true");
+      petal.style.setProperty("--petal-index", String(index));
+      host.append(petal);
+      window.setTimeout(() => petal.remove(), 2600);
+    }
+  }
+});
+
 $("#copy-button").addEventListener("click", copyInvitationLink);
 $("#share-button").addEventListener("click", async () => {
   const copy = TRANSLATIONS[language];
