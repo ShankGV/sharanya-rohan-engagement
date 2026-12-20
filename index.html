@@ -14,7 +14,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -32,8 +32,8 @@
       --leaf: #2F6B3A;
       --marigold: #E8892B;
       --wa: #0E7C4A;
-      --display: 'Cormorant Garamond', Georgia, serif;
-      --body: 'Jost', system-ui, sans-serif;
+      --display: 'Cormorant Garamond', 'Noto Sans Telugu', 'Noto Sans Kannada', Georgia, serif;
+      --body: 'Jost', 'Noto Sans Telugu', 'Noto Sans Kannada', system-ui, sans-serif;
       --gutter-l: max(16px, env(safe-area-inset-left, 0px));
       --gutter-r: max(16px, env(safe-area-inset-right, 0px));
     }
@@ -130,10 +130,35 @@
     footer .small { margin: 4px 0 0; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-ink); }
     .diamond { display: block; margin: 0 auto; width: 160px; height: 14px; }
 
+    /* Language picker */
+    .lang { width: calc(100% - 32px); max-width: 380px; margin: auto; padding: 0; border: 0; background: transparent; color: var(--ink); overflow: visible; }
+    .lang::backdrop { background-color: var(--maroon-deep); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 5L23 14L14 23L5 14Z' fill='none' stroke='%23C49A3C' stroke-opacity='.35' stroke-width='1'/%3E%3Ccircle cx='14' cy='14' r='1.6' fill='%23C49A3C' fill-opacity='.45'/%3E%3C/svg%3E"); }
+    .lang[open] { animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .lang-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 56px 22px 26px; margin-top: 36px; background: var(--cream); border: 2px solid var(--gold); border-radius: 4px; box-shadow: inset 0 0 0 7px var(--cream), inset 0 0 0 8px var(--gold), 0 20px 50px rgba(0,0,0,0.4); text-align: center; }
+    .lang-seal { position: absolute; top: -36px; left: 50%; width: 72px; height: 72px; margin-left: -36px; display: grid; place-items: center; border-radius: 50%; background: var(--maroon); border: 3px solid var(--gold); color: var(--gold-light); font-family: var(--display); font-style: italic; font-weight: 600; font-size: 24px; box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+    .lang-title { margin: 0; font-family: var(--display); font-weight: 600; font-size: 28px; line-height: 1.15; color: var(--maroon); }
+    .lang-sub { margin: -8px 0 4px; font-size: 14px; line-height: 1.6; color: #5C4636; }
+    .lang-list { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    .lang-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 60px; padding: 0 18px; border: 1.5px solid var(--gold); border-radius: 4px; background: transparent; color: var(--maroon); font: inherit; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+    .lang-opt:hover, .lang-opt:focus-visible { background: var(--maroon); border-color: var(--maroon); color: var(--cream); }
+    .lang-native { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.2; }
+    .lang-latin { font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-ink); }
+    .lang-opt:hover .lang-latin, .lang-opt:focus-visible .lang-latin { color: var(--gold-light); }
+
+    /* Telugu & Kannada: no faux italics or wide uppercase tracking */
+    html:is([lang="te"], [lang="kn"]) :is(.eyebrow, .lab, dt, .diya-label, footer .small) { letter-spacing: 0.04em; font-size: 13px; }
+    html:is([lang="te"], [lang="kn"]) :is(.intro, .hint, .diya-note, .bell-text) { font-style: normal; line-height: 1.6; }
+    html:is([lang="te"], [lang="kn"]) :is(h2, dd, .when) { line-height: 1.45; }
+    html:is([lang="te"], [lang="kn"]) h2 { font-size: 26px; }
+    html:is([lang="te"], [lang="kn"]) dd { font-size: 20px; }
+    html:is([lang="te"], [lang="kn"]) .intro { font-size: 16px; }
+
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .door, .ribbon, .seal, .flame, .diya::before { transition-duration: 0.01s; transition-delay: 0s; }
-      .seal::after, .diya.lit .flame, .bell.ring svg { animation: none; }
+      .seal::after, .diya.lit .flame, .bell.ring svg, .lang[open] { animation: none; }
     }
   </style>
 </head>
@@ -144,11 +169,11 @@
 <header class="hero">
   <div class="torana" aria-hidden="true"></div>
   <div class="hero-in">
-    <p class="eyebrow">You are invited</p>
+    <p class="eyebrow" data-i18n="eyebrow">Your presence is our blessing</p>
     <div class="stage" id="stage">
       <div class="card" id="card" tabindex="-1" inert>
-        <p class="eyebrow dark">With the blessings of our elders</p>
-        <p class="intro">Together with their families, we joyfully invite you to celebrate the engagement of</p>
+        <p class="eyebrow dark" data-i18n="elders">With the blessings of our elders</p>
+        <p class="intro" data-i18n="intro">Together with their families, we joyfully invite you to celebrate the engagement of</p>
         <div class="names">
           <div class="person">
             <span class="person-name">Sharanya</span>
@@ -160,14 +185,14 @@
             <span class="parents">S/O Balaji &amp; Madhura</span>
           </div>
         </div>
-        <p class="eyebrow dark">Engagement Ceremony</p>
+        <p class="eyebrow dark" data-i18n="ceremony">Engagement Ceremony</p>
         <svg class="diamond" viewBox="0 0 160 14" fill="none" stroke="#C49A3C" stroke-width="1.2" aria-hidden="true"><path d="M0 7H62"/><path d="M98 7H160"/><path d="M80 1L86 7L80 13L74 7Z" fill="#C49A3C"/></svg>
-        <p class="when">27 January 2027 · 7:00 PM Onwards</p>
+        <p class="when" data-i18n="when">27 January 2027 · 7:00 PM Onwards</p>
       </div>
       <div class="door door-l" aria-hidden="true"></div>
       <div class="door door-r" aria-hidden="true"></div>
       <div class="ribbon" aria-hidden="true"></div>
-      <button class="seal" id="seal" type="button" aria-expanded="false" aria-controls="card"><span aria-hidden="true">S&amp;R</span><span class="sr">Open the invitation</span></button>
+      <button class="seal" id="seal" type="button" aria-expanded="false" aria-controls="card"><span aria-hidden="true">S&amp;R</span><span class="sr" data-i18n="openSr">Open the invitation</span></button>
     </div>
     <p class="hint" id="hint">Tap the seal to open</p>
   </div>
@@ -176,8 +201,8 @@
 <main>
   <div class="wrap">
     <section class="center" aria-labelledby="diya-h">
-      <h2 id="diya-h">Light a diya for the evening</h2>
-      <p class="lede">Every celebration at home begins with a lamp. Tap the diya to light it.</p>
+      <h2 id="diya-h" data-i18n="diyaH">Light a diya for the evening</h2>
+      <p class="lede" data-i18n="diyaLede">Every celebration at home begins with a lamp. Tap the diya to light it.</p>
       <button class="diya" id="diya" type="button" aria-pressed="false">
         <svg viewBox="0 0 200 150" aria-hidden="true">
           <g class="flame">
@@ -197,35 +222,31 @@
     </section>
 
     <section class="center" aria-labelledby="count-h">
-      <h2 id="count-h">Counting down to the day</h2>
-      <div class="count" role="timer" aria-label="Time left until the engagement">
-        <div class="unit"><span class="num" id="cd-d">0</span><span class="lab">Days</span></div>
-        <div class="unit"><span class="num" id="cd-h">00</span><span class="lab">Hours</span></div>
-        <div class="unit"><span class="num" id="cd-m">00</span><span class="lab">Minutes</span></div>
-        <div class="unit"><span class="num" id="cd-s">00</span><span class="lab">Seconds</span></div>
+      <h2 id="count-h" data-i18n="countH">Counting down to the day</h2>
+      <div class="count" role="timer" aria-label="Time left until the engagement" data-i18n-aria="countAria">
+        <div class="unit"><span class="num" id="cd-d">0</span><span class="lab" data-i18n="days">Days</span></div>
+        <div class="unit"><span class="num" id="cd-h">00</span><span class="lab" data-i18n="hours">Hours</span></div>
+        <div class="unit"><span class="num" id="cd-m">00</span><span class="lab" data-i18n="minutes">Minutes</span></div>
+        <div class="unit"><span class="num" id="cd-s">00</span><span class="lab" data-i18n="seconds">Seconds</span></div>
       </div>
-      <p class="count-note" id="cd-note">until 7:00 PM onwards on 27 January 2027</p>
+      <p class="count-note" id="cd-note">until 7:00 PM on 27 January 2027</p>
     </section>
 
     <section aria-labelledby="when-h">
-      <h2 id="when-h">Join us for the ceremony</h2>
+      <h2 id="when-h" data-i18n="whenH">Join us for the ceremony</h2>
       <dl>
-        <dt>Date</dt><dd>Wednesday<br>27 January 2027</dd>
-        <dt>Time</dt><dd>7:00 PM Onwards</dd>
-        <dt>Venue</dt><dd>DSR Paradise<br>Kadapa, Andhra Pradesh</dd>
+        <dt data-i18n="date">Date</dt><dd data-i18n-html="dateVal">Wednesday<br>27 January 2027</dd>
+        <dt data-i18n="time">Time</dt><dd data-i18n="timeVal">7:00 PM Onwards</dd>
+        <dt data-i18n="venue">Venue</dt><dd data-i18n-html="venueVal">DSR Paradise<br>Kadapa, Andhra Pradesh</dd>
       </dl>
       <div class="actions">
         <a class="btn btn-primary" href="https://maps.google.com/?q=DSR+Paradise+Kadapa" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C7 15.5 5 12.5 5 9.5a7 7 0 0 1 14 0c0 3-2 6-7 11.5Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          Get directions
-        </a>
-        <a class="btn btn-line" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sharanya+%26+Rohan+Engagement&amp;dates=20270127T190000%2F20270127T220000&amp;ctz=Asia%2FKolkata&amp;location=DSR+Paradise%2C+Kadapa%2C+Andhra+Pradesh&amp;details=Engagement+ceremony+of+Sharanya+%28D%2FO+Karnati+Nagendra+%26+Nagamani%29+%26+Rohan+%28S%2FO+Balaji+%26+Madhura%29.+7%3A00+PM+Onwards." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10H20M9 3V7M15 3V7"/></svg>
-          Add to calendar
+          <span data-i18n="directions">Get directions</span>
         </a>
       </div>
       <div class="bell-row">
-        <button class="bell" id="bell" type="button" aria-label="Ring the welcome bell">
+        <button class="bell" id="bell" type="button" aria-label="Ring the welcome bell" data-i18n-aria="bell">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V5"/><path d="M6 17C7.5 15.5 7 12.5 7 10.5a5 5 0 0 1 10 0c0 2-.5 5 1 6.5Z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg>
         </button>
         <p class="bell-text" id="bell-text" aria-live="polite">Ring the welcome bell</p>
@@ -233,11 +254,11 @@
     </section>
 
     <section aria-labelledby="share-h">
-      <h2 id="share-h">Share this invitation</h2>
-      <p class="lede">Send it to family and friends on WhatsApp.</p>
+      <h2 id="share-h" data-i18n="shareH">Share this invitation</h2>
+      <p class="lede" data-i18n="shareLede">Send it to family and friends on WhatsApp.</p>
       <div class="actions" style="margin-top: 20px">
-        <a class="btn btn-wa" id="wa" href="https://wa.me/?text=You%20are%20invited%20to%20the%20engagement%20of%20Sharanya%20%26%20Rohan%20on%2027%20January%202027%2C%207%3A00%20PM%20onwards%20at%20DSR%20Paradise%2C%20Kadapa." target="_blank" rel="noopener">Share on WhatsApp</a>
-        <button class="btn btn-line" id="copy" type="button">Copy link</button>
+        <a class="btn btn-wa" id="wa" href="https://wa.me/?text=You%20are%20invited%20to%20the%20engagement%20of%20Sharanya%20%26%20Rohan%20on%2027%20January%202027%2C%207%3A00%20PM%20onwards%20at%20DSR%20Paradise%2C%20Kadapa." target="_blank" rel="noopener" data-i18n="wa">Share on WhatsApp</a>
+        <button class="btn btn-line" id="copy" type="button" data-i18n="copy">Copy link</button>
       </div>
       <p class="status" id="copy-status" aria-live="polite"></p>
     </section>
@@ -248,12 +269,28 @@
   <div class="wrap">
     <svg class="diamond" viewBox="0 0 160 14" fill="none" stroke="#C49A3C" stroke-width="1.2" aria-hidden="true"><path d="M0 7H62"/><path d="M98 7H160"/><path d="M80 1L86 7L80 13L74 7Z" fill="#C49A3C"/></svg>
     <p class="names-line">Sharanya &amp; Rohan</p>
-    <p class="small">27 January 2027 · Kadapa</p>
+    <p class="small" data-i18n="footSmall">27 January 2027 · Kadapa</p>
     <div class="actions" style="justify-content: center; margin-top: 24px">
-      <button class="btn btn-line" id="replay" type="button">Open the invitation again</button>
+      <button class="btn btn-line" id="replay" type="button" data-i18n="replay">Open the invitation again</button>
+      <button class="btn btn-line" id="change-lang" type="button" data-i18n="changeLang">Change language</button>
     </div>
   </div>
 </footer>
+
+<dialog class="lang" id="lang" aria-labelledby="lang-title">
+  <div class="lang-card">
+    <div class="lang-seal" aria-hidden="true">S&amp;R</div>
+    <p class="eyebrow dark">Sharanya &amp; Rohan</p>
+    <h2 class="lang-title" id="lang-title">Choose your language</h2>
+    <p class="lang-sub" lang="te">భాషను ఎంచుకోండి · <span lang="kn">ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</span></p>
+    <svg class="diamond" viewBox="0 0 160 14" fill="none" stroke="#C49A3C" stroke-width="1.2" aria-hidden="true"><path d="M0 7H62"/><path d="M98 7H160"/><path d="M80 1L86 7L80 13L74 7Z" fill="#C49A3C"/></svg>
+    <div class="lang-list">
+      <button class="lang-opt" type="button" data-lang="en"><span class="lang-native" lang="en">English</span><span class="lang-latin">English</span></button>
+      <button class="lang-opt" type="button" data-lang="te"><span class="lang-native" lang="te">తెలుగు</span><span class="lang-latin">Telugu</span></button>
+      <button class="lang-opt" type="button" data-lang="kn"><span class="lang-native" lang="kn">ಕನ್ನಡ</span><span class="lang-latin">Kannada</span></button>
+    </div>
+  </div>
+</dialog>
 
 <script>
 (function () {
@@ -263,19 +300,141 @@
   var hint = document.getElementById('hint');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Translations */
+  var T = {
+    en: {
+      eyebrow: 'Your presence is our blessing',
+      elders: 'With the blessings of our elders',
+      intro: 'Together with their families, we joyfully invite you to celebrate the engagement of',
+      ceremony: 'Engagement Ceremony',
+      when: '27 January 2027 · 7:00 PM Onwards',
+      openSr: 'Open the invitation',
+      hintClosed: 'Tap the seal to open',
+      hintOpen: 'Scroll down for the details',
+      diyaH: 'Light a diya for the evening',
+      diyaLede: 'Every celebration at home begins with a lamp. Tap the diya to light it.',
+      diyaOff: 'Light the diya',
+      diyaOn: 'The diya is lit',
+      diyaNote: 'May the evening be bright and full of blessings.',
+      countH: 'Counting down to the day',
+      countAria: 'Time left until the engagement',
+      days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds',
+      cdNote: 'until 7:00 PM on 27 January 2027',
+      cdDone: 'The celebration has begun. Thank you for being part of it.',
+      whenH: 'Join us for the ceremony',
+      date: 'Date', time: 'Time', venue: 'Venue',
+      dateVal: 'Wednesday<br>27 January 2027',
+      timeVal: '7:00 PM Onwards',
+      venueVal: 'DSR Paradise<br>Kadapa, Andhra Pradesh',
+      directions: 'Get directions',
+      bell: 'Ring the welcome bell',
+      bellRung: 'Welcome. We look forward to seeing you.',
+      shareH: 'Share this invitation',
+      shareLede: 'Send it to family and friends on WhatsApp.',
+      wa: 'Share on WhatsApp',
+      copy: 'Copy link',
+      copied: 'Link copied.',
+      copyFail: 'Could not copy here. Copy the link from the address bar instead.',
+      footSmall: '27 January 2027 · Kadapa',
+      replay: 'Open the invitation again',
+      changeLang: 'Change language'
+    },
+    te: {
+      eyebrow: 'మీ రాకే మాకు ఆశీర్వాదం',
+      elders: 'పెద్దల ఆశీస్సులతో',
+      intro: 'కుటుంబ సభ్యులతో కలిసి, ఈ క్రింది వారి నిశ్చితార్థ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము',
+      ceremony: 'నిశ్చితార్థ వేడుక',
+      when: '27 జనవరి 2027 · సాయంత్రం 7:00 గంటల నుండి',
+      openSr: 'ఆహ్వానాన్ని తెరవండి',
+      hintClosed: 'తెరవడానికి ముద్రను తాకండి',
+      hintOpen: 'వివరాల కోసం కిందికి స్క్రోల్ చేయండి',
+      diyaH: 'ఈ శుభ సాయంత్రానికి ఒక దీపం వెలిగించండి',
+      diyaLede: 'ఇంట్లో ప్రతి వేడుక దీపంతోనే మొదలవుతుంది. వెలిగించడానికి దీపాన్ని తాకండి.',
+      diyaOff: 'దీపం వెలిగించండి',
+      diyaOn: 'దీపం వెలిగింది',
+      diyaNote: 'ఈ సాయంత్రం వెలుగులతో, ఆశీస్సులతో నిండాలి.',
+      countH: 'శుభ దినానికి మిగిలిన సమయం',
+      countAria: 'నిశ్చితార్థానికి మిగిలిన సమయం',
+      days: 'రోజులు', hours: 'గంటలు', minutes: 'నిమిషాలు', seconds: 'సెకన్లు',
+      cdNote: '27 జనవరి 2027 సాయంత్రం 7:00 గంటల వరకు',
+      cdDone: 'వేడుక మొదలైంది. మాతో భాగమైనందుకు ధన్యవాదాలు.',
+      whenH: 'వేడుకకు విచ్చేయండి',
+      date: 'తేదీ', time: 'సమయం', venue: 'వేదిక',
+      dateVal: 'బుధవారం<br>27 జనవరి 2027',
+      timeVal: 'సాయంత్రం 7:00 గంటల నుండి',
+      venueVal: 'DSR ప్యారడైజ్<br>కడప, ఆంధ్రప్రదేశ్',
+      directions: 'మార్గం చూడండి',
+      bell: 'స్వాగత గంట మోగించండి',
+      bellRung: 'స్వాగతం. మిమ్మల్ని చూడాలని ఎదురుచూస్తున్నాము.',
+      shareH: 'ఈ ఆహ్వానాన్ని పంచుకోండి',
+      shareLede: 'కుటుంబ సభ్యులకు, స్నేహితులకు WhatsAppలో పంపండి.',
+      wa: 'WhatsAppలో పంచుకోండి',
+      copy: 'లింక్ కాపీ చేయండి',
+      copied: 'లింక్ కాపీ అయింది.',
+      copyFail: 'ఇక్కడ కాపీ కాలేదు. అడ్రస్ బార్ నుండి లింక్‌ను కాపీ చేయండి.',
+      footSmall: '27 జనవరి 2027 · కడప',
+      replay: 'ఆహ్వానాన్ని మళ్ళీ తెరవండి',
+      changeLang: 'భాష మార్చండి'
+    },
+    kn: {
+      eyebrow: 'ನಿಮ್ಮ ಆಗಮನವೇ ನಮಗೆ ಆಶೀರ್ವಾದ',
+      elders: 'ಹಿರಿಯರ ಆಶೀರ್ವಾದದೊಂದಿಗೆ',
+      intro: 'ಕುಟುಂಬದವರೊಂದಿಗೆ ಸೇರಿ, ಇವರ ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭಕ್ಕೆ ನಿಮ್ಮನ್ನು ಸಂತೋಷದಿಂದ ಆಹ್ವಾನಿಸುತ್ತೇವೆ',
+      ceremony: 'ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭ',
+      when: '27 ಜನವರಿ 2027 · ಸಂಜೆ 7:00 ರಿಂದ',
+      openSr: 'ಆಹ್ವಾನವನ್ನು ತೆರೆಯಿರಿ',
+      hintClosed: 'ತೆರೆಯಲು ಮುದ್ರೆಯನ್ನು ಸ್ಪರ್ಶಿಸಿ',
+      hintOpen: 'ವಿವರಗಳಿಗಾಗಿ ಕೆಳಗೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ',
+      diyaH: 'ಈ ಶುಭ ಸಂಜೆಗೆ ಒಂದು ದೀಪ ಬೆಳಗಿಸಿ',
+      diyaLede: 'ಮನೆಯಲ್ಲಿ ಪ್ರತಿಯೊಂದು ಸಂಭ್ರಮವೂ ದೀಪದಿಂದಲೇ ಆರಂಭವಾಗುತ್ತದೆ. ಬೆಳಗಿಸಲು ದೀಪವನ್ನು ಸ್ಪರ್ಶಿಸಿ.',
+      diyaOff: 'ದೀಪ ಬೆಳಗಿಸಿ',
+      diyaOn: 'ದೀಪ ಬೆಳಗಿದೆ',
+      diyaNote: 'ಈ ಸಂಜೆ ಬೆಳಕು ಮತ್ತು ಆಶೀರ್ವಾದಗಳಿಂದ ತುಂಬಿರಲಿ.',
+      countH: 'ಶುಭ ದಿನಕ್ಕೆ ಉಳಿದಿರುವ ಸಮಯ',
+      countAria: 'ನಿಶ್ಚಿತಾರ್ಥಕ್ಕೆ ಉಳಿದಿರುವ ಸಮಯ',
+      days: 'ದಿನಗಳು', hours: 'ಗಂಟೆಗಳು', minutes: 'ನಿಮಿಷಗಳು', seconds: 'ಸೆಕೆಂಡುಗಳು',
+      cdNote: '27 ಜನವರಿ 2027 ಸಂಜೆ 7:00 ರವರೆಗೆ',
+      cdDone: 'ಸಂಭ್ರಮ ಆರಂಭವಾಗಿದೆ. ನಮ್ಮೊಂದಿಗೆ ಭಾಗಿಯಾದದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು.',
+      whenH: 'ಸಮಾರಂಭಕ್ಕೆ ಆಗಮಿಸಿ',
+      date: 'ದಿನಾಂಕ', time: 'ಸಮಯ', venue: 'ಸ್ಥಳ',
+      dateVal: 'ಬುಧವಾರ<br>27 ಜನವರಿ 2027',
+      timeVal: 'ಸಂಜೆ 7:00 ರಿಂದ',
+      venueVal: 'DSR ಪ್ಯಾರಡೈಸ್<br>ಕಡಪ, ಆಂಧ್ರಪ್ರದೇಶ',
+      directions: 'ದಾರಿ ನೋಡಿ',
+      bell: 'ಸ್ವಾಗತ ಗಂಟೆ ಬಾರಿಸಿ',
+      bellRung: 'ಸ್ವಾಗತ. ನಿಮ್ಮನ್ನು ಕಾಣಲು ಎದುರು ನೋಡುತ್ತಿದ್ದೇವೆ.',
+      shareH: 'ಈ ಆಹ್ವಾನವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ',
+      shareLede: 'ಕುಟುಂಬದವರಿಗೆ ಮತ್ತು ಸ್ನೇಹಿತರಿಗೆ WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ.',
+      wa: 'WhatsApp ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ',
+      copy: 'ಲಿಂಕ್ ನಕಲಿಸಿ',
+      copied: 'ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ.',
+      copyFail: 'ಇಲ್ಲಿ ನಕಲಿಸಲು ಆಗಲಿಲ್ಲ. ವಿಳಾಸ ಪಟ್ಟಿಯಿಂದ ಲಿಂಕ್ ನಕಲಿಸಿ.',
+      footSmall: '27 ಜನವರಿ 2027 · ಕಡಪ',
+      replay: 'ಆಹ್ವಾನವನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ',
+      changeLang: 'ಭಾಷೆ ಬದಲಿಸಿ'
+    }
+  };
+  var lang = 'en';
+  var bellRung = false;
+  var celebrationStarted = false;
+  function t(key) { return T[lang][key]; }
+
   function openInvite() {
     if (stage.classList.contains('open')) return;
     stage.classList.add('open');
     seal.setAttribute('aria-expanded', 'true');
     card.removeAttribute('inert');
-    hint.textContent = 'Scroll down for the details';
+    hint.textContent = t('hintOpen');
     setTimeout(function () { try { card.focus({ preventScroll: true }); } catch (e) {} }, reduce ? 20 : 950);
   }
   function closeInvite() {
     stage.classList.remove('open');
     seal.setAttribute('aria-expanded', 'false');
     card.setAttribute('inert', '');
-    hint.textContent = 'Tap the seal to open';
+    hint.textContent = t('hintClosed');
+    bellRung = false;
+    bell.classList.remove('ring');
+    bellText.textContent = t('bell');
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   }
   seal.addEventListener('click', openInvite);
@@ -285,11 +444,15 @@
   var diya = document.getElementById('diya');
   var diyaLabel = document.getElementById('diya-label');
   var diyaNote = document.getElementById('diya-note');
+  function renderDiya() {
+    var lit = diya.classList.contains('lit');
+    diyaLabel.textContent = t(lit ? 'diyaOn' : 'diyaOff');
+    diyaNote.textContent = lit ? t('diyaNote') : '';
+  }
   diya.addEventListener('click', function () {
     var lit = diya.classList.toggle('lit');
     diya.setAttribute('aria-pressed', lit ? 'true' : 'false');
-    diyaLabel.textContent = lit ? 'The diya is lit' : 'Light the diya';
-    diyaNote.textContent = lit ? 'May the evening be bright and full of blessings.' : '';
+    renderDiya();
   });
 
   /* Countdown to 7:00 PM IST (13:30 UTC), 27 January 2027 */
@@ -302,7 +465,8 @@
     var diff = Math.floor((target - Date.now()) / 1000);
     if (diff <= 0) {
       ed.textContent = '0'; eh.textContent = em.textContent = es.textContent = '00';
-      note.textContent = 'The celebration has begun. Thank you for being part of it.';
+      celebrationStarted = true;
+      note.textContent = t('cdDone');
       return;
     }
     ed.textContent = String(Math.floor(diff / 86400));
@@ -339,18 +503,50 @@
     bell.classList.remove('ring');
     void bell.offsetWidth;
     bell.classList.add('ring');
-    bellText.textContent = 'Welcome. We look forward to seeing you.';
+    bellRung = true;
+    bellText.textContent = t('bellRung');
     chime();
   });
+
+  /* Language */
+  var status = document.getElementById('copy-status');
+  function applyLang(next) {
+    lang = T[next] ? next : 'en';
+    document.documentElement.lang = lang;
+    var dict = T[lang];
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = dict[el.getAttribute('data-i18n')]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { el.innerHTML = dict[el.getAttribute('data-i18n-html')]; });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', dict[el.getAttribute('data-i18n-aria')]); });
+    hint.textContent = t(stage.classList.contains('open') ? 'hintOpen' : 'hintClosed');
+    note.textContent = t(celebrationStarted ? 'cdDone' : 'cdNote');
+    bellText.textContent = t(bellRung ? 'bellRung' : 'bell');
+    renderDiya();
+    status.textContent = '';
+  }
+  var langDialog = document.getElementById('lang');
+  function showPicker() {
+    if (typeof langDialog.showModal !== 'function') return;
+    if (!langDialog.open) langDialog.showModal();
+    var current = langDialog.querySelector('[data-lang="' + lang + '"]');
+    if (current) current.focus();
+  }
+  langDialog.querySelectorAll('[data-lang]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyLang(btn.getAttribute('data-lang'));
+      langDialog.close();
+      seal.focus({ preventScroll: true });
+    });
+  });
+  document.getElementById('change-lang').addEventListener('click', showPicker);
+  showPicker();
 
   /* Sharing */
   var link = location.href.split('#')[0];
   var msg = 'You are invited to the engagement of Sharanya (D/O Karnati Nagendra & Nagamani) & Rohan (S/O Balaji & Madhura) on 27 January 2027, 7:00 PM onwards at DSR Paradise, Kadapa. ' + link;
   document.getElementById('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
-  var status = document.getElementById('copy-status');
   document.getElementById('copy').addEventListener('click', function () {
-    var done = function () { status.textContent = 'Link copied.'; };
-    var fail = function () { status.textContent = 'Could not copy here. Copy the link from the address bar instead.'; };
+    var done = function () { status.textContent = t('copied'); };
+    var fail = function () { status.textContent = t('copyFail'); };
     try {
       navigator.clipboard.writeText(link).then(done, fail);
     } catch (e) { fail(); }
