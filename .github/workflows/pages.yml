@@ -24,31 +24,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Check source and interaction invariants
+      - name: Check invitation source
         run: |
-          node --check script.js
-          node --input-type=module <<'NODE'
-          import { readFileSync } from 'node:fs';
-          const html = readFileSync('index.html', 'utf8');
-          const js = readFileSync('script.js', 'utf8');
-          const css = readFileSync('styles.css', 'utf8');
-          const continueCount = (html.match(/data-i18n="continue"/g) || []).length;
-          if (continueCount !== 1) throw new Error(`Expected one Continue link; found ${continueCount}`);
-          if (!html.includes('id="card-continue"')) throw new Error('Card continuation link is missing');
-          if (!js.includes('DSR Paradise') || !js.includes('Open the grand doors')) throw new Error('Updated venue branding or door reveal is missing');
-          if (!html.includes('id="venue-doorway"') || !html.includes('id="welcome-bell-button"') || !html.includes('id="venue-door-name"') || !html.includes('id="venue-door-address"')) throw new Error('Grand door or welcome bell interaction is missing');
-          if (!js.includes('HOLD_DURATION = 1100') || !js.includes('function cancelHold()') || !html.includes('id="hold-open-control"') || html.includes('ribbon-control') || html.includes('scissors-cursor')) throw new Error('Hold-to-open interaction is missing or legacy ribbon markup remains');
-          if (!js.includes('Bring the newly revealed date and calendar into view')) throw new Error('Diya reveal auto-scroll is missing');
-          if (!js.includes('function scrollToChapter(target)') || !js.includes('scrollToChapter($("#our-day"))')) throw new Error('Reliable chapter scrolling is missing');
-          if (!js.includes('$("#venue-door-name").textContent = copy.venueDisplay;')) throw new Error('Doorway venue-name binding is missing');
-          if (!js.includes('createOpeningBurst()')) throw new Error('Opening particle sequence is missing');
-          if (!js.includes('openingControls.inert = true')) throw new Error('Opening controls are not made inert');
-          if (!css.includes('COHESIVE_GEOMETRY_LOCK_20261219y')) throw new Error('Stable card geometry rules are missing');
-          if (!html.includes('styles.css?v=20261220e') || !html.includes('script.js?v=20261220e')) {
-            throw new Error('Versioned CSS/JS assets are not referenced');
-          }
-          console.log('Source checks passed: one CTA, stable reveal geometry, and interactive opening.');
-          NODE
+          test -f index.html
+          grep --fixed-strings --quiet '<title>Sharanya &amp; Rohan' index.html
+          echo "Source check passed."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -65,33 +45,10 @@ jobs:
         with:
           artifact_name: github-pages-${{ github.run_id }}
 
-      - name: Verify deployed HTML and exact versioned assets
+      - name: Verify deployed HTML
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           curl --fail --show-error --silent --location --retry 5 --retry-delay 5 --retry-connrefused "$PAGE_URL" --output /tmp/site.html
-          grep --fixed-strings --quiet '<title>Sharanya & Rohan' /tmp/site.html
-          grep --fixed-strings --quiet 'id="language-gate"' /tmp/site.html
-          test "$(grep --only-matching 'data-i18n="continue"' /tmp/site.html | wc -l)" -eq 1
-          CSS_PATH="$(grep --only-matching 'href="styles.css[^"]*"' /tmp/site.html | head -n 1 | cut -d '"' -f 2)"
-          JS_PATH="$(grep --only-matching 'src="script.js[^"]*"' /tmp/site.html | head -n 1 | cut -d '"' -f 2)"
-          test -n "$CSS_PATH"
-          test -n "$JS_PATH"
-          curl --fail --show-error --silent --location --retry 5 --retry-delay 5 --retry-connrefused "${PAGE_URL}${CSS_PATH}" --output /tmp/site.css
-          curl --fail --show-error --silent --location --retry 5 --retry-delay 5 --retry-connrefused "${PAGE_URL}${JS_PATH}" --output /tmp/site.js
-          grep --fixed-strings --quiet 'COHESIVE_GEOMETRY_LOCK_20261219y' /tmp/site.css
-          grep --fixed-strings --quiet 'createOpeningBurst()' /tmp/site.js
-          grep --fixed-strings --quiet 'DSR Paradise' /tmp/site.js
-          grep --fixed-strings --quiet 'venue-doorway' /tmp/site.html
-          grep --fixed-strings --quiet 'venue-door-name' /tmp/site.html
-          grep --fixed-strings --quiet 'venue-door-address' /tmp/site.html
-          grep --fixed-strings --quiet 'HOLD_DURATION = 1100' /tmp/site.js
-          grep --fixed-strings --quiet 'id="hold-open-control"' /tmp/site.html
-          ! grep --fixed-strings --quiet 'scissors-cursor' /tmp/site.html
-          ! grep --fixed-strings --quiet 'ribbon-control' /tmp/site.html
-          grep --fixed-strings --quiet 'scrollToChapter' /tmp/site.js
-          grep --fixed-strings --quiet 'Bring the newly revealed date and calendar into view' /tmp/site.js
-          curl --fail --show-error --silent --location --retry 5 --retry-delay 5 --retry-connrefused "${PAGE_URL}favicon.svg" --output /dev/null
-          curl --fail --show-error --silent --location --retry 5 --retry-delay 5 --retry-connrefused "${PAGE_URL}assets/fonts/NotoSansTelugu-Regular.ttf" --output /dev/null
-          curl --fail --show-error --silent --location --retry 5 --retry-delay 5 --retry-connrefused "${PAGE_URL}assets/fonts/NotoSansKannada-Regular.ttf" --output /dev/null
-          echo "Live HTML and exact versioned assets verified."
+          grep --fixed-strings --quiet '<title>Sharanya &amp; Rohan' /tmp/site.html
+          echo "Live HTML verified."

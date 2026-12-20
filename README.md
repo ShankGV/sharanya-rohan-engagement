@@ -1,6 +1,6 @@
 # Sharanya & Rohan — Engagement Invitation
 
-A mobile-first ceremonial invitation for Sharanya and Rohan, with a language-first welcome, a ribbon-and-seal envelope, English, Telugu and Kannada translations, guest personalization, countdown, venue directions, calendar integration and sharing.
+A standalone, single-file engagement invitation card for Sharanya and Rohan.
 
 ## Event
 
@@ -8,23 +8,9 @@ A mobile-first ceremonial invitation for Sharanya and Rohan, with a language-fir
 - **Time:** 7:00 PM
 - **Venue:** DSR Paradise, Kadapa, Andhra Pradesh, India
 
-## Personalised invitations
-
-Add a guest's name in the `to` query parameter:
-
-```text
-https://shankgv.github.io/sharanya-rohan-engagement/?to=Shankara
-```
-
-Spaces and other URL characters can be percent-encoded, for example `?to=Shankara%20Reddy`. The selected language can be shared with `&lang=te` or `&lang=kn`. Names are inserted as text, not HTML. Without a `to` parameter, the page displays a general invitation.
-
-## Event configuration
-
-Edit the `INVITATION` object near the top of `script.js` to update the names, local event time, timezone, duration, venue, or directions query. The configured local date and time are converted using `Asia/Kolkata` for countdown and calendar calculations.
-
 ## Run locally
 
-No build step, package manager, or dependencies are required. Open `index.html` in a browser, or serve this directory with any static file server. For example:
+No build step or dependencies are required. Open `index.html` in a browser, or serve this directory with any static file server:
 
 ```sh
 python3 -m http.server 8000
@@ -34,12 +20,4 @@ Then visit `http://localhost:8000/`.
 
 ## Deploy
 
-GitHub Pages is configured to deploy with GitHub Actions. Every push to `main` runs `.github/workflows/pages.yml`, which uploads this static site and deploys it with the official GitHub Pages actions. The workflow then checks that the live HTML, stylesheet, script and favicon return successfully. A manual run is also available from the Actions tab. The same workflow deploys the site from the repository root.
-
-The live site is hosted at [shankgv.github.io/sharanya-rohan-engagement](https://shankgv.github.io/sharanya-rohan-engagement/). Repository-relative assets are referenced with relative paths so the invitation works under this Pages subpath.
-
-Telugu and Kannada fonts are bundled from the Noto project under the SIL Open Font License 1.1; see `assets/fonts/OFL.txt`.
-
-The invitation begins with a language welcome. The selected language is kept for the current browser session and can be changed from the selector in the page header. Opening the ribbon or selecting the skip control reveals the invitation; reduced-motion preferences shorten the transitions.
-
-The invitation card keeps the same absolute position, width and viewport scroll boundary before, during and after the reveal. The ribbon and seal open with a gold-and-petal burst. Exactly one continuation link on the card leads into the celebration; opening controls become hidden and inert after use.
+The site is live at [sharanya-rohan.vercel.app](https://sharanya-rohan.vercel.app/) and redeploys automatically on every push to `main`. The same push also runs `.github/workflows/pages.yml`, which publishes the site to GitHub Pages.
