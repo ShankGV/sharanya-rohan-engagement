@@ -94,7 +94,7 @@ const TRANSLATIONS = Object.freeze({
     reexperience: "Re-experience",
     downloadReady: "Your invitation image is ready.",
     downloadError: "Could not create the image. Please try again.",
-    footer: "Made with love · Kadapa, Andhra Pradesh", downloadCard:"Download invitation", reexperience:"Re-experience", downloadDone:"Your invitation image is ready."
+    footer: "Made with love · Kadapa, Andhra Pradesh", downloadCard:"Download invitation", reexperience:"Re-experience", downloadDone:"Your invitation image is ready.",
     wishLove:"Love",wishProsperity:"Prosperity",wishJoy:"Lifelong joy",hostTitle:"Guest link builder",hostGuestLabel:"Guest name",hostLanguageLabel:"Default language",hostPreviewLabel:"Personalised link",hostCopyLink:"Copy link",hostCopyMessage:"Copy WhatsApp message",soundOn:"Turn sound off",soundOff:"Turn sound on",hostCopied:"Copied to clipboard.",hostCopyError:"Could not copy. Copy manually.",whatsappInvite:(name,url)=>`Dear ${name}, you are warmly invited to Sharanya & Rohan’s engagement on Wednesday, 27 January 2027 at 7:00 PM, DSR Paradise, Kadapa. ${url}`,
 
   }),
@@ -173,7 +173,7 @@ const TRANSLATIONS = Object.freeze({
     reexperience: "మళ్లీ అనుభవించండి",
     downloadReady: "మీ ఆహ్వాన చిత్రం సిద్ధంగా ఉంది.",
     downloadError: "చిత్రాన్ని సృష్టించలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
-    footer: "ప్రేమతో · కడప, ఆంధ్రప్రదేశ్", downloadCard:"ఆహ్వాన పత్రికను డౌన్‌లోడ్ చేయండి", reexperience:"మళ్లీ అనుభవించండి", downloadDone:"మీ ఆహ్వాన చిత్రం సిద్ధంగా ఉంది."
+    footer: "ప్రేమతో · కడప, ఆంధ్రప్రదేశ్", downloadCard:"ఆహ్వాన పత్రికను డౌన్‌లోడ్ చేయండి", reexperience:"మళ్లీ అనుభవించండి", downloadDone:"మీ ఆహ్వాన చిత్రం సిద్ధంగా ఉంది.",
     wishLove:"ప్రేమ",wishProsperity:"సంపద",wishJoy:"జీవితాంతం ఆనందం",hostTitle:"అతిథి ఆహ్వాన లింక్",hostGuestLabel:"అతిథి పేరు",hostLanguageLabel:"భాష",hostPreviewLabel:"వ్యక్తిగత ఆహ్వాన లింక్",hostCopyLink:"లింక్ కాపీ చేయండి",hostCopyMessage:"WhatsApp సందేశాన్ని కాపీ చేయండి",soundOn:"శబ్దాన్ని ఆపండి",soundOff:"శబ్దాన్ని ప్రారంభించండి",hostCopied:"కాపీ చేయబడింది.",hostCopyError:"కాపీ కాలేదు. మాన్యువల్‌గా కాపీ చేయండి.",whatsappInvite:(name,url)=>`ప్రియమైన ${name}, 2027 జనవరి 27 బుధవారం సాయంత్రం 7 గంటలకు DSR Paradise, కడపలో జరిగే Sharanya & Rohan నిశ్చితార్థ వేడుకకు ఆహ్వానం. ${url}`,
 
   }),
@@ -252,7 +252,7 @@ const TRANSLATIONS = Object.freeze({
     reexperience: "ಮತ್ತೆ ಅನುಭವಿಸಿ",
     downloadReady: "ನಿಮ್ಮ ಆಹ್ವಾನದ ಚಿತ್ರ ಸಿದ್ಧವಾಗಿದೆ.",
     downloadError: "ಚಿತ್ರವನ್ನು ರಚಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-    footer: "ಪ್ರೀತಿಯಿಂದ · ಕಡಪ, ಆಂಧ್ರಪ್ರದೇಶ", downloadCard:"ಆಮಂತ್ರಣ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ", reexperience:"ಮತ್ತೆ ಅನುಭವಿಸಿ", downloadDone:"ನಿಮ್ಮ ಆಮಂತ್ರಣ ಚಿತ್ರ ಸಿದ್ಧವಾಗಿದೆ."
+    footer: "ಪ್ರೀತಿಯಿಂದ · ಕಡಪ, ಆಂಧ್ರಪ್ರದೇಶ", downloadCard:"ಆಮಂತ್ರಣ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ", reexperience:"ಮತ್ತೆ ಅನುಭವಿಸಿ", downloadDone:"ನಿಮ್ಮ ಆಮಂತ್ರಣ ಚಿತ್ರ ಸಿದ್ಧವಾಗಿದೆ.",
     wishLove:"ಪ್ರೀತಿ",wishProsperity:"ಸಮೃದ್ಧಿ",wishJoy:"ಜೀವಮಾನ ಸಂತೋಷ",hostTitle:"ಅತಿಥಿ ಆಹ್ವಾನ ಲಿಂಕ್",hostGuestLabel:"ಅತಿಥಿಯ ಹೆಸರು",hostLanguageLabel:"ಭಾಷೆ",hostPreviewLabel:"ವೈಯಕ್ತಿಕ ಆಹ್ವಾನ ಲಿಂಕ್",hostCopyLink:"ಲಿಂಕ್ ನಕಲಿಸಿ",hostCopyMessage:"WhatsApp ಸಂದೇಶ ನಕಲಿಸಿ",soundOn:"ಧ್ವನಿ ಆಫ್ ಮಾಡಿ",soundOff:"ಧ್ವನಿ ಆನ್ ಮಾಡಿ",hostCopied:"ನಕಲಿಸಲಾಗಿದೆ.",hostCopyError:"ನಕಲಿಸಲಾಗಲಿಲ್ಲ. ಕೈಯಾರೆ ನಕಲಿಸಿ.",whatsappInvite:(name,url)=>`ಪ್ರಿಯ ${name}, 2027 ಜನವರಿ 27 ಬುಧವಾರ ಸಂಜೆ 7 ಗಂಟೆಗೆ DSR Paradise, ಕಡಪದಲ್ಲಿ ನಡೆಯುವ Sharanya & Rohan ನಿಶ್ಚಿತಾರ್ಥಕ್ಕೆ ಆಹ್ವಾನ. ${url}`,
 
   })
@@ -918,7 +918,7 @@ function downloadInvitationArtwork(){
  const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="Sharanya-and-Rohan-Engagement-Invitation.svg";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);$("#download-status").textContent=TRANSLATIONS[language].downloadDone;
 }
 $("#download-card-button").addEventListener("click",downloadInvitationArtwork);
-$("#reexperience-button").addEventListener("click",()=>{try{sessionStorage.removeItem("invitation-language-selected");sessionStorage.removeItem("invitation-language");}catch{}const url=new URL(INVITATION.canonicalUrl);if(guestName)url.searchParams.set("to",guestName);window.location.assign(url.toString());});
+$("#reexperience-button").addEventListener("click",()=>{blessingsStatus.textContent="";blessingCooldown=false;blessingsButton.disabled=false;blessingsButton.classList.remove("is-celebrating");document.querySelectorAll(".blessing-petal,.blessing-lantern").forEach(n=>n.remove());try{sessionStorage.removeItem("invitation-language-selected");sessionStorage.removeItem("invitation-language");}catch{}const url=new URL(INVITATION.canonicalUrl);if(guestName)url.searchParams.set("to",guestName);window.location.assign(url.toString());});
 $("#copy-button").addEventListener("click", copyInvitationLink);
 $("#share-button").addEventListener("click", async () => {
   const copy = TRANSLATIONS[language];
