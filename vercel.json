@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/card", "destination": "/", "permanent": true },
+    { "source": "/card/", "destination": "/", "permanent": true },
+    { "source": "/card/index.html", "destination": "/", "permanent": true }
+  ]
+}
