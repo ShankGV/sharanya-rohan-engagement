@@ -598,28 +598,49 @@ function openInvitation(focusCard = true) {
   createOpeningBurst();
   page.classList.add("is-opening");
   openingComplete = new Promise((resolve) => {
+    const card = $("#invitation-card");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finish = () => {
       if (page.classList.contains("is-open")) return;
+
+      // Capture the card's on-screen position before switching it from the
+      // opening overlay to responsive document flow.
+      const before = card.getBoundingClientRect();
       page.classList.remove("page--sealed", "is-opening");
       page.classList.add("is-open");
+      const after = card.getBoundingClientRect();
+
       celebration.inert = false;
-      $("#invitation-card").inert = false;
+      card.inert = false;
       const openingControls = $(".opening-controls");
       openingControls.inert = true;
       openingControls.setAttribute("aria-hidden", "true");
-      if (focusCard) $("#invitation-card").focus({ preventScroll: true });
+
+      // FLIP the layout change so the card glides into its final responsive
+      // position instead of visibly jumping when absolute positioning ends.
+      if (!reducedMotion && before.width && before.height && after.width && after.height) {
+        const dx = before.left - after.left;
+        const dy = before.top - after.top;
+        const sx = before.width / after.width;
+        const sy = before.height / after.height;
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1 || Math.abs(sx - 1) > .01 || Math.abs(sy - 1) > .01) {
+          card.animate(
+            [
+              { transformOrigin: "top left", transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
+              { transformOrigin: "top left", transform: "none" }
+            ],
+            { duration: 560, easing: "cubic-bezier(.22,.75,.22,1)" }
+          );
+        }
+      }
+      if (focusCard) card.focus({ preventScroll: true });
       resolve();
     };
-    const onTransition = (event) => {
-      if (event.target !== $("#invitation-card") || event.propertyName !== "opacity") return;
-      $("#invitation-card").removeEventListener("transitionend", onTransition);
-      finish();
-    };
-    $("#invitation-card").addEventListener("transitionend", onTransition);
-    window.setTimeout(() => {
-      $("#invitation-card").removeEventListener("transitionend", onTransition);
-      finish();
-    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 520);
+
+    // Let the envelope flap and seal finish before changing the card's layout.
+    // The previous opacity transition fired early and caused a visible reflow
+    // while the envelope was still moving.
+    window.setTimeout(finish, reducedMotion ? 0 : 1160);
   });
   return openingComplete;
 }
