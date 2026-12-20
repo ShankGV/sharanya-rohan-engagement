@@ -24,6 +24,8 @@
       padding-bottom: env(safe-area-inset-bottom, 0px);
       --maroon: #6B0F1A;
       --maroon-deep: #4E0A13;
+      --wood: #5A121B;
+      --wood-dark: #3C0910;
       --cream: #FBF3E4;
       --gold: #C49A3C;
       --gold-ink: #8A5A0C;
@@ -111,8 +113,54 @@
     .lab { font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-ink); }
     .count-note { margin: 16px 0 0; font-size: 14px; color: #4A3A2A; }
 
+    /* Kalyana Mandapam 3D Doors */
+    .mandapam { margin-top: 22px; border: 2px solid var(--gold); border-radius: 8px 8px 4px 4px; background: var(--maroon); box-shadow: 0 12px 28px rgba(78, 10, 19, 0.14); overflow: hidden; }
+    .mandapam-arch { position: relative; padding: 14px 16px 10px; background: linear-gradient(180deg, var(--maroon-deep) 0%, var(--maroon) 100%); border-bottom: 2px solid var(--gold); text-align: center; }
+    .mandapam-arch-svg { display: block; width: 100%; max-width: 280px; height: 26px; margin: 0 auto 4px; }
+    .mandapam-title { margin: 0; font-size: 11px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-light); }
+
+    .mandapam-frame { position: relative; display: flex; background: var(--cream); }
+    .mandapam-pillar { flex: none; width: 16px; background: linear-gradient(90deg, var(--maroon-deep) 0%, var(--maroon) 50%, var(--maroon-deep) 100%); border-color: var(--gold); border-style: solid; border-width: 0 1.5px; position: relative; z-index: 5; }
+    .mandapam-pillar::before, .mandapam-pillar::after { content: ""; position: absolute; left: 2px; right: 2px; height: 10px; border-top: 1.5px solid var(--gold-light); border-bottom: 1.5px solid var(--gold-light); opacity: 0.75; }
+    .mandapam-pillar::before { top: 8px; }
+    .mandapam-pillar::after { bottom: 8px; }
+
+    .mandapam-stage { position: relative; flex: 1; min-width: 0; perspective: 1100px; overflow: hidden; background: var(--cream); }
+    .mandapam-glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, rgba(246, 183, 60, 0.34), rgba(251, 243, 228, 0) 70%); opacity: 0; transition: opacity 0.9s ease 0.15s; pointer-events: none; z-index: 1; }
+    .mandapam.open .mandapam-glow { opacity: 1; }
+
+    .mandapam-inner { position: relative; z-index: 2; padding: 26px 22px 24px; opacity: 0.25; transform: scale(0.97); transition: opacity 0.75s ease 0.22s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s; outline: none; }
+    .mandapam.open .mandapam-inner { opacity: 1; transform: scale(1); }
+
+    .mandapam-doors { position: absolute; inset: 0; z-index: 4; display: flex; transform-style: preserve-3d; pointer-events: auto; }
+    .mandapam.open .mandapam-doors { pointer-events: none; }
+
+    .m-door { position: relative; width: 50%; height: 100%; background: linear-gradient(180deg, var(--wood) 0%, var(--wood-dark) 100%); border: 2px solid var(--gold); box-shadow: inset 0 0 0 6px var(--wood-dark), inset 0 0 0 7.5px rgba(196, 154, 60, 0.75); backface-visibility: hidden; will-change: transform, opacity; transition: transform 1.05s cubic-bezier(0.6, 0.02, 0.28, 1), opacity 0.35s ease 0.72s, visibility 0s linear 1.08s; }
+    .m-door-l { transform-origin: left center; border-right-width: 1px; }
+    .m-door-r { transform-origin: right center; border-left-width: 1px; }
+    .m-door::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(227, 192, 106, 0.45); background-image: radial-gradient(circle, rgba(227, 192, 106, 0.65) 1.7px, transparent 2px); background-size: 22px 26px; background-position: center; }
+
+    /* Carved temple panels & brass ring knockers */
+    .m-knocker { position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; border: 2.5px solid var(--gold-light); background: radial-gradient(circle at 35% 35%, var(--gold-light), var(--gold-ink)); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45); }
+    .m-knocker::after { content: ""; position: absolute; left: 50%; top: 10px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; border: 2.5px solid var(--gold); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4); }
+    .m-door-l .m-knocker { right: 12px; }
+    .m-door-r .m-knocker { left: 12px; }
+
+    .mandapam:not(.open) .m-door { transition: transform 0.9s cubic-bezier(0.6, 0.02, 0.28, 1), opacity 0.3s ease, visibility 0s; }
+    .mandapam.open .m-door-l { transform: rotateY(102deg); opacity: 0; visibility: hidden; }
+    .mandapam.open .m-door-r { transform: rotateY(-102deg); opacity: 0; visibility: hidden; }
+
+    .mandapam-trigger { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100%; padding: 16px; border: 0; background: radial-gradient(circle at center, rgba(78, 10, 19, 0.35), transparent 72%); color: var(--cream); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; transition: opacity 0.4s ease, visibility 0s linear 0.4s; }
+    .mandapam-trigger:focus-visible { outline: 3px solid var(--gold-light); outline-offset: -4px; }
+    .mandapam-badge { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: var(--maroon); border: 2.5px solid var(--gold); color: var(--gold-light); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); position: relative; }
+    .mandapam-badge::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid var(--gold-light); opacity: 0; animation: pulse 2.2s ease-out infinite; }
+    .mandapam-badge svg { width: 28px; height: 28px; }
+    .mandapam-prompt { padding: 6px 14px; border-radius: 999px; background: rgba(60, 9, 16, 0.88); border: 1px solid rgba(227, 192, 106, 0.65); font-family: var(--display); font-style: italic; font-size: 18px; line-height: 1.25; color: var(--gold-light); }
+    .mandapam:not(.open) .mandapam-trigger { transition: opacity 0.4s ease 0.55s, visibility 0s; }
+    .mandapam.open .mandapam-trigger { opacity: 0; visibility: hidden; pointer-events: none; }
+
     /* Details */
-    dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px 28px; margin: 22px 0 28px; }
+    dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px 26px; margin: 0 0 24px; }
     dt { padding-top: 6px; font-size: 11px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-ink); }
     dd { margin: 0; font-family: var(--display); font-weight: 600; font-size: 23px; line-height: 1.25; color: var(--ink); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -122,7 +170,7 @@
     .btn-line { background: transparent; color: var(--maroon); }
     .btn-wa { background: var(--wa); border-color: var(--wa); color: #fff; }
     .btn:hover { filter: brightness(1.08); }
-    .bell-row { display: flex; align-items: center; gap: 16px; margin-top: 34px; padding-top: 26px; border-top: 1px solid rgba(196, 154, 60, 0.55); }
+    .bell-row { display: flex; align-items: center; gap: 16px; margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(196, 154, 60, 0.55); }
     .bell { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--gold); background: none; color: var(--maroon); cursor: pointer; }
     .bell svg { width: 30px; height: 30px; transform-origin: 50% 8%; }
     .bell.ring svg { animation: swing 1.4s ease-in-out; }
@@ -152,8 +200,9 @@
     .lang-opt:hover .lang-latin, .lang-opt:focus-visible .lang-latin { color: var(--gold-light); }
 
     /* Telugu & Kannada: no faux italics or wide uppercase tracking */
-    html:is([lang="te"], [lang="kn"]) :is(.eyebrow, .lab, dt, .diya-label, footer .small) { letter-spacing: 0.04em; font-size: 13px; }
-    html:is([lang="te"], [lang="kn"]) :is(.intro, .hint, .diya-note, .bell-text) { font-style: normal; line-height: 1.6; }
+    html:is([lang="te"], [lang="kn"]) :is(.eyebrow, .lab, dt, .diya-label, .mandapam-title, footer .small) { letter-spacing: 0.04em; font-size: 13px; }
+    html:is([lang="te"], [lang="kn"]) :is(.intro, .hint, .diya-note, .bell-text, .mandapam-prompt) { font-style: normal; line-height: 1.6; }
+    html:is([lang="te"], [lang="kn"]) .mandapam-prompt { font-size: 15px; }
     html:is([lang="te"], [lang="kn"]) :is(h2, dd, .when) { line-height: 1.45; }
     html:is([lang="te"], [lang="kn"]) h2 { font-size: 26px; }
     html:is([lang="te"], [lang="kn"]) dd { font-size: 20px; }
@@ -163,6 +212,8 @@
     @media (max-width: 479.98px) {
       .actions { flex-direction: column; align-items: stretch; }
       .actions .btn { width: 100%; }
+      .mandapam-pillar { width: 12px; }
+      .mandapam-inner { padding: 22px 16px 20px; }
     }
     @media (max-width: 374.98px) {
       .unit { padding: 4px 2px; }
@@ -192,8 +243,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .door, .ribbon, .seal, .flame, .diya::before { transition-duration: 0.01s; transition-delay: 0s; }
-      .seal::after, .diya.lit .flame, .bell.ring svg, .lang[open] { animation: none; }
+      .door, .ribbon, .seal, .flame, .diya::before, .m-door, .mandapam-inner, .mandapam-glow, .mandapam-trigger { transition-duration: 0.01s; transition-delay: 0s; }
+      .seal::after, .mandapam-badge::after, .diya.lit .flame, .bell.ring svg, .lang[open] { animation: none; }
     }
   </style>
 </head>
@@ -284,21 +335,62 @@
 
     <section aria-labelledby="when-h">
       <h2 id="when-h" data-i18n="whenH">Join us for the ceremony</h2>
-      <dl>
-        <dt data-i18n="date">Date</dt><dd data-i18n-html="dateVal">Wednesday<br>27 January 2027</dd>
-        <dt data-i18n="time">Time</dt><dd data-i18n="timeVal">7:00 PM Onwards</dd>
-        <dt data-i18n="venue">Venue</dt><dd data-i18n-html="venueVal">DSR Paradise<br>Kadapa, Andhra Pradesh</dd>
-      </dl>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://maps.google.com/?q=DSR+Paradise+Kadapa" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C7 15.5 5 12.5 5 9.5a7 7 0 0 1 14 0c0 3-2 6-7 11.5Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <span data-i18n="directions">Get directions</span>
-        </a>
-        <a class="btn btn-line" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sharanya+%26+Rohan+Engagement&amp;dates=20270127T190000%2F20270127T220000&amp;ctz=Asia%2FKolkata&amp;location=DSR+Paradise%2C+Kadapa%2C+Andhra+Pradesh&amp;details=Engagement+ceremony+of+Sharanya+%28D%2FO+Karnati+Nagendra+%26+Nagamani%29+%26+Rohan+%28S%2FO+Balaji+%26+Madhura%29.+7%3A00+PM+Onwards." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10H20M9 3V7M15 3V7"/></svg>
-          <span data-i18n="calendar">Add to calendar</span>
-        </a>
+
+      <div class="mandapam" id="mandapam">
+        <div class="mandapam-arch">
+          <svg class="mandapam-arch-svg" viewBox="0 0 280 26" fill="none" aria-hidden="true">
+            <path d="M10 22 Q75 22 140 5 Q205 22 270 22" stroke="#E3C06A" stroke-width="1.4"/>
+            <path d="M40 22 Q90 22 140 11 Q190 22 240 22" stroke="#C49A3C" stroke-width="1" stroke-opacity="0.75"/>
+            <path d="M140 1 L145 7 L140 13 L135 7 Z" fill="#E3C06A"/>
+            <circle cx="96" cy="17" r="2.2" fill="#C49A3C"/>
+            <circle cx="184" cy="17" r="2.2" fill="#C49A3C"/>
+            <circle cx="52" cy="21" r="1.8" fill="#C49A3C"/>
+            <circle cx="228" cy="21" r="1.8" fill="#C49A3C"/>
+          </svg>
+          <p class="mandapam-title" data-i18n="mandapamTitle">Kalyana Mandapam</p>
+        </div>
+
+        <div class="mandapam-frame">
+          <div class="mandapam-pillar" aria-hidden="true"></div>
+          <div class="mandapam-stage">
+            <div class="mandapam-glow" aria-hidden="true"></div>
+
+            <div class="mandapam-inner" id="mandapam-inner" tabindex="-1" inert>
+              <dl>
+                <dt data-i18n="date">Date</dt><dd data-i18n-html="dateVal">Wednesday<br>27 January 2027</dd>
+                <dt data-i18n="time">Time</dt><dd data-i18n="timeVal">7:00 PM Onwards</dd>
+                <dt data-i18n="venue">Venue</dt><dd data-i18n-html="venueVal">DSR Paradise<br>Kadapa, Andhra Pradesh</dd>
+              </dl>
+              <div class="actions">
+                <a class="btn btn-primary" href="https://maps.google.com/?q=DSR+Paradise+Kadapa" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C7 15.5 5 12.5 5 9.5a7 7 0 0 1 14 0c0 3-2 6-7 11.5Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                  <span data-i18n="directions">Get directions</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="mandapam-doors" aria-hidden="true">
+              <div class="m-door m-door-l"><span class="m-knocker"></span></div>
+              <div class="m-door m-door-r"><span class="m-knocker"></span></div>
+            </div>
+
+            <button class="mandapam-trigger" id="mandapam-trigger" type="button" aria-expanded="false" aria-controls="mandapam-inner">
+              <span class="mandapam-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 21V9a8 8 0 0 1 16 0v12"/>
+                  <path d="M12 1v20"/>
+                  <path d="M2 21h20"/>
+                  <circle cx="9.5" cy="13" r="0.9" fill="currentColor"/>
+                  <circle cx="14.5" cy="13" r="0.9" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="mandapam-prompt" data-i18n="mandapamTap">Tap doors to reveal venue</span>
+            </button>
+          </div>
+          <div class="mandapam-pillar" aria-hidden="true"></div>
+        </div>
       </div>
+
       <div class="bell-row">
         <button class="bell" id="bell" type="button" aria-label="Ring the welcome bell" data-i18n-aria="bell">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V5"/><path d="M6 17C7.5 15.5 7 12.5 7 10.5a5 5 0 0 1 10 0c0 2-.5 5 1 6.5Z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg>
@@ -337,6 +429,9 @@
   var card = document.getElementById('card');
   var seal = document.getElementById('seal');
   var hint = document.getElementById('hint');
+  var mandapam = document.getElementById('mandapam');
+  var mandapamInner = document.getElementById('mandapam-inner');
+  var mandapamTrigger = document.getElementById('mandapam-trigger');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function scrollToTopInstant() {
@@ -345,6 +440,19 @@
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
   }
+
+  /* Prevent browser scroll restoration & clean cache-buster query after hard refresh */
+  if ('scrollRestoration' in history) {
+    try { history.scrollRestoration = 'manual'; } catch (e) {}
+  }
+  try {
+    var initUrl = new URL(location.href);
+    if (initUrl.searchParams.has('_r')) {
+      initUrl.searchParams.delete('_r');
+      history.replaceState(null, '', initUrl.pathname + initUrl.search + initUrl.hash);
+    }
+  } catch (e) {}
+  scrollToTopInstant();
 
   /* Screen-size detection: exposes --vh, --vw and data-screen on <html>
      Only updates when viewport width or orientation changes to prevent mobile address-bar scroll jitter */
@@ -404,12 +512,13 @@
       cdNote: 'until 7:00 PM on 27 January 2027',
       cdDone: 'The celebration has begun. Thank you for being part of it.',
       whenH: 'Join us for the ceremony',
+      mandapamTitle: 'Kalyana Mandapam',
+      mandapamTap: 'Tap doors to reveal venue',
       date: 'Date', time: 'Time', venue: 'Venue',
       dateVal: 'Wednesday<br>27 January 2027',
       timeVal: '7:00 PM Onwards',
       venueVal: 'DSR Paradise<br>Kadapa, Andhra Pradesh',
       directions: 'Get directions',
-      calendar: 'Add to calendar',
       bell: 'Ring the welcome bell',
       bellRung: 'Welcome. We look forward to seeing you.',
       shareH: 'Share this invitation',
@@ -442,12 +551,13 @@
       cdNote: '27 జనవరి 2027 సాయంత్రం 7:00 గంటల వరకు',
       cdDone: 'వేడుక మొదలైంది. మాతో భాగమైనందుకు ధన్యవాదాలు.',
       whenH: 'వేడుకకు విచ్చేయండి',
+      mandapamTitle: 'కళ్యాణ మండపం',
+      mandapamTap: 'వేదిక వివరాల కోసం తలుపులను తాకండి',
       date: 'తేదీ', time: 'సమయం', venue: 'వేదిక',
       dateVal: 'బుధవారం<br>27 జనవరి 2027',
       timeVal: 'సాయంత్రం 7:00 గంటల నుండి',
       venueVal: 'DSR ప్యారడైజ్<br>కడప, ఆంధ్రప్రదేశ్',
       directions: 'మార్గం చూడండి',
-      calendar: 'క్యాలెండర్‌లో చేర్చండి',
       bell: 'స్వాగత గంట మోగించండి',
       bellRung: 'స్వాగతం. మిమ్మల్ని చూడాలని ఎదురుచూస్తున్నాము.',
       shareH: 'ఈ ఆహ్వానాన్ని పంచుకోండి',
@@ -480,12 +590,13 @@
       cdNote: '27 ಜನವರಿ 2027 ಸಂಜೆ 7:00 ರವರೆಗೆ',
       cdDone: 'ಸಂಭ್ರಮ ಆರಂಭವಾಗಿದೆ. ನಮ್ಮೊಂದಿಗೆ ಭಾಗಿಯಾದದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು.',
       whenH: 'ಸಮಾರಂಭಕ್ಕೆ ಆಗಮಿಸಿ',
+      mandapamTitle: 'ಕಲ್ಯಾಣ ಮಂಟಪ',
+      mandapamTap: 'ಸ್ಥಳದ ವಿವರಗಳಿಗಾಗಿ ಬಾಗಿಲನ್ನು ಸ್ಪರ್ಶಿಸಿ',
       date: 'ದಿನಾಂಕ', time: 'ಸಮಯ', venue: 'ಸ್ಥಳ',
       dateVal: 'ಬುಧವಾರ<br>27 ಜನವರಿ 2027',
       timeVal: 'ಸಂಜೆ 7:00 ರಿಂದ',
       venueVal: 'DSR ಪ್ಯಾರಡೈಸ್<br>ಕಡಪ, ಆಂಧ್ರಪ್ರದೇಶ',
       directions: 'ದಾರಿ ನೋಡಿ',
-      calendar: 'ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ',
       bell: 'ಸ್ವಾಗತ ಗಂಟೆ ಬಾರಿಸಿ',
       bellRung: 'ಸ್ವಾಗತ. ನಿಮ್ಮನ್ನು ಕಾಣಲು ಎದುರು ನೋಡುತ್ತಿದ್ದೇವೆ.',
       shareH: 'ಈ ಆಹ್ವಾನವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ',
@@ -504,6 +615,15 @@
   var celebrationStarted = false;
   function t(key) { return T[lang][key]; }
 
+  function openMandapam() {
+    if (mandapam.classList.contains('open')) return;
+    mandapam.classList.add('open');
+    mandapamTrigger.setAttribute('aria-expanded', 'true');
+    mandapamInner.removeAttribute('inert');
+    setTimeout(function () { try { mandapamInner.focus({ preventScroll: true }); } catch (e) {} }, reduce ? 20 : 950);
+  }
+  mandapamTrigger.addEventListener('click', openMandapam);
+
   function openInvite() {
     if (stage.classList.contains('open')) return;
     stage.classList.add('open');
@@ -512,18 +632,19 @@
     hint.textContent = t('hintOpen');
     setTimeout(function () { try { card.focus({ preventScroll: true }); } catch (e) {} }, reduce ? 20 : 950);
   }
-  function closeInvite() {
-    stage.classList.remove('open');
-    seal.setAttribute('aria-expanded', 'false');
-    card.setAttribute('inert', '');
-    hint.textContent = t('hintClosed');
-    bellRung = false;
-    bell.classList.remove('ring');
-    bellText.textContent = t('bell');
-    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  function hardRefresh() {
+    scrollToTopInstant();
+    try {
+      var u = new URL(location.href);
+      u.hash = '';
+      u.searchParams.set('_r', String(Date.now()));
+      location.replace(u.toString());
+    } catch (e) {
+      location.reload();
+    }
   }
   seal.addEventListener('click', openInvite);
-  document.getElementById('replay').addEventListener('click', closeInvite);
+  document.getElementById('replay').addEventListener('click', hardRefresh);
 
   /* Diya */
   var diya = document.getElementById('diya');
