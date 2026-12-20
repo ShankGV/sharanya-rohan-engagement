@@ -602,6 +602,9 @@ function openInvitation(focusCard = true) {
       if (page.classList.contains("is-open")) return;
       page.classList.remove("page--sealed", "is-opening");
       page.classList.add("is-open");
+      const invitationCard = $("#invitation-card");
+      document.body.append(invitationCard);
+      document.body.classList.add("invitation-open");
       celebration.inert = false;
       $("#invitation-card").inert = false;
       const openingControls = $(".opening-controls");
