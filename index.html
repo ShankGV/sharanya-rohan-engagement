@@ -54,7 +54,6 @@
     .hero { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: var(--maroon); color: var(--cream); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
     .torana { flex: none; height: clamp(32px, calc(var(--vh, 1vh) * 5.5), 44px); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='44' viewBox='0 0 24 44'%3E%3Cpath d='M0 4H24' stroke='%23C49A3C' stroke-width='1.5'/%3E%3Cpath d='M7 6C12 13 12 24 7 32C2 24 2 13 7 6Z' fill='%232F6B3A' stroke='%23C49A3C' stroke-width='.8'/%3E%3Ccircle cx='19' cy='15' r='5' fill='%23E8892B'/%3E%3Ccircle cx='19' cy='15' r='2' fill='%23F6B73C'/%3E%3C/svg%3E") repeat-x center top; background-size: auto 100%; }
     .hero-in { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 420px; margin: 0 auto; padding: clamp(16px, calc(var(--vh, 1vh) * 3.4), 28px) var(--gutter-r) clamp(20px, calc(var(--vh, 1vh) * 4.5), 40px) var(--gutter-l); text-align: center; }
-    @supports (height: 100dvh) { .hero { min-height: 100dvh; } }
     .hero .eyebrow { margin-bottom: clamp(10px, calc(var(--vh, 1vh) * 2.2), 18px); }
 
     .stage { position: relative; width: 100%; max-width: 360px; margin: 0 auto; overflow: hidden; border-radius: 4px; }
@@ -180,12 +179,16 @@
     html[data-screen="compact"] .when { font-size: 17px; }
     html[data-screen="compact"] .names .amp { margin: 4px 0 2px; font-size: 22px; }
     html[data-screen="compact"] .seal { width: 76px; height: 76px; margin: -38px 0 0 -38px; font-size: 25px; }
+    @media (max-height: 580px), (orientation: landscape) and (max-height: 520px) {
+      .lang { max-height: 90svh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+      .lang-card { padding: 48px 20px 20px; gap: 12px; }
+      .lang-opt { min-height: 50px; }
+    }
     @media (orientation: landscape) and (max-height: 520px) {
       .hero { min-height: 0; }
       .card { min-height: 380px; padding: 22px 18px; gap: 8px; }
       .person-name { font-size: 40px; }
     }
-
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -276,6 +279,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C7 15.5 5 12.5 5 9.5a7 7 0 0 1 14 0c0 3-2 6-7 11.5Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
           <span data-i18n="directions">Get directions</span>
         </a>
+        <a class="btn btn-line" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sharanya+%26+Rohan+Engagement&amp;dates=20270127T190000%2F20270127T220000&amp;ctz=Asia%2FKolkata&amp;location=DSR+Paradise%2C+Kadapa%2C+Andhra+Pradesh&amp;details=Engagement+ceremony+of+Sharanya+%28D%2FO+Karnati+Nagendra+%26+Nagamani%29+%26+Rohan+%28S%2FO+Balaji+%26+Madhura%29.+7%3A00+PM+Onwards." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10H20M9 3V7M15 3V7"/></svg>
+          <span data-i18n="calendar">Add to calendar</span>
+        </a>
       </div>
       <div class="bell-row">
         <button class="bell" id="bell" type="button" aria-label="Ring the welcome bell" data-i18n-aria="bell">
@@ -332,25 +339,41 @@
   var hint = document.getElementById('hint');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Screen-size detection: exposes --vh, --vw and data-screen on <html> */
+  /* Screen-size detection: exposes --vh, --vw and data-screen on <html>
+     Only updates when viewport width or orientation changes to prevent mobile address-bar scroll jitter */
   var root = document.documentElement;
   var vv = window.visualViewport;
   var sizeFrame = 0;
-  function measure() {
+  var lastW = 0;
+  var lastOrient = null;
+  function getOrient() {
+    return window.innerWidth > window.innerHeight ? 'landscape' : 'portrait';
+  }
+  function measure(force) {
     sizeFrame = 0;
     var w = Math.round(vv ? vv.width : window.innerWidth);
     var h = Math.round(vv ? vv.height : window.innerHeight);
+    var orient = getOrient();
+    if (!force && w === lastW && orient === lastOrient) return;
+    lastW = w;
+    lastOrient = orient;
     root.style.setProperty('--vh', (h * 0.01) + 'px');
     root.style.setProperty('--vw', (w * 0.01) + 'px');
     var screen = (w <= 375 || (w < 768 && h < 700)) ? 'compact' : w < 600 ? 'mobile' : w < 1024 ? 'tablet' : 'desktop';
     if (root.getAttribute('data-screen') !== screen) root.setAttribute('data-screen', screen);
   }
-  function scheduleMeasure() { if (!sizeFrame) sizeFrame = requestAnimationFrame(measure); }
-  measure();
-  window.addEventListener('resize', scheduleMeasure);
-  window.addEventListener('orientationchange', scheduleMeasure);
-  if (vv) vv.addEventListener('resize', scheduleMeasure);
-  if (window.ResizeObserver) new ResizeObserver(scheduleMeasure).observe(root);
+  function scheduleMeasure(force) {
+    if (sizeFrame) return;
+    sizeFrame = requestAnimationFrame(function () { measure(force === true); });
+  }
+  measure(true);
+  window.addEventListener('resize', function () { scheduleMeasure(false); });
+  window.addEventListener('orientationchange', function () {
+    scheduleMeasure(true);
+    setTimeout(function () { measure(true); }, 150);
+  });
+  if (vv) vv.addEventListener('resize', function () { scheduleMeasure(false); });
+  if (window.ResizeObserver) new ResizeObserver(function () { scheduleMeasure(false); }).observe(root);
 
   /* Translations */
   var T = {
@@ -379,6 +402,7 @@
       timeVal: '7:00 PM Onwards',
       venueVal: 'DSR Paradise<br>Kadapa, Andhra Pradesh',
       directions: 'Get directions',
+      calendar: 'Add to calendar',
       bell: 'Ring the welcome bell',
       bellRung: 'Welcome. We look forward to seeing you.',
       shareH: 'Share this invitation',
@@ -416,6 +440,7 @@
       timeVal: 'సాయంత్రం 7:00 గంటల నుండి',
       venueVal: 'DSR ప్యారడైజ్<br>కడప, ఆంధ్రప్రదేశ్',
       directions: 'మార్గం చూడండి',
+      calendar: 'క్యాలెండర్‌లో చేర్చండి',
       bell: 'స్వాగత గంట మోగించండి',
       bellRung: 'స్వాగతం. మిమ్మల్ని చూడాలని ఎదురుచూస్తున్నాము.',
       shareH: 'ఈ ఆహ్వానాన్ని పంచుకోండి',
@@ -453,6 +478,7 @@
       timeVal: 'ಸಂಜೆ 7:00 ರಿಂದ',
       venueVal: 'DSR ಪ್ಯಾರಡೈಸ್<br>ಕಡಪ, ಆಂಧ್ರಪ್ರದೇಶ',
       directions: 'ದಾರಿ ನೋಡಿ',
+      calendar: 'ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ',
       bell: 'ಸ್ವಾಗತ ಗಂಟೆ ಬಾರಿಸಿ',
       bellRung: 'ಸ್ವಾಗತ. ನಿಮ್ಮನ್ನು ಕಾಣಲು ಎದುರು ನೋಡುತ್ತಿದ್ದೇವೆ.',
       shareH: 'ಈ ಆಹ್ವಾನವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ',
@@ -590,7 +616,16 @@
     });
   });
   document.getElementById('change-lang').addEventListener('click', showPicker);
-  showPicker();
+
+  var urlLang = '';
+  try {
+    urlLang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+  } catch (e) {}
+  if (T[urlLang]) {
+    applyLang(urlLang);
+  } else {
+    showPicker();
+  }
 
   /* Sharing */
   var link = location.href.split('#')[0];
