@@ -15,7 +15,7 @@ const INVITATION = Object.freeze({
     mapsQuery: "DSR Paradise Kadapa Andhra Pradesh"
   }),
   description: "Join us to celebrate the engagement of Sharanya & Rohan.",
-  canonicalUrl: "https://shankgv.github.io/sharanya-rohan-engagement/"
+  canonicalUrl: "https://sharanya-rohan.vercel.app/"
 });
 
 const TRANSLATIONS = Object.freeze({
@@ -95,6 +95,8 @@ const TRANSLATIONS = Object.freeze({
     downloadReady: "Your invitation image is ready.",
     downloadError: "Could not create the image. Please try again.",
     footer: "Made with love · Kadapa, Andhra Pradesh", downloadCard:"Download invitation", reexperience:"Re-experience", downloadDone:"Your invitation image is ready."
+    wishLove:"Love",wishProsperity:"Prosperity",wishJoy:"Lifelong joy",hostTitle:"Guest link builder",hostGuestLabel:"Guest name",hostLanguageLabel:"Default language",hostPreviewLabel:"Personalised link",hostCopyLink:"Copy link",hostCopyMessage:"Copy WhatsApp message",soundOn:"Turn sound off",soundOff:"Turn sound on",hostCopied:"Copied to clipboard.",hostCopyError:"Could not copy. Copy manually.",whatsappInvite:(name,url)=>`Dear ${name}, you are warmly invited to Sharanya & Rohan’s engagement on Wednesday, 27 January 2027 at 7:00 PM, DSR Paradise, Kadapa. ${url}`,
+
   }),
   te: Object.freeze({
     pageTitle: "Sharanya & Rohan — నిశ్చితార్థ వేడుక",
@@ -172,6 +174,8 @@ const TRANSLATIONS = Object.freeze({
     downloadReady: "మీ ఆహ్వాన చిత్రం సిద్ధంగా ఉంది.",
     downloadError: "చిత్రాన్ని సృష్టించలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
     footer: "ప్రేమతో · కడప, ఆంధ్రప్రదేశ్", downloadCard:"ఆహ్వాన పత్రికను డౌన్‌లోడ్ చేయండి", reexperience:"మళ్లీ అనుభవించండి", downloadDone:"మీ ఆహ్వాన చిత్రం సిద్ధంగా ఉంది."
+    wishLove:"ప్రేమ",wishProsperity:"సంపద",wishJoy:"జీవితాంతం ఆనందం",hostTitle:"అతిథి ఆహ్వాన లింక్",hostGuestLabel:"అతిథి పేరు",hostLanguageLabel:"భాష",hostPreviewLabel:"వ్యక్తిగత ఆహ్వాన లింక్",hostCopyLink:"లింక్ కాపీ చేయండి",hostCopyMessage:"WhatsApp సందేశాన్ని కాపీ చేయండి",soundOn:"శబ్దాన్ని ఆపండి",soundOff:"శబ్దాన్ని ప్రారంభించండి",hostCopied:"కాపీ చేయబడింది.",hostCopyError:"కాపీ కాలేదు. మాన్యువల్‌గా కాపీ చేయండి.",whatsappInvite:(name,url)=>`ప్రియమైన ${name}, 2027 జనవరి 27 బుధవారం సాయంత్రం 7 గంటలకు DSR Paradise, కడపలో జరిగే Sharanya & Rohan నిశ్చితార్థ వేడుకకు ఆహ్వానం. ${url}`,
+
   }),
   kn: Object.freeze({
     pageTitle: "Sharanya & Rohan — ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭ",
@@ -249,6 +253,8 @@ const TRANSLATIONS = Object.freeze({
     downloadReady: "ನಿಮ್ಮ ಆಹ್ವಾನದ ಚಿತ್ರ ಸಿದ್ಧವಾಗಿದೆ.",
     downloadError: "ಚಿತ್ರವನ್ನು ರಚಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     footer: "ಪ್ರೀತಿಯಿಂದ · ಕಡಪ, ಆಂಧ್ರಪ್ರದೇಶ", downloadCard:"ಆಮಂತ್ರಣ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ", reexperience:"ಮತ್ತೆ ಅನುಭವಿಸಿ", downloadDone:"ನಿಮ್ಮ ಆಮಂತ್ರಣ ಚಿತ್ರ ಸಿದ್ಧವಾಗಿದೆ."
+    wishLove:"ಪ್ರೀತಿ",wishProsperity:"ಸಮೃದ್ಧಿ",wishJoy:"ಜೀವಮಾನ ಸಂತೋಷ",hostTitle:"ಅತಿಥಿ ಆಹ್ವಾನ ಲಿಂಕ್",hostGuestLabel:"ಅತಿಥಿಯ ಹೆಸರು",hostLanguageLabel:"ಭಾಷೆ",hostPreviewLabel:"ವೈಯಕ್ತಿಕ ಆಹ್ವಾನ ಲಿಂಕ್",hostCopyLink:"ಲಿಂಕ್ ನಕಲಿಸಿ",hostCopyMessage:"WhatsApp ಸಂದೇಶ ನಕಲಿಸಿ",soundOn:"ಧ್ವನಿ ಆಫ್ ಮಾಡಿ",soundOff:"ಧ್ವನಿ ಆನ್ ಮಾಡಿ",hostCopied:"ನಕಲಿಸಲಾಗಿದೆ.",hostCopyError:"ನಕಲಿಸಲಾಗಲಿಲ್ಲ. ಕೈಯಾರೆ ನಕಲಿಸಿ.",whatsappInvite:(name,url)=>`ಪ್ರಿಯ ${name}, 2027 ಜನವರಿ 27 ಬುಧವಾರ ಸಂಜೆ 7 ಗಂಟೆಗೆ DSR Paradise, ಕಡಪದಲ್ಲಿ ನಡೆಯುವ Sharanya & Rohan ನಿಶ್ಚಿತಾರ್ಥಕ್ಕೆ ಆಹ್ವಾನ. ${url}`,
+
   })
 });
 
@@ -418,6 +424,7 @@ function updateCalendarAndDirections() {
 function renderLanguage(nextLanguage, { updateUrl = false } = {}) {
   language = Object.hasOwn(TRANSLATIONS, nextLanguage) ? nextLanguage : "en";
   const copy = TRANSLATIONS[language];
+  refreshSound();
   const html = document.documentElement;
   html.lang = language;
   document.title = copy.pageTitle;
@@ -802,6 +809,7 @@ const blessingsStatus = $("#blessings-status");
 diyaButton.addEventListener("click", () => {
   if (diyaButton.getAttribute("aria-pressed") === "true") return;
   diyaButton.setAttribute("aria-pressed", "true");
+  playCeremonialChime("diya");
   diyaButton.classList.add("is-lit");
   diyaButton.querySelector(".diya-label").textContent = TRANSLATIONS[language].diyaDone;
   diyaStatus.textContent = TRANSLATIONS[language].diyaLit;
@@ -831,26 +839,23 @@ diyaButton.addEventListener("click", () => {
   }
 });
 
-blessingsButton.addEventListener("click", () => {
-  if (blessingsButton.disabled) return;
-  blessingsButton.disabled = true;
-  blessingsButton.classList.add("is-celebrating");
-  blessingsStatus.textContent = TRANSLATIONS[language].blessingsThanks;
+let blessingCooldown = false;
+function launchBlessing(kind) {
+ if (blessingCooldown) return;
+ blessingCooldown = true;
+ blessingsButton.classList.add("is-celebrating");
+ blessingsStatus.textContent = kind ? TRANSLATIONS[language][kind] : TRANSLATIONS[language].blessingsThanks;
+ playCeremonialChime("blessing");
+ try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches && navigator.vibrate) navigator.vibrate(18); } catch {}
+ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const host = blessingsButton.closest(".farewell");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reducedMotion) {
-    for (let index = 0; index < 18; index += 1) {
-      const petal = document.createElement("span");
-      petal.className = "blessing-petal";
-      petal.setAttribute("aria-hidden", "true");
-      petal.style.setProperty("--petal-index", String(index));
-      petal.style.setProperty("--dx", `${(index - 9) * 13}px`);
-      petal.style.setProperty("--angle", `${index * 20}deg`);
-      host.append(petal);
-      window.setTimeout(() => petal.remove(), 2600);
-    }
-  }
-});
+  for(let i=0;i<16;i++){const p=document.createElement("span");p.className=i%4===0?"blessing-lantern":"blessing-petal";p.setAttribute("aria-hidden","true");p.style.setProperty("--dx",((i-8)*15)+"px");p.style.setProperty("--angle",(i*23)+"deg");p.style.setProperty("--float-delay",(i%5*65)+"ms");host.append(p);setTimeout(()=>p.remove(),3200);}
+ }
+ setTimeout(()=>{blessingCooldown=false;blessingsButton.classList.remove("is-celebrating");},1250);
+}
+blessingsButton.addEventListener("click",()=>launchBlessing());
+document.querySelectorAll("[data-wish]").forEach(b=>b.addEventListener("click",()=>launchBlessing(b.dataset.wish==="love"?"wishLove":b.dataset.wish==="prosperity"?"wishProsperity":"wishJoy")));
+
 
 $("#venue-reveal-button").addEventListener("click", () => {
   const button = $("#venue-reveal-button");
@@ -859,6 +864,7 @@ $("#venue-reveal-button").addEventListener("click", () => {
   if (button.disabled) return;
   button.disabled = true;
   button.classList.add("is-unveiling");
+  playCeremonialChime("doors");
   section.classList.add("is-unveiling");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const revealDelay = reducedMotion ? 0 : 2050;
@@ -886,6 +892,7 @@ $("#welcome-bell-button").addEventListener("click", () => {
   const button = $("#welcome-bell-button");
   if (button.classList.contains("is-rung")) return;
   button.classList.add("is-rung");
+  playCeremonialChime("bell");
   $("#bell-status").textContent = TRANSLATIONS[language].bellRung;
   const section = $("#venue");
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -932,7 +939,22 @@ $("#share-button").addEventListener("click", async () => {
   }
 });
 
+
+let soundEnabled=true,audioContext;
+function playCeremonialChime(kind){
+ if(!soundEnabled)return;
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioContext||=new AC();if(audioContext.state==="suspended")audioContext.resume();
+ const tones={diya:[392,494,587],doors:[349,440,523,659],bell:[523,659,784],blessing:[659,784,988]}[kind]||[659,784];
+ const t=audioContext.currentTime;tones.forEach((hz,i)=>{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type=kind==="bell"?"sine":"triangle";o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(kind==="bell"?.07:.03,t+.03+i*.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.25);o.connect(g);g.connect(audioContext.destination);o.start(t+i*.03);o.stop(t+1.3);});}catch{}
+}
+const soundToggle=$("#sound-toggle");
+function refreshSound(){if(!soundToggle)return;soundToggle.textContent=soundEnabled?"♪":"♩";soundToggle.setAttribute("aria-pressed",String(soundEnabled));soundToggle.setAttribute("aria-label",TRANSLATIONS[language][soundEnabled?"soundOn":"soundOff"]);}
+soundToggle?.addEventListener("click",()=>{soundEnabled=!soundEnabled;refreshSound();if(soundEnabled)playCeremonialChime("blessing");});
+(function(){const frame=$(".card-frame");if(!frame||matchMedia("(prefers-reduced-motion: reduce)").matches)return;let pending=false,x=50,y=35;frame.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=frame.getBoundingClientRect();x=(e.clientX-r.left)/r.width*100;y=(e.clientY-r.top)/r.height*100;if(!pending){pending=true;requestAnimationFrame(()=>{frame.style.setProperty("--foil-x",x+"%");frame.style.setProperty("--foil-y",y+"%");pending=false;});}},{passive:true});frame.addEventListener("pointerleave",()=>{frame.style.setProperty("--foil-x","50%");frame.style.setProperty("--foil-y","35%");},{passive:true});})();
+(function(){if(new URLSearchParams(location.search).get("host")!=="1")return;const drawer=$("#host-drawer"),guest=$("#host-guest"),lang=$("#host-language"),preview=$("#host-preview"),status=$("#host-status");const url=()=>{const u=new URL("https://sharanya-rohan.vercel.app/");if(guest.value.trim())u.searchParams.set("to",guest.value.trim().replace(/\s+/g," ").slice(0,80));u.searchParams.set("lang",lang.value);return u.href;};const refresh=()=>preview.value=url();drawer.hidden=false;guest.addEventListener("input",refresh);lang.addEventListener("change",refresh);$("#host-close").addEventListener("click",()=>drawer.hidden=true);$("#host-copy-link").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(url());status.textContent=TRANSLATIONS[language].hostCopied;}catch{status.textContent=TRANSLATIONS[language].hostCopyError;}});$("#host-copy-message").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(TRANSLATIONS[lang.value].whatsappInvite(guest.value.trim()||"there",url()));status.textContent=TRANSLATIONS[language].hostCopied;}catch{status.textContent=TRANSLATIONS[language].hostCopyError;}});refresh();})();
+
 renderLanguage(language);
+refreshSound();
 updateCountdown();
 countdownInterval = window.setInterval(updateCountdown, 1000);
 initScrollReveal();
