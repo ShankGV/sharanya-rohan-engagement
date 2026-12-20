@@ -39,7 +39,7 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
-    html, body { overflow-x: clip; max-width: 100%; }
+    html, body { overflow-x: clip; max-width: 100%; overflow-anchor: none; }
     body { margin: 0; padding: 0; background: var(--cream); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
     button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
     img { max-width: 100%; }
@@ -201,6 +201,21 @@
 
 <h1 class="sr">Sharanya and Rohan, engagement invitation</h1>
 
+<dialog class="lang" id="lang" aria-labelledby="lang-title">
+  <div class="lang-card">
+    <div class="lang-seal" aria-hidden="true">S&amp;R</div>
+    <p class="eyebrow dark">Sharanya &amp; Rohan</p>
+    <h2 class="lang-title" id="lang-title">Choose your language</h2>
+    <p class="lang-sub" lang="te">భాషను ఎంచుకోండి · <span lang="kn">ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</span></p>
+    <svg class="diamond" viewBox="0 0 160 14" fill="none" stroke="#C49A3C" stroke-width="1.2" aria-hidden="true"><path d="M0 7H62"/><path d="M98 7H160"/><path d="M80 1L86 7L80 13L74 7Z" fill="#C49A3C"/></svg>
+    <div class="lang-list">
+      <button class="lang-opt" type="button" data-lang="en"><span class="lang-native" lang="en">English</span><span class="lang-latin">English</span></button>
+      <button class="lang-opt" type="button" data-lang="te"><span class="lang-native" lang="te">తెలుగు</span><span class="lang-latin">Telugu</span></button>
+      <button class="lang-opt" type="button" data-lang="kn"><span class="lang-native" lang="kn">ಕನ್ನಡ</span><span class="lang-latin">Kannada</span></button>
+    </div>
+  </div>
+</dialog>
+
 <header class="hero">
   <div class="torana" aria-hidden="true"></div>
   <div class="hero-in">
@@ -316,21 +331,6 @@
   </div>
 </footer>
 
-<dialog class="lang" id="lang" aria-labelledby="lang-title">
-  <div class="lang-card">
-    <div class="lang-seal" aria-hidden="true">S&amp;R</div>
-    <p class="eyebrow dark">Sharanya &amp; Rohan</p>
-    <h2 class="lang-title" id="lang-title">Choose your language</h2>
-    <p class="lang-sub" lang="te">భాషను ఎంచుకోండి · <span lang="kn">ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</span></p>
-    <svg class="diamond" viewBox="0 0 160 14" fill="none" stroke="#C49A3C" stroke-width="1.2" aria-hidden="true"><path d="M0 7H62"/><path d="M98 7H160"/><path d="M80 1L86 7L80 13L74 7Z" fill="#C49A3C"/></svg>
-    <div class="lang-list">
-      <button class="lang-opt" type="button" data-lang="en"><span class="lang-native" lang="en">English</span><span class="lang-latin">English</span></button>
-      <button class="lang-opt" type="button" data-lang="te"><span class="lang-native" lang="te">తెలుగు</span><span class="lang-latin">Telugu</span></button>
-      <button class="lang-opt" type="button" data-lang="kn"><span class="lang-native" lang="kn">ಕನ್ನಡ</span><span class="lang-latin">Kannada</span></button>
-    </div>
-  </div>
-</dialog>
-
 <script>
 (function () {
   var stage = document.getElementById('stage');
@@ -338,6 +338,13 @@
   var seal = document.getElementById('seal');
   var hint = document.getElementById('hint');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function scrollToTopInstant() {
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+    catch (e) { window.scrollTo(0, 0); }
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
 
   /* Screen-size detection: exposes --vh, --vw and data-screen on <html>
      Only updates when viewport width or orientation changes to prevent mobile address-bar scroll jitter */
@@ -606,13 +613,22 @@
     if (typeof langDialog.showModal !== 'function') return;
     if (!langDialog.open) langDialog.showModal();
     var current = langDialog.querySelector('[data-lang="' + lang + '"]');
-    if (current) current.focus();
+    if (current) {
+      try { current.focus({ preventScroll: true }); } catch (e) {}
+    }
   }
   langDialog.querySelectorAll('[data-lang]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      applyLang(btn.getAttribute('data-lang'));
+      var chosen = btn.getAttribute('data-lang');
       langDialog.close();
-      seal.focus({ preventScroll: true });
+      applyLang(chosen);
+      scrollToTopInstant();
+      var focusTarget = stage.classList.contains('open') ? card : seal;
+      try { focusTarget.focus({ preventScroll: true }); } catch (e) {}
+      requestAnimationFrame(function () {
+        scrollToTopInstant();
+        try { focusTarget.focus({ preventScroll: true }); } catch (e) {}
+      });
     });
   });
   document.getElementById('change-lang').addEventListener('click', showPicker);
