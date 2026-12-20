@@ -1211,3 +1211,119 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 }
 
 .farewell-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin:1.6rem auto .35rem}.download-card-button,.reexperience-button{min-height:48px;padding:.75rem 1.1rem;border:1px solid rgba(211,190,144,.72);color:#f2e7cf;background:transparent;font:inherit;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.download-card-button{background:rgba(190,157,94,.16)}.download-card-button:hover,.reexperience-button:hover{color:#12372d;background:#d7c18e}.download-status{min-height:1.3em;margin:.5rem 0 0;color:#e3d5b6;font-size:.78rem}@media(max-width:480px){.farewell-actions{flex-direction:column;width:min(100%,280px)}.farewell-actions button{width:100%}}
+
+
+/* Responsive opened-card layout.
+   Once the reveal finishes, the card returns to normal document flow.
+   This lets the welcome section grow to the translated content instead of
+   clipping it at the fixed envelope-stage/viewport height. */
+.page.is-open .welcome {
+  min-height: 100svh;
+  height: auto;
+  overflow: visible;
+  justify-content: flex-start;
+  padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+}
+.page.is-open .welcome-copy,
+.page.is-open .opening-controls,
+.page.is-open .welcome-caption {
+  display: none;
+}
+.page.is-open .envelope-stage {
+  display: block;
+  width: min(100%, 510px);
+  height: auto;
+  min-height: 0;
+  margin: 1rem auto 0;
+  perspective: none;
+  transform: none;
+  transform-style: flat;
+}
+.page.is-open .invitation-card {
+  position: relative;
+  top: auto;
+  left: auto;
+  display: block;
+  width: min(100%, 460px);
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  margin: 0 auto;
+  overflow: visible;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  filter: drop-shadow(0 0 24px rgba(220, 191, 131, .2));
+}
+.page.is-open .card-frame {
+  gap: clamp(.65rem, 2vw, .9rem);
+  padding: clamp(1.15rem, 4vw, 2rem) clamp(.9rem, 4.5vw, 1.8rem);
+}
+html:lang(te) .page.is-open .card-blessing,
+html:lang(te) .page.is-open .card-greeting,
+html:lang(te) .page.is-open .card-warm-invitation,
+html:lang(te) .page.is-open .card-message,
+html:lang(te) .page.is-open .card-event,
+html:lang(te) .page.is-open .card-date,
+html:lang(te) .page.is-open .card-closing,
+html:lang(kn) .page.is-open .card-blessing,
+html:lang(kn) .page.is-open .card-greeting,
+html:lang(kn) .page.is-open .card-warm-invitation,
+html:lang(kn) .page.is-open .card-message,
+html:lang(kn) .page.is-open .card-event,
+html:lang(kn) .page.is-open .card-date,
+html:lang(kn) .page.is-open .card-closing {
+  line-height: 1.7;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+@media (max-width: 699px) {
+  .page.is-open .welcome {
+    padding-top: max(5.3rem, calc(env(safe-area-inset-top) + 4.2rem));
+    padding-right: max(.75rem, env(safe-area-inset-right));
+    padding-left: max(.75rem, env(safe-area-inset-left));
+  }
+  .page.is-open .envelope-stage {
+    width: 100%;
+    margin-top: .65rem;
+  }
+  .page.is-open .invitation-card {
+    width: 100%;
+  }
+  .page.is-open .card-frame {
+    gap: .7rem;
+    padding: 1.15rem clamp(.8rem, 4vw, 1.2rem);
+  }
+  .page.is-open .couple-names {
+    font-size: clamp(2.75rem, 11vw, 4.1rem);
+  }
+  .page.is-open .card-warm-invitation,
+  .page.is-open .card-message,
+  .page.is-open .card-closing {
+    font-size: clamp(1.02rem, 4vw, 1.15rem);
+    line-height: 1.65;
+  }
+  .page.is-open .card-blessing,
+  .page.is-open .card-event,
+  .page.is-open .card-date,
+  .page.is-open .card-venue {
+    font-size: clamp(1rem, 3.8vw, 1.15rem);
+    line-height: 1.6;
+    letter-spacing: .025em;
+  }
+}
+@media (max-width: 359px) {
+  .page.is-open .card-frame {
+    gap: .65rem;
+    padding: 1rem .7rem;
+  }
+  .page.is-open .couple-names {
+    font-size: 2.65rem;
+  }
+}
+@media (min-width: 700px) {
+  .page.is-open .welcome {
+    padding-top: max(6.6rem, calc(env(safe-area-inset-top) + 5.2rem));
+  }
+}
