@@ -361,6 +361,8 @@ button:focus-visible, a:focus-visible, .invitation-card:focus-visible { outline:
 /* The card keeps the same geometry and scroll boundary across every reveal state. */
 .page.is-opening .invitation-card,
 .page.is-open .invitation-card {
+  /* The opening FLIP animation owns transform; avoid a competing CSS transition. */
+  transition: none;
   z-index: 6;
   position: absolute;
   top: 50%;

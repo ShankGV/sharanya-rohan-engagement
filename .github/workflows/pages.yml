@@ -44,7 +44,7 @@ jobs:
           if (!js.includes('createOpeningBurst()')) throw new Error('Opening particle sequence is missing');
           if (!js.includes('openingControls.inert = true')) throw new Error('Opening controls are not made inert');
           if (!css.includes('COHESIVE_GEOMETRY_LOCK_20261219y')) throw new Error('Stable card geometry rules are missing');
-          if (!html.includes('styles.css?v=20261220d') || !html.includes('script.js?v=20261220d')) {
+          if (!html.includes('styles.css?v=20261220e') || !html.includes('script.js?v=20261220e')) {
             throw new Error('Versioned CSS/JS assets are not referenced');
           }
           console.log('Source checks passed: one CTA, stable reveal geometry, and interactive opening.');
