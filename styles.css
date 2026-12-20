@@ -1211,20 +1211,3 @@ body.language-selected .language-gate { visibility: hidden; opacity: 0; pointer-
 }
 
 .farewell-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin:1.6rem auto .35rem}.download-card-button,.reexperience-button{min-height:48px;padding:.75rem 1.1rem;border:1px solid rgba(211,190,144,.72);color:#f2e7cf;background:transparent;font:inherit;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.download-card-button{background:rgba(190,157,94,.16)}.download-card-button:hover,.reexperience-button:hover{color:#12372d;background:#d7c18e}.download-status{min-height:1.3em;margin:.5rem 0 0;color:#e3d5b6;font-size:.78rem}@media(max-width:480px){.farewell-actions{flex-direction:column;width:min(100%,280px)}.farewell-actions button{width:100%}}
-
-.sound-toggle{position:absolute;right:12.5rem;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;border:1px solid #c9ae7777;border-radius:50%;color:#e8d5a6;background:transparent;font-size:1.25rem;cursor:pointer}
-.card-frame{--foil-x:50%;--foil-y:35%;position:relative;isolation:isolate}
-.card-frame::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at var(--foil-x) var(--foil-y),#ffecae40,#ddb76714 24%,transparent 55%);mix-blend-mode:screen}
-.quick-wishes{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem}
-.wish-chip{min-height:36px;padding:.38rem .8rem;border:1px solid #d3b87f8c;border-radius:999px;color:#f0dfb9;background:#ffffff0b;font:inherit;font-size:.82rem;cursor:pointer}
-.blessing-lantern{position:absolute;z-index:3;left:50%;top:63%;width:12px;height:19px;border:1px solid #ffe1a3;border-radius:45%;background:linear-gradient(90deg,#a76d36,#f5d48b,#a76d36);box-shadow:0 0 13px #f6ca7070;pointer-events:none;animation:blessing-lantern-float 3s ease-out var(--float-delay,0ms) forwards}
-@keyframes blessing-lantern-float{0%{opacity:0;transform:translate(-50%,0) scale(.7)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-230px) scale(.9)}}
-.host-drawer{position:fixed;z-index:50;inset:0;display:grid;place-items:center;padding:1rem;background:#081611c4}.host-drawer[hidden]{display:none}
-.host-panel{position:relative;width:min(100%,430px);display:grid;gap:.65rem;padding:1.5rem;border:1px solid #b99652;color:#f5ecd8;background:#12372d;box-shadow:0 20px 60px #0006}
-.host-panel h2{margin:.2rem 0 .5rem;font-family:var(--serif)}.host-panel label{font-size:.85rem;color:#d7c69e}
-.host-panel input,.host-panel select{width:100%;min-height:42px;padding:.55rem .7rem;border:1px solid #9d8658;color:#213b30;background:#fff9eb;font:inherit}
-.host-panel button:not(.host-close){min-height:42px;border:1px solid #c4a66c;color:#f8edcf;background:#244b3d;font:inherit;cursor:pointer}
-.host-close{position:absolute;top:.4rem;right:.65rem;border:0;color:#f8edcf;background:transparent;font-size:1.6rem;cursor:pointer}
-#host-status{min-height:1.2em;margin:0;font-size:.82rem}
-@media(max-width:699px){.sound-toggle{right:auto;left:4.2rem;width:34px;height:34px}.wish-chip{font-size:.76rem;padding:.35rem .65rem}}
-@media(prefers-reduced-motion:reduce){.card-frame::after{transition:none}.blessing-lantern{display:none}}
