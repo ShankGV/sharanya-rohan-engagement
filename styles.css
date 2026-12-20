@@ -1269,3 +1269,27 @@ html:lang(kn) .card-date {
     padding: 1rem .85rem;
   }
 }
+
+
+/* The opened card is moved to body by script so no section/perspective
+   ancestor can clip its fixed viewport layout. */
+body.invitation-open #invitation-card {
+  position: fixed;
+  z-index: 10000;
+  top: 50svh;
+  left: 50%;
+  width: min(calc(100vw - 2rem), 460px);
+  max-height: calc(100svh - 2rem);
+  margin: 0;
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+@media (max-width: 699px) {
+  body.invitation-open #invitation-card {
+    width: calc(100vw - 1.25rem);
+    max-height: calc(100svh - 1.25rem);
+  }
+}
