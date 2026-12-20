@@ -8,9 +8,9 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Sharanya & Rohan — Engagement Ceremony">
     <meta property="og:description" content="With the blessings of our families, join Sharanya & Rohan on Wednesday, 27 January 2027, at 7:00 PM in Kadapa.">
-    <meta property="og:url" content="https://shankgv.github.io/sharanya-rohan-engagement/">
+    <meta property="og:url" content="https://sharanya-rohan.vercel.app/">
     <meta name="color-scheme" content="light">
-    <link rel="canonical" href="https://shankgv.github.io/sharanya-rohan-engagement/">
+    <link rel="canonical" href="https://sharanya-rohan.vercel.app/">
     <title>Sharanya & Rohan — Engagement Ceremony</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css?v=20261220c">
@@ -46,6 +46,7 @@
         <a class="monogram" href="#welcome" aria-label="Sharanya and Rohan">S<span>&</span>R</a>
         <span class="masthead-note" data-i18n="mastheadNote">A promise, a beginning, a lifetime</span>
         <a class="masthead-date" href="#our-day">27 <i>·</i> 01 <i>·</i> 2027</a>
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Turn sound off" aria-pressed="true">♪</button>
         <label class="language-picker">
           <span class="sr-only" data-i18n="languageLabel">Choose language</span>
           <select id="language-select" aria-label="Choose language">
@@ -234,6 +235,7 @@
             <h2 id="farewell-title"><span id="farewell-sharanya">Sharanya</span> <i id="farewell-ampersand">&</i> <span id="farewell-rohan">Rohan</span></h2>
             <p class="farewell-copy" data-i18n="farewellCopy">A little love goes a long way. Share the joy with someone dear.</p>
             <div class="blessings-interaction">
+              <div class="quick-wishes" role="group" aria-label="Quick blessings"><button type="button" class="wish-chip" data-wish="love" data-i18n="wishLove">Love</button><button type="button" class="wish-chip" data-wish="prosperity" data-i18n="wishProsperity">Prosperity</button><button type="button" class="wish-chip" data-wish="joy" data-i18n="wishJoy">Lifelong joy</button></div>
               <button class="blessings-button" id="blessings-button" type="button" data-i18n="blessingsButton">Send Your Blessings</button>
               <p class="blessings-status" id="blessings-status" aria-live="polite"></p>
             </div>
@@ -250,6 +252,7 @@
         </div>
       </main>
     </div>
+    <aside class="host-drawer" id="host-drawer" hidden aria-labelledby="host-title"><div class="host-panel"><button type="button" id="host-close" class="host-close" aria-label="Close">×</button><h2 id="host-title" data-i18n="hostTitle">Guest link builder</h2><label for="host-guest" data-i18n="hostGuestLabel">Guest name</label><input id="host-guest" maxlength="80"><label for="host-language" data-i18n="hostLanguageLabel">Default language</label><select id="host-language"><option value="en">English</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option></select><label for="host-preview" data-i18n="hostPreviewLabel">Personalised link</label><input id="host-preview" readonly><button id="host-copy-link" data-i18n="hostCopyLink">Copy link</button><button id="host-copy-message" data-i18n="hostCopyMessage">Copy WhatsApp message</button><p id="host-status" aria-live="polite"></p></div></aside>
     <noscript><p class="no-script">Sharanya & Rohan invite you to their engagement ceremony on Wednesday, 27 January 2027, at 7:00 PM at DSR Paradise, Kadapa, Andhra Pradesh, India.</p></noscript>
   </body>
 </html>
