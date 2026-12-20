@@ -424,7 +424,7 @@ function updateCalendarAndDirections() {
 function renderLanguage(nextLanguage, { updateUrl = false } = {}) {
   language = Object.hasOwn(TRANSLATIONS, nextLanguage) ? nextLanguage : "en";
   const copy = TRANSLATIONS[language];
-  refreshSound();
+
   const html = document.documentElement;
   html.lang = language;
   document.title = copy.pageTitle;
@@ -809,7 +809,7 @@ const blessingsStatus = $("#blessings-status");
 diyaButton.addEventListener("click", () => {
   if (diyaButton.getAttribute("aria-pressed") === "true") return;
   diyaButton.setAttribute("aria-pressed", "true");
-  playCeremonialChime("diya");
+
   diyaButton.classList.add("is-lit");
   diyaButton.querySelector(".diya-label").textContent = TRANSLATIONS[language].diyaDone;
   diyaStatus.textContent = TRANSLATIONS[language].diyaLit;
@@ -845,7 +845,7 @@ function launchBlessing(kind) {
  blessingCooldown = true;
  blessingsButton.classList.add("is-celebrating");
  blessingsStatus.textContent = kind ? TRANSLATIONS[language][kind] : TRANSLATIONS[language].blessingsThanks;
- playCeremonialChime("blessing");
+
  try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches && navigator.vibrate) navigator.vibrate(18); } catch {}
  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const host = blessingsButton.closest(".farewell");
@@ -864,7 +864,7 @@ $("#venue-reveal-button").addEventListener("click", () => {
   if (button.disabled) return;
   button.disabled = true;
   button.classList.add("is-unveiling");
-  playCeremonialChime("doors");
+
   section.classList.add("is-unveiling");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const revealDelay = reducedMotion ? 0 : 2050;
@@ -892,7 +892,7 @@ $("#welcome-bell-button").addEventListener("click", () => {
   const button = $("#welcome-bell-button");
   if (button.classList.contains("is-rung")) return;
   button.classList.add("is-rung");
-  playCeremonialChime("bell");
+
   $("#bell-status").textContent = TRANSLATIONS[language].bellRung;
   const section = $("#venue");
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -940,21 +940,11 @@ $("#share-button").addEventListener("click", async () => {
 });
 
 
-let soundEnabled=true,audioContext;
-function playCeremonialChime(kind){
- if(!soundEnabled)return;
- try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioContext||=new AC();if(audioContext.state==="suspended")audioContext.resume();
- const tones={diya:[392,494,587],doors:[349,440,523,659],bell:[523,659,784],blessing:[659,784,988]}[kind]||[659,784];
- const t=audioContext.currentTime;tones.forEach((hz,i)=>{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type=kind==="bell"?"sine":"triangle";o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(kind==="bell"?.07:.03,t+.03+i*.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.25);o.connect(g);g.connect(audioContext.destination);o.start(t+i*.03);o.stop(t+1.3);});}catch{}
-}
-const soundToggle=$("#sound-toggle");
-function refreshSound(){if(!soundToggle)return;soundToggle.textContent=soundEnabled?"♪":"♩";soundToggle.setAttribute("aria-pressed",String(soundEnabled));soundToggle.setAttribute("aria-label",TRANSLATIONS[language][soundEnabled?"soundOn":"soundOff"]);}
-soundToggle?.addEventListener("click",()=>{soundEnabled=!soundEnabled;refreshSound();if(soundEnabled)playCeremonialChime("blessing");});
 (function(){const frame=$(".card-frame");if(!frame||matchMedia("(prefers-reduced-motion: reduce)").matches)return;let pending=false,x=50,y=35;frame.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=frame.getBoundingClientRect();x=(e.clientX-r.left)/r.width*100;y=(e.clientY-r.top)/r.height*100;if(!pending){pending=true;requestAnimationFrame(()=>{frame.style.setProperty("--foil-x",x+"%");frame.style.setProperty("--foil-y",y+"%");pending=false;});}},{passive:true});frame.addEventListener("pointerleave",()=>{frame.style.setProperty("--foil-x","50%");frame.style.setProperty("--foil-y","35%");},{passive:true});})();
 (function(){if(new URLSearchParams(location.search).get("host")!=="1")return;const drawer=$("#host-drawer"),guest=$("#host-guest"),lang=$("#host-language"),preview=$("#host-preview"),status=$("#host-status");const url=()=>{const u=new URL("https://sharanya-rohan.vercel.app/");if(guest.value.trim())u.searchParams.set("to",guest.value.trim().replace(/\s+/g," ").slice(0,80));u.searchParams.set("lang",lang.value);return u.href;};const refresh=()=>preview.value=url();drawer.hidden=false;guest.addEventListener("input",refresh);lang.addEventListener("change",refresh);$("#host-close").addEventListener("click",()=>drawer.hidden=true);$("#host-copy-link").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(url());status.textContent=TRANSLATIONS[language].hostCopied;}catch{status.textContent=TRANSLATIONS[language].hostCopyError;}});$("#host-copy-message").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(TRANSLATIONS[lang.value].whatsappInvite(guest.value.trim()||"there",url()));status.textContent=TRANSLATIONS[language].hostCopied;}catch{status.textContent=TRANSLATIONS[language].hostCopyError;}});refresh();})();
 
 renderLanguage(language);
-refreshSound();
+
 updateCountdown();
 countdownInterval = window.setInterval(updateCountdown, 1000);
 initScrollReveal();
