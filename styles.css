@@ -1293,3 +1293,42 @@ body.invitation-open #invitation-card {
     max-height: calc(100svh - 1.25rem);
   }
 }
+
+
+/* Detached invitation card open state (script.js moves it directly under body). */
+body.invitation-open #invitation-card {
+  display: block;
+  position: fixed !important;
+  z-index: 10000 !important;
+  top: 50svh !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: 50% !important;
+  width: min(calc(100vw - 2rem), 460px) !important;
+  max-width: min(calc(100vw - 2rem), 460px) !important;
+  max-height: calc(100svh - 2rem) !important;
+  height: auto !important;
+  margin: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  transform: translate(-50%, -50%) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  filter: drop-shadow(0 0 24px rgba(220, 191, 131, .2));
+}
+body.invitation-open #invitation-card .card-frame > * {
+  animation: none !important;
+  opacity: 1 !important;
+}
+body.invitation-open .masthead {
+  position: fixed;
+  z-index: 10001;
+}
+@media (max-width: 699px) {
+  body.invitation-open #invitation-card {
+    width: calc(100vw - 1.25rem) !important;
+    max-width: calc(100vw - 1.25rem) !important;
+    max-height: calc(100svh - 1.25rem) !important;
+  }
+}
